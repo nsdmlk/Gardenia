@@ -1,0 +1,124 @@
+{
+  "config": {
+    "experiment_id": "GDN-EXP-001",
+    "physics": {
+      "R0_m": 6.2,
+      "a_m": 1.9,
+      "B0_T": 5.51,
+      "q_s": 1.5,
+      "m": 3,
+      "beta_p": 0.5,
+      "epsilon_mode": "local",
+      "lengths_mode": "unit_m",
+      "current_factor": 1.0,
+      "offset_model": "gaussian_at_rs"
+    },
+    "solver": {
+      "rtol": 1e-08,
+      "atol_m": 1e-10,
+      "max_step_norm": 0.0001,
+      "w_stop_m": 0.001,
+      "s_end": 0.2
+    },
+    "control": {
+      "w0_m": 0.1247,
+      "offset_m": 0.0,
+      "delay_seconds": 0.0
+    },
+    "calibration": {
+      "method": "single_control_A",
+      "published_A_seconds": 11.432
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "rs_m": 0.7756717518813397,
+  "Btheta_T": 0.45956466159851417,
+  "epsilon": 0.12510834707763543,
+  "Lq_m": 1.0,
+  "Lp_m": 1.0,
+  "control": {
+    "sA": 0.011188556669107836,
+    "sB": 0.006979545641728605,
+    "ratio_model": 1.603049430927827,
+    "ratio_published": 1.617659544361115,
+    "error_pct": -0.9031636776858587
+  },
+  "tau_calibrated_seconds": 1021.7582426484306,
+  "eta_p_implied_ohm_m": 6.067803638201322e-10,
+  "primary": {
+    "expected": 10,
+    "completed": 10,
+    "within_5": 10,
+    "rms_pct": 0.9251967841029323,
+    "max_abs_pct": 1.6535361202345333
+  },
+  "groups": [
+    {
+      "offset_m": 0,
+      "delay_seconds": 0.0,
+      "expected": 20,
+      "completed": 20,
+      "rms_post_pct": 2.579230897075746,
+      "rms_event_pct": 2.579230897075746,
+      "noncalibration_completed": 19,
+      "rms_post_excluding_calibration_pct": 2.646235064986148
+    },
+    {
+      "offset_m": 0,
+      "delay_seconds": 2.0,
+      "expected": 20,
+      "completed": 20,
+      "rms_post_pct": 15.144844600727492,
+      "rms_event_pct": 1.8341419564109869,
+      "noncalibration_completed": 20,
+      "rms_post_excluding_calibration_pct": 15.144844600727492
+    },
+    {
+      "offset_m": 0.01,
+      "delay_seconds": 0.0,
+      "expected": 20,
+      "completed": 20,
+      "rms_post_pct": 2.5263242113029283,
+      "rms_event_pct": 2.5263242113029283,
+      "noncalibration_completed": 20,
+      "rms_post_excluding_calibration_pct": 2.5263242113029283
+    },
+    {
+      "offset_m": 0.01,
+      "delay_seconds": 2.0,
+      "expected": 20,
+      "completed": 20,
+      "rms_post_pct": 12.887042817005469,
+      "rms_event_pct": 2.35755016837728,
+      "noncalibration_completed": 20,
+      "rms_post_excluding_calibration_pct": 12.887042817005469
+    },
+    {
+      "offset_m": 0.02,
+      "delay_seconds": 0.0,
+      "expected": 20,
+      "completed": 20,
+      "rms_post_pct": 2.9820663612205465,
+      "rms_event_pct": 2.9820663612205465,
+      "noncalibration_completed": 20,
+      "rms_post_excluding_calibration_pct": 2.9820663612205465
+    },
+    {
+      "offset_m": 0.02,
+      "delay_seconds": 2.0,
+      "expected": 20,
+      "completed": 20,
+      "rms_post_pct": 8.685659261660135,
+      "rms_event_pct": 3.4987361146948235,
+      "noncalibration_completed": 20,
+      "rms_post_excluding_calibration_pct": 8.685659261660135
+    }
+  ],
+  "convergence_max_relative_error": 2.902451926134475e-06,
+  "convergence_failures": 0
+}

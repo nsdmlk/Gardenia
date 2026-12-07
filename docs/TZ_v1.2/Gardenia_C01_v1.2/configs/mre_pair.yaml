@@ -1,0 +1,25 @@
+experiment_id: GDN-EXP-001
+physics:
+  R0_m: 6.2
+  a_m: 1.9
+  B0_T: 5.51
+  q_s: 1.5
+  m: 3
+  beta_p: 0.5
+  epsilon_mode: local
+  lengths_mode: unit_m
+  current_factor: 1.0
+  offset_model: gaussian_at_rs
+solver:
+  rtol: 1.0e-8
+  atol_m: 1.0e-10
+  max_step_norm: 1.0e-4
+  w_stop_m: 0.001
+  s_end: 0.2
+control:
+  w0_m: 0.1247
+  offset_m: 0.0
+  delay_seconds: 0.0
+calibration:
+  method: single_control_A
+  published_A_seconds: 11.432
