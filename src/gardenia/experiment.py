@@ -1,11 +1,10 @@
-"""Synthetic runs and independent numerical-convergence sweeps."""
+"""Scalar-model runs and convergence sweeps with optional analytical evidence."""
 
 import csv
 from dataclasses import asdict, replace
 from datetime import datetime, timezone
 from importlib.metadata import version
 import json
-import math
 from pathlib import Path
 import platform
 import subprocess
@@ -17,6 +16,7 @@ from gardenia.config import ExperimentConfig
 from gardenia.metrics import pair_metrics, result_metrics
 from gardenia.plotting import plot_trajectories
 from gardenia.solvers import solve
+from gardenia.validation import finite_real, positive_real
 
 
 def write_json(path: Path, value: dict) -> None:
@@ -68,17 +68,21 @@ def prepare_output(config: ExperimentConfig, out: str | Path):
 def evaluate_pair(config: ExperimentConfig):
     models = {name: scenario.build() for name, scenario in config.scenarios.items()}
     results = {name: solve(model, config.solver) for name, model in models.items()}
-    exact = {name: model.event_time(config.solver.w0_m, config.solver.w_stop_m) for name, model in models.items()}
+    references = {name: scenario.build_reference() for name, scenario in config.scenarios.items()}
+    exact = {
+        name: reference.event(config.solver.w0_m, config.solver.w_stop_m) if reference is not None else None
+        for name, reference in references.items()
+    }
     reference = None
     if exact["A"] is not None and exact["B"] is not None and exact["B"] > 0:
-        reference = exact["A"] / exact["B"]
+        reference = positive_real("reference ratio", exact["A"] / exact["B"])
     metrics = {
         "experiment_id": config.experiment_id,
         "kind": config.kind,
         "scenarios": {name: result_metrics(result) for name, result in results.items()},
         **pair_metrics(results["A"], results["B"], reference),
     }
-    return models, results, exact, metrics
+    return references, results, exact, metrics
 
 
 def run_experiment(config: ExperimentConfig, out: str | Path) -> dict:
@@ -117,17 +121,17 @@ def run_convergence(config: ExperimentConfig, out: str | Path) -> bool:
     rows = []
     failures = 0
     for field, value, settings in convergence_settings(config.solver):
-        models, results, exact, metrics = evaluate_pair(replace(config, solver=settings))
+        references, results, exact, metrics = evaluate_pair(replace(config, solver=settings))
         for name, result in results.items():
             event_reference = exact[name]
-            if event_reference is not None and not math.isfinite(event_reference):
-                event_reference = None
             event_error = None
             if result.stop_s is not None and event_reference is not None and event_reference > 0:
-                event_error = abs(result.stop_s / event_reference - 1)
-            trajectory_error = float(np.max(np.abs(result.w_m - models[name].exact(result.s, settings.w0_m))))
-            if not math.isfinite(trajectory_error):
-                trajectory_error = None
+                event_error = finite_real("reference event error", abs(result.stop_s / event_reference - 1))
+            reference = references[name]
+            trajectory_error = (
+                reference.trajectory_error(result.s, result.w_m, settings.w0_m)
+                if reference is not None else None
+            )
             failures += result.status == "solver_failed"
             rows.append({
                 "scenario": name, "model": config.scenarios[name].model,

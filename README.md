@@ -16,31 +16,15 @@ Gardenia resolves the smoothness–responsiveness trade-off by adapting action r
 * **Closed-Loop Transport Simulation:** Nonlinear 1D tokamak plasma transport modeling via **TORAX / Gym-TORAX** to benchmark stability margins, phase-lag delay, and actuator smoothness under perturbations.
 * **Offline Discharge Datasets:** Historical tokamak trajectories (**DIII-D / RL4F**) for evaluating out-of-distribution safety, conformal coverage, and policy reliability before closed-loop deployment.
 
-## Repository Layout (Planned)
+## Numerical Core of Stage 1A
 
-```text
-gardenia/
-├── configs/                  # Plasma scenarios, conformal thresholds, and agent configs
-├── src/
-│   ├── envs/                 # Gym-TORAX wrappers and precursor extractors (β_N, f_G, q_95)
-│   ├── baselines/            # Physics-based reference controllers (a_phys) and standard offline RL
-│   ├── uncertainty/          # Conformal prediction intervals and OOD state detectors
-│   ├── agents/               # Offline RL policies with Dual-Anchor Conformal Shrinkage
-│   └── metrics.py            # Chattering index, phase lag, disruption rate, and conformal coverage
-├── scripts/                  # Offline training, closed-loop TORAX evaluation, and figure generation
-└── README.md
+The current software work follows the [TZ v1.2](docs/TZ_v1.2/Gardenia_C01_v1.2/Gardenia_Cycle_01_Independent_Developer_TZ_v1.2.md).
+A synthetic experiment `GDN-C01-SYNTH-001` and an exponential trajectory check have been implemented.
+The physical magnetic island experiment belongs to the subsequent stages 1B and 1C with separate acceptance.
 
-```
+### Installation
 
-## Численное ядро этапа 1А
-
-Текущая программная работа следует [ТЗ v1.2](docs/TZ_v1.2/Gardenia_C01_v1.2/Gardenia_Cycle_01_Independent_Developer_TZ_v1.2.md).
-Реализован синтетический эксперимент `GDN-C01-SYNTH-001` и проверка экспоненциальной траектории.
-Физический эксперимент магнитного острова относится к следующим этапам 1Б и 1В с отдельной приёмкой.
-
-### Установка
-
-Поддерживаемая версия — **Python 3.12**. Точные версии прямых и транзитивных зависимостей находятся в `requirements-lock.txt`.
+The supported version is **Python 3.12**. Exact versions of direct and transitive dependencies are located in `requirements-lock.txt`.
 
 ```bash
 python3.12 -m venv .venv
@@ -50,39 +34,40 @@ python -m pip install --no-deps --no-build-isolation -e .
 python -m pytest -q
 ```
 
-На Windows окружение активируется командой `.venv\Scripts\activate`.
-Установка загружает зависимости. Расчёты выполняются локально на CPU, графики строятся через Agg.
+On Windows, the environment is activated with the command `.venv\Scripts\activate`.
+Installation downloads dependencies. Computations are performed locally on CPU, and plots are built via Agg.
 
-### Архитектура
+### Architecture
 
 ```mermaid
 flowchart LR
-    YAML["YAML"] --> Config["config.py — проверка входов"]
-    Config --> Experiment["experiment.py — запуск и сходимость"]
-    Model["ScalarModel — производная dw/ds"] --> Solver["solvers.py — RK45 и событие"]
+    YAML["YAML"] --> Config["config.py — input validation"]
+    Config --> Experiment["experiment.py — launch and convergence"]
+    Model["ScalarModel — derivative dw/ds"] --> Solver["solvers.py — RK45 and event"]
     Experiment --> Solver
-    Solver --> Result["SolveResult — траектория и статус"]
-    Result --> Metrics["metrics.py — времена и отношение"]
-    Result --> Plot["plotting.py — график Agg"]
+    Solver --> Result["SolveResult — trajectory and status"]
+    Result --> Metrics["metrics.py — times and ratio"]
+    Result --> Plot["plotting.py — Agg plot"]
     Metrics --> Files["CSV / JSON / YAML / PNG"]
     Plot --> Files
 ```
 
-| Файл | Ответственность |
+| File | Responsibility |
 |---|---|
-| `physics/base.py` | Контракт `model(s, w) -> dw_ds` |
-| `physics/synthetic.py` | Линейное убывание, экспонента, постоянное состояние и рост; аналитические эталоны |
-| `solvers.py` | Настройки, проверка значений, RK45, нисходящее терминальное событие и выборка решения |
-| `validation.py` | Проверка числовых скаляров на тип, конечность и знак |
-| `config.py` | Безопасная загрузка YAML, проверка полей и явный реестр моделей |
-| `metrics.py` | Статусы, времена событий, отношение A/B и ошибка относительно аналитики |
-| `experiment.py` | Запуски пары, независимые серии сходимости, экспорт и метаданные |
-| `plotting.py` | График траекторий с порогом и событиями |
-| `cli.py` | Команды `run` и `convergence`, коды завершения |
+| `physics/base.py` | Contract `model(s, w) -> dw_ds` |
+| `physics/synthetic.py` | Linear decay, exponential, constant state, and growth; analytical references |
+| `solvers.py` | Settings, value validation, RK45, descending terminal event, and solution sampling |
+| `validation.py` | Validation of numerical scalars for type, finiteness, and sign |
+| `config.py` | Safe YAML loading, field validation, and explicit model registry |
+| `references.py` | Optional analytical evidence; independent event and trajectory callbacks |
+| `metrics.py` | Statuses, event times, A/B ratio, and error relative to analytics |
+| `experiment.py` | Paired runs, independent convergence series, export, and metadata |
+| `plotting.py` | Trajectory plot with threshold and events |
+| `cli.py` | Commands `run` and `convergence`, exit codes |
 
-### Запуск экспериментов
+### Running Experiments
 
-Из корня репозитория после установки:
+From the repository root after installation:
 
 ```bash
 python -m gardenia.cli run --config configs/synthetic_pair.yaml --out results/synthetic_pair
@@ -91,21 +76,21 @@ python -m gardenia.cli convergence --config configs/synthetic_pair.yaml --out re
 python -m gardenia.cli convergence --config configs/synthetic_exponential.yaml --out results/convergence_exponential
 ```
 
-Каждый запуск требует нового каталога результата. Для повторения выберите другой путь `--out`.
-Два конкурирующих запуска в один каталог разрешаются атомарным созданием каталога — продолжает только первый.
+Each run requires a new result directory. To repeat, choose a different `--out` path.
+Two competing runs into the same directory are resolved by atomic directory creation — only the first continues.
 
-| Опыт | Аналитический результат |
+| Experiment | Analytical result |
 |---|---|
-| Линейная пара | `s_A = 8`, `s_B = 4`, `R = 2` |
-| Экспонента | Для обеих контрольных траекторий `s* = 2 ln(10) ≈ 4.605170186`, `R = 1` |
+| Linear pair | `s_A = 8`, `s_B = 4`, `R = 2` |
+| Exponential | For both control trajectories `s* = 2 ln(10) ≈ 4.605170186`, `R = 1` |
 
-Обычный запуск сохраняет `config_resolved.yaml`, `trajectory_A.csv`, `trajectory_B.csv`,
-`metrics.json`, `metadata.json` и `trajectories.png`.
-Серия сходимости сохраняет конфигурацию, `convergence.csv` и метаданные.
-Изменяются по одному `rtol`, `atol_m`, `max_step_norm`, число точек вывода; добавляется совместный точный запуск.
-CSV включает индивидуальные времена, аналитические ошибки траекторий, отношение A/B и все настройки.
+A regular run saves `config_resolved.yaml`, `trajectory_A.csv`, `trajectory_B.csv`,
+`metrics.json`, `metadata.json`, and `trajectories.png`.
+A convergence series saves the configuration, `convergence.csv`, and metadata.
+One of `rtol`, `atol_m`, `max_step_norm`, the number of output points is varied; a joint exact run is added.
+The CSV includes individual times, analytical trajectory errors, the A/B ratio, and all settings.
 
-### Контракт и обработка ошибок
+### Contract and Error Handling
 
 ```python
 from gardenia import SolverSettings, solve
@@ -116,32 +101,107 @@ result = solve(ConstantDecay(k=0.01), settings)
 print(result.status, result.stop_s)
 ```
 
-| Ситуация | Результат |
+| Situation | Result |
 |---|---|
-| Достигнут порог | `event_reached`, время и последняя точка взяты из события SciPy |
-| Достигнут горизонт | `horizon_reached`, `stop_s = None`, CLI завершается с кодом 0 |
-| Отказ интегратора | `solver_failed`, диагностика и траектория только на доступном интервале; CLI возвращает 1 |
-| Исключение модели или некорректная производная | `solver_failed`; сохраняется известная начальная точка и сообщение, поскольку SciPy при исключении callback не возвращает частичное решение |
-| Некорректные входы | `ValueError` до интегрирования; CLI возвращает 1 |
-| Для A/B отсутствует событие | Отношение и его ошибка записываются как JSON `null` с объяснением |
+| Threshold reached | `event_reached`, time and last point taken from the SciPy event |
+| Horizon reached | `horizon_reached`, `stop_s = None`, CLI exits with code 0 |
+| Integrator failure | `solver_failed`, diagnostics and trajectory only on the available interval; CLI returns 1 |
+| Model exception or invalid derivative | `solver_failed`; the known initial point and message are saved, since SciPy does not return a partial solution when a callback raises |
+| Invalid inputs | `ValueError` before integration; CLI returns 1 |
+| No event for A/B | Ratio and its error are recorded as JSON `null` with an explanation |
 
-Время `s` безразмерно, `w` и `atol_m` заданы в метрах. Число точек вывода управляет только выборкой готового решения.
-YAML принимает одно из имён `max_step_s` или `max_step_norm`; в сохранённом конфиге используется `max_step_norm`.
-Оба поля одновременно, неизвестные поля и дубли ключей отклоняются.
-Допуски ниже внутренней границы SciPy для `rtol` повышаются до `100 * eps`; фактическое значение записывается в результат.
-Синтетические функции определены и для отрицательных пробных состояний RK45.
+Time `s` is dimensionless, `w` and `atol_m` are specified in meters. The number of output points controls only the sampling of the completed solution.
+YAML accepts one of the names `max_step_s` or `max_step_norm`; the saved configuration uses `max_step_norm`.
+Both fields simultaneously, unknown fields, and duplicate keys are rejected.
+Tolerances below the internal SciPy bound for `rtol` are raised to `100 * eps`; the actual value is recorded in the result.
+Synthetic functions are also defined for negative trial states of RK45.
 
-Метаданные содержат версии, UTC-время, метод, фактические настройки и число вычислений производной.
-Git commit и признак изменённого checkout сохраняются при доступности Git.
-`run_status=running` обозначает незавершённый экспорт; окончательные значения — `complete` или `solver_failed`.
+Metadata contains versions, UTC time, method, actual settings, and the number of derivative evaluations.
+Git commit and the modified-checkout flag are saved when Git is available.
+`run_status=running` denotes an incomplete export; final values are `complete` or `solver_failed`.
 
-### Проверки для ревью
+### Модель без аналитического решения (CR-001)
 
-| Тесты ТЗ | Файл |
+Полный конвейер принимает фабрику модели через `ProgrammaticScenario`. Контракт модели —
+только `__call__(s, w) -> float`. Для каждого расчёта создаётся новый экземпляр.
+
+```python
+from gardenia.config import ExperimentConfig, ProgrammaticScenario
+from gardenia.experiment import run_experiment, run_convergence
+from gardenia.solvers import SolverSettings
+
+class Decay:
+    def __init__(self, k):
+        self.k = k
+
+    def __call__(self, s, w):
+        return -self.k
+
+config = ExperimentConfig(
+    experiment_id="RHS-ONLY",
+    solver=SolverSettings(w0_m=0.09, w_stop_m=0.01, s_end=20),
+    scenarios={
+        "A": ProgrammaticScenario("decay", {"k": 0.01}, factory=Decay),
+        "B": ProgrammaticScenario("decay", {"k": 0.02}, factory=Decay),
+    },
+)
+run_experiment(config, "results/rhs_only")
+run_convergence(config, "results/rhs_only_convergence")
+```
+
+| Случай | Поведение |
 |---|---|
-| T01–T07, T09–T13; собственная модель и отказ шага интегратора | `tests/test_solvers.py` |
-| Валидация YAML и совместимость с исходным конфигом | `tests/test_config.py` |
-| T08, T13–T15; экспорт, CLI, защита результатов и серии сходимости | `tests/test_experiments.py` |
+| Эталон не передан | Времена, отношение A/B, статусы и экспорт доступны; сравнительные поля — `null` в JSON и пустые ячейки CSV |
+| Эталон передан | `AnalyticalReference(event_time=..., trajectory=...)` из `gardenia.references`; каждый callback необязателен, объект передаётся как `reference=` сценария |
+| Неверный эталон | Исключение callback распространяется; неконечное/неположительное время или некорректный массив траектории вызывают `ValueError`; это не отсутствие эталона |
+| Штатный синтетический YAML | Адаптер `Scenario.build_reference()` предоставляет прежнюю аналитику автоматически |
 
-Workflow `.github/workflows/tests.yml` устанавливает зафиксированные зависимости и запускает тесты на Python 3.12.
-Приёмка этапа 1А проводится по §10 ТЗ с журналами проверок и результатами прогонов.
+Callback `event_time(w0, w_stop)` возвращает положительное время или `None`, если события нет.
+Callback `trajectory(s_array, w0)` возвращает конечный массив ширин той же формы, в метрах.
+`ScalarModel` и RK45 не зависят от этих callbacks. Обнаружение аналитических методов у пользовательской модели не выполняется.
+
+В сохранённой конфигурации программного сценария записываются имя модели, параметры и `source: python_api`.
+Это описание запуска: для повторения требуется тот же Python-код фабрики и явное создание конфигурации.
+YAML не загружает фабрики или callbacks, а `load_config` отклоняет такие записи; реестр YAML остаётся синтетическим.
+Физическая конфигурация MRE по-прежнему относится к этапу 1Б.
+
+### Review Checks
+
+| TZ Tests | File |
+|---|---|
+| T01–T07, T09–T13; custom model and integrator step failure | `tests/test_solvers.py` |
+| YAML validation and compatibility with the original config | `tests/test_config.py` |
+| T08, T13–T15; export, CLI, result protection, and convergence series | `tests/test_experiments.py` |
+| CR01-T01–T03; модель без аналитики, частичные эталоны и их ошибки | `tests/test_optional_references.py` |
+
+CR01-T04 проверяется повтором существующих тестов синтетики; допуски T01–T15 сохранены.
+
+### Первичные материалы приёмки (CR-002)
+
+Workflow `.github/workflows/tests.yml` устанавливает закреплённые зависимости на Python 3.12,
+проверяет чистоту checkout и тестирует конкретный SHA ветки PR (не временный merge-коммит).
+Затем выполняет два базовых запуска и две серии сходимости, проверяет файлы скриптом
+`scripts/acceptance_1a.py` и публикует artifact `acceptance-1a-<SHA>` со сроком хранения 90 дней.
+
+В [GitHub Actions](https://github.com/nsdmlk/Gardenia/actions/workflows/tests.yml) выберите успешный запуск нужного SHA,
+затем **Artifacts → acceptance-1a-\<SHA\>**. Архив содержит 18 первичных файлов,
+`pytest.log` и `acceptance_report.md` со сводкой, SHA, окружением, командами и ссылкой на CI.
+Скачивание артефакта может требовать входа в GitHub. До истечения срока хранения сохраните архив для долгосрочной приёмки.
+
+Локальное воспроизведение: используйте отдельный чистый checkout зафиксированного коммита и новое окружение
+Python 3.12, установите зависимости по разделу «Installation». В Bash/Zsh выполните:
+
+```bash
+mkdir -p results/acceptance_1a
+set -o pipefail
+python -m pytest -q 2>&1 | tee results/acceptance_1a/pytest.log
+python -m gardenia.cli run --config configs/synthetic_pair.yaml --out results/acceptance_1a/linear
+python -m gardenia.cli run --config configs/synthetic_exponential.yaml --out results/acceptance_1a/exponential
+python -m gardenia.cli convergence --config configs/synthetic_pair.yaml --out results/acceptance_1a/convergence_linear
+python -m gardenia.cli convergence --config configs/synthetic_exponential.yaml --out results/acceptance_1a/convergence_exponential
+python scripts/acceptance_1a.py --out results/acceptance_1a
+```
+
+Новые каталоги обязательны. Валидатор требует `git_dirty: false`, совпадение SHA и версий,
+согласованность CSV/JSON, 26 строк каждой серии и выполнение допусков из CR-002.
+Результаты остаются вне Git; формальное закрытие 1А — решение ревьюера по материалам, а не автоматический статус тестов.
