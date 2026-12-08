@@ -1,0 +1,37 @@
+"""Command-line entry point for Cycle 1A experiments."""
+
+import argparse
+from pathlib import Path
+import sys
+
+from gardenia.config import load_config
+from gardenia.experiment import run_convergence, run_experiment
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="Gardenia: синтетические эксперименты этапа 1А")
+    parser.add_argument("command", choices=("run", "convergence"))
+    parser.add_argument("--config", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True, help="Новый каталог результатов")
+    args = parser.parse_args(argv)
+    try:
+        config = load_config(args.config)
+        if args.command == "convergence":
+            success = run_convergence(config, args.out)
+        else:
+            metrics = run_experiment(config, args.out)
+            success = all(item["status"] != "solver_failed" for item in metrics["scenarios"].values())
+            for name, result in metrics["scenarios"].items():
+                print(f"{name}: {result['status']}, stop_s={result['stop_s']}")
+                if result["status"] == "solver_failed":
+                    print(result["message"], file=sys.stderr)
+            print(f"R={metrics['ratio_A_over_B']}")
+        print(f"Результаты: {args.out}")
+        return 0 if success else 1
+    except (ValueError, OSError) as error:
+        print(f"Ошибка: {error}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

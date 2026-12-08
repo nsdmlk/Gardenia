@@ -1,0 +1,17 @@
+experiment_id: GDN-C01-SYNTH-001
+kind: synthetic
+solver:
+  w0_m: 0.09
+  w_stop_m: 0.01
+  s_end: 20.0
+  rtol: 1.0e-8
+  atol_m: 1.0e-10
+  max_step_s: 0.1
+  output_points: 201
+scenarios:
+  A:
+    model: constant_decay
+    params: {k: 0.01}
+  B:
+    model: constant_decay
+    params: {k: 0.02}
