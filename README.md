@@ -59,6 +59,7 @@ flowchart LR
 | `solvers.py` | Settings, value validation, RK45, descending terminal event, and solution sampling |
 | `validation.py` | Validation of numerical scalars for type, finiteness, and sign |
 | `config.py` | Safe YAML loading, field validation, and explicit model registry |
+| `references.py` | Optional analytical evidence; independent event and trajectory callbacks |
 | `metrics.py` | Statuses, event times, A/B ratio, and error relative to analytics |
 | `experiment.py` | Paired runs, independent convergence series, export, and metadata |
 | `plotting.py` | Trajectory plot with threshold and events |
@@ -119,6 +120,51 @@ Metadata contains versions, UTC time, method, actual settings, and the number of
 Git commit and the modified-checkout flag are saved when Git is available.
 `run_status=running` denotes an incomplete export; final values are `complete` or `solver_failed`.
 
+### Модель без аналитического решения (CR-001)
+
+Полный конвейер принимает фабрику модели через `ProgrammaticScenario`. Контракт модели —
+только `__call__(s, w) -> float`. Для каждого расчёта создаётся новый экземпляр.
+
+```python
+from gardenia.config import ExperimentConfig, ProgrammaticScenario
+from gardenia.experiment import run_experiment, run_convergence
+from gardenia.solvers import SolverSettings
+
+class Decay:
+    def __init__(self, k):
+        self.k = k
+
+    def __call__(self, s, w):
+        return -self.k
+
+config = ExperimentConfig(
+    experiment_id="RHS-ONLY",
+    solver=SolverSettings(w0_m=0.09, w_stop_m=0.01, s_end=20),
+    scenarios={
+        "A": ProgrammaticScenario("decay", {"k": 0.01}, factory=Decay),
+        "B": ProgrammaticScenario("decay", {"k": 0.02}, factory=Decay),
+    },
+)
+run_experiment(config, "results/rhs_only")
+run_convergence(config, "results/rhs_only_convergence")
+```
+
+| Случай | Поведение |
+|---|---|
+| Эталон не передан | Времена, отношение A/B, статусы и экспорт доступны; сравнительные поля — `null` в JSON и пустые ячейки CSV |
+| Эталон передан | `AnalyticalReference(event_time=..., trajectory=...)` из `gardenia.references`; каждый callback необязателен, объект передаётся как `reference=` сценария |
+| Неверный эталон | Исключение callback распространяется; неконечное/неположительное время или некорректный массив траектории вызывают `ValueError`; это не отсутствие эталона |
+| Штатный синтетический YAML | Адаптер `Scenario.build_reference()` предоставляет прежнюю аналитику автоматически |
+
+Callback `event_time(w0, w_stop)` возвращает положительное время или `None`, если события нет.
+Callback `trajectory(s_array, w0)` возвращает конечный массив ширин той же формы, в метрах.
+`ScalarModel` и RK45 не зависят от этих callbacks. Обнаружение аналитических методов у пользовательской модели не выполняется.
+
+В сохранённой конфигурации программного сценария записываются имя модели, параметры и `source: python_api`.
+Это описание запуска: для повторения требуется тот же Python-код фабрики и явное создание конфигурации.
+YAML не загружает фабрики или callbacks, а `load_config` отклоняет такие записи; реестр YAML остаётся синтетическим.
+Физическая конфигурация MRE по-прежнему относится к этапу 1Б.
+
 ### Review Checks
 
 | TZ Tests | File |
@@ -126,6 +172,36 @@ Git commit and the modified-checkout flag are saved when Git is available.
 | T01–T07, T09–T13; custom model and integrator step failure | `tests/test_solvers.py` |
 | YAML validation and compatibility with the original config | `tests/test_config.py` |
 | T08, T13–T15; export, CLI, result protection, and convergence series | `tests/test_experiments.py` |
+| CR01-T01–T03; модель без аналитики, частичные эталоны и их ошибки | `tests/test_optional_references.py` |
 
-The workflow `.github/workflows/tests.yml` installs the locked dependencies and runs tests on Python 3.12.
-Acceptance of stage 1A is conducted according to §10 of the TZ with check logs and run results.
+CR01-T04 проверяется повтором существующих тестов синтетики; допуски T01–T15 сохранены.
+
+### Первичные материалы приёмки (CR-002)
+
+Workflow `.github/workflows/tests.yml` устанавливает закреплённые зависимости на Python 3.12,
+проверяет чистоту checkout и тестирует конкретный SHA ветки PR (не временный merge-коммит).
+Затем выполняет два базовых запуска и две серии сходимости, проверяет файлы скриптом
+`scripts/acceptance_1a.py` и публикует artifact `acceptance-1a-<SHA>` со сроком хранения 90 дней.
+
+В [GitHub Actions](https://github.com/nsdmlk/Gardenia/actions/workflows/tests.yml) выберите успешный запуск нужного SHA,
+затем **Artifacts → acceptance-1a-\<SHA\>**. Архив содержит 18 первичных файлов,
+`pytest.log` и `acceptance_report.md` со сводкой, SHA, окружением, командами и ссылкой на CI.
+Скачивание артефакта может требовать входа в GitHub. До истечения срока хранения сохраните архив для долгосрочной приёмки.
+
+Локальное воспроизведение: используйте отдельный чистый checkout зафиксированного коммита и новое окружение
+Python 3.12, установите зависимости по разделу «Installation». В Bash/Zsh выполните:
+
+```bash
+mkdir -p results/acceptance_1a
+set -o pipefail
+python -m pytest -q 2>&1 | tee results/acceptance_1a/pytest.log
+python -m gardenia.cli run --config configs/synthetic_pair.yaml --out results/acceptance_1a/linear
+python -m gardenia.cli run --config configs/synthetic_exponential.yaml --out results/acceptance_1a/exponential
+python -m gardenia.cli convergence --config configs/synthetic_pair.yaml --out results/acceptance_1a/convergence_linear
+python -m gardenia.cli convergence --config configs/synthetic_exponential.yaml --out results/acceptance_1a/convergence_exponential
+python scripts/acceptance_1a.py --out results/acceptance_1a
+```
+
+Новые каталоги обязательны. Валидатор требует `git_dirty: false`, совпадение SHA и версий,
+согласованность CSV/JSON, 26 строк каждой серии и выполнение допусков из CR-002.
+Результаты остаются вне Git; формальное закрытие 1А — решение ревьюера по материалам, а не автоматический статус тестов.

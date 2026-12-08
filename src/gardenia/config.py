@@ -1,11 +1,14 @@
 """Strict YAML configuration for the two-scenario synthetic experiment."""
 
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import yaml
 
 from gardenia.physics.synthetic import SYNTHETIC_MODELS
+from gardenia.physics.base import ScalarModel
+from gardenia.references import AnalyticalReference
 from gardenia.solvers import SolverSettings
 
 
@@ -52,6 +55,44 @@ class Scenario:
         except TypeError as error:
             raise ValueError(f"Invalid parameters for {self.model}: {error}") from error
 
+    def build_reference(self) -> AnalyticalReference | None:
+        # Only this explicit synthetic adapter knows the analytical methods.
+        model = self.build()
+        return AnalyticalReference(event_time=model.event_time, trajectory=model.exact)
+
+    def to_dict(self):
+        return {"model": self.model, "params": self.params}
+
+
+@dataclass(frozen=True)
+class ProgrammaticScenario(Scenario):
+    """Trusted Python factory; never loaded or executed from YAML.
+
+    A fresh model is built for each run/settings combination. The factory must
+    accept params as keyword arguments. No analytical methods are inspected.
+    """
+
+    factory: Callable[..., ScalarModel]
+    reference: AnalyticalReference | None = None
+
+    def build(self):
+        if not isinstance(self.model, str) or not self.model.strip():
+            raise ValueError("model must be a nonempty descriptive name")
+        if not isinstance(self.params, dict) or not callable(self.factory):
+            raise ValueError("params must be a mapping and factory must be callable")
+        if self.reference is not None and not isinstance(self.reference, AnalyticalReference):
+            raise ValueError("reference must be AnalyticalReference or None")
+        model = self.factory(**self.params)
+        if not callable(model):
+            raise ValueError("factory must return a callable model")
+        return model
+
+    def build_reference(self) -> AnalyticalReference | None:
+        return self.reference
+
+    def to_dict(self):
+        return {**super().to_dict(), "source": "python_api"}
+
 
 @dataclass(frozen=True)
 class ExperimentConfig:
@@ -74,7 +115,11 @@ class ExperimentConfig:
             scenario.build()
 
     def to_dict(self):
-        return asdict(self)
+        return {
+            "experiment_id": self.experiment_id, "kind": self.kind,
+            "solver": asdict(self.solver),
+            "scenarios": {name: scenario.to_dict() for name, scenario in self.scenarios.items()},
+        }
 
 
 def load_config(path: str | Path) -> ExperimentConfig:
