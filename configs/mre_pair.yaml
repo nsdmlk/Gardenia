@@ -1,0 +1,21 @@
+experiment_id: GDN-EXP-001
+kind: mre
+physics:
+  R0_m: 6.2
+  a_m: 1.9
+  B0_T: 5.51
+  q_s: 1.5
+  m: 3
+  beta_p: 0.5
+  epsilon_mode: local
+  lengths_mode: unit_m
+  current_factor: 1.0
+  offset_model: gaussian_at_rs
+solver:
+  w0_m: 0.1247
+  w_stop_m: 0.001
+  s_end: 0.2
+  rtol: 1.0e-8
+  atol_m: 1.0e-10
+  max_step_norm: 1.0e-4
+  output_points: 201

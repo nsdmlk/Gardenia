@@ -1,4 +1,4 @@
-name: Cycle 1A numerical core
+name: Cycle 1 numerical core and MRE
 
 on: [push, pull_request]
 
@@ -33,5 +33,15 @@ jobs:
         with:
           name: acceptance-1a-${{ github.event.pull_request.head.sha || github.sha }}
           path: results/acceptance_1a/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Stage 1B primary series and convergence
+        run: python -m gardenia.cli mre-study --config configs/mre_pair.yaml --out results/acceptance_1b
+      - uses: actions/upload-artifact@v4
+        with:
+          name: acceptance-1b-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            results/acceptance_1b/
+            results/acceptance_1a/pytest.log
           if-no-files-found: error
           retention-days: 90

@@ -127,6 +127,9 @@ def load_config(path: str | Path) -> ExperimentConfig:
         raw = yaml.load(Path(path).read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
     except yaml.YAMLError as error:
         raise ValueError(f"Invalid YAML: {error}") from error
+    if isinstance(raw, dict) and raw.get("kind") == "mre":
+        from gardenia.mre_config import load_mre_config
+        return load_mre_config(raw)
     require_fields(raw, ("experiment_id", "kind", "solver", "scenarios"), (), "experiment")
     require_fields(
         raw["solver"], ("w0_m", "w_stop_m", "s_end", "rtol", "atol_m", "output_points"),
