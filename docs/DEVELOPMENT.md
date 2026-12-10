@@ -1,0 +1,265 @@
+# Developer guide
+
+[← Project overview](../README.md)
+
+Installation, model interfaces, numerical checks and acceptance artifacts. Run all commands from the repository root.
+
+## Numerical Core of Stage 1A
+
+The current software work follows the [TZ v1.2](TZ_v1.2/Gardenia_C01_v1.2/Gardenia_Cycle_01_Independent_Developer_TZ_v1.2.md).
+A synthetic experiment `GDN-C01-SYNTH-001` and an exponential trajectory check have been implemented.
+Stage 1B implements the working magnetic-island model below. Stage 1C (1В) is planned; scientific acceptance is separate from software checks.
+
+### Installation
+
+The supported version is **Python 3.12**. Exact versions of direct and transitive dependencies are located in `requirements-lock.txt`.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-lock.txt
+python -m pip install --no-deps --no-build-isolation -e .
+python -m pytest -q
+```
+
+On Windows, the environment is activated with the command `.venv\Scripts\activate`.
+Installation downloads dependencies. Computations are performed locally on CPU, and plots are built via Agg.
+
+### Architecture
+
+```mermaid
+flowchart LR
+    YAML["YAML"] --> Config["config.py — input validation"]
+    Config --> Experiment["experiment.py — launch and convergence"]
+    Model["ScalarModel — derivative dw/ds"] --> Solver["solvers.py — RK45 and event"]
+    Experiment --> Solver
+    Solver --> Result["SolveResult — trajectory and status"]
+    Result --> Metrics["metrics.py — times and ratio"]
+    Result --> Plot["plotting.py — Agg plot"]
+    Metrics --> Files["CSV / JSON / YAML / PNG"]
+    Plot --> Files
+```
+
+| File | Responsibility |
+|---|---|
+| `physics/base.py` | Contract `model(s, w) -> dw_ds` |
+| `physics/synthetic.py` | Linear decay, exponential, constant state, and growth; analytical references |
+| `solvers.py` | Settings, value validation, RK45, descending terminal event, and solution sampling |
+| `validation.py` | Validation of numerical scalars for type, finiteness, and sign |
+| `config.py` | Safe YAML loading, field validation, and explicit model registry |
+| `references.py` | Optional analytical evidence; independent event and trajectory callbacks |
+| `metrics.py` | Statuses, event times, A/B ratio, and error relative to analytics |
+| `experiment.py` | Paired runs, independent convergence series, export, and metadata |
+| `plotting.py` | Trajectory plot with threshold and events |
+| `cli.py` | Commands `run` and `convergence`, exit codes |
+
+### Running Experiments
+
+From the repository root after installation:
+
+```bash
+python -m gardenia.cli run --config configs/synthetic_pair.yaml --out results/synthetic_pair
+python -m gardenia.cli run --config configs/synthetic_exponential.yaml --out results/synthetic_exponential
+python -m gardenia.cli convergence --config configs/synthetic_pair.yaml --out results/convergence_linear
+python -m gardenia.cli convergence --config configs/synthetic_exponential.yaml --out results/convergence_exponential
+```
+
+Each run requires a new result directory. To repeat, choose a different `--out` path.
+Two competing runs into the same directory are resolved by atomic directory creation — only the first continues.
+
+| Experiment | Analytical result |
+|---|---|
+| Linear pair | `s_A = 8`, `s_B = 4`, `R = 2` |
+| Exponential | For both control trajectories `s* = 2 ln(10) ≈ 4.605170186`, `R = 1` |
+
+A regular run saves `config_resolved.yaml`, `trajectory_A.csv`, `trajectory_B.csv`,
+`metrics.json`, `metadata.json`, and `trajectories.png`.
+A convergence series saves the configuration, `convergence.csv`, and metadata.
+One of `rtol`, `atol_m`, `max_step_norm`, the number of output points is varied; a joint exact run is added.
+The CSV includes individual times, analytical trajectory errors, the A/B ratio, and all settings.
+
+### Contract and Error Handling
+
+```python
+from gardenia import SolverSettings, solve
+from gardenia.physics.synthetic import ConstantDecay
+
+settings = SolverSettings(w0_m=0.09, w_stop_m=0.01, s_end=20)
+result = solve(ConstantDecay(k=0.01), settings)
+print(result.status, result.stop_s)
+```
+
+| Situation | Result |
+|---|---|
+| Threshold reached | `event_reached`, time and last point taken from the SciPy event |
+| Horizon reached | `horizon_reached`, `stop_s = None`, CLI exits with code 0 |
+| Integrator failure | `solver_failed`, diagnostics and trajectory only on the available interval; CLI returns 1 |
+| Model exception or invalid derivative | `solver_failed`; the known initial point and message are saved, since SciPy does not return a partial solution when a callback raises |
+| Invalid inputs | `ValueError` before integration; CLI returns 1 |
+| No event for A/B | Ratio and its error are recorded as JSON `null` with an explanation |
+
+Time `s` is dimensionless, `w` and `atol_m` are specified in meters. The number of output points controls only the sampling of the completed solution.
+YAML accepts one of the names `max_step_s` or `max_step_norm`; the saved configuration uses `max_step_norm`.
+Both fields simultaneously, unknown fields, and duplicate keys are rejected.
+Tolerances below the internal SciPy bound for `rtol` are raised to `100 * eps`; the actual value is recorded in the result.
+Synthetic functions are also defined for negative trial states of RK45.
+
+Metadata contains versions, UTC time, method, actual settings, and the number of derivative evaluations.
+Git commit and the modified-checkout flag are saved when Git is available.
+`run_status=running` denotes an incomplete export; final values are `complete` or `solver_failed`.
+
+### Модель без аналитического решения (CR-001)
+
+Полный конвейер принимает фабрику модели через `ProgrammaticScenario`. Контракт модели —
+только `__call__(s, w) -> float`. Для каждого расчёта создаётся новый экземпляр.
+
+```python
+from gardenia.config import ExperimentConfig, ProgrammaticScenario
+from gardenia.experiment import run_experiment, run_convergence
+from gardenia.solvers import SolverSettings
+
+class Decay:
+    def __init__(self, k):
+        self.k = k
+
+    def __call__(self, s, w):
+        return -self.k
+
+config = ExperimentConfig(
+    experiment_id="RHS-ONLY",
+    solver=SolverSettings(w0_m=0.09, w_stop_m=0.01, s_end=20),
+    scenarios={
+        "A": ProgrammaticScenario("decay", {"k": 0.01}, factory=Decay),
+        "B": ProgrammaticScenario("decay", {"k": 0.02}, factory=Decay),
+    },
+)
+run_experiment(config, "results/rhs_only")
+run_convergence(config, "results/rhs_only_convergence")
+```
+
+| Случай | Поведение |
+|---|---|
+| Эталон не передан | Времена, отношение A/B, статусы и экспорт доступны; сравнительные поля — `null` в JSON и пустые ячейки CSV |
+| Эталон передан | `AnalyticalReference(event_time=..., trajectory=...)` из `gardenia.references`; каждый callback необязателен, объект передаётся как `reference=` сценария |
+| Неверный эталон | Исключение callback распространяется; неконечное/неположительное время или некорректный массив траектории вызывают `ValueError`; это не отсутствие эталона |
+| Штатный синтетический YAML | Адаптер `Scenario.build_reference()` предоставляет прежнюю аналитику автоматически |
+
+Callback `event_time(w0, w_stop)` возвращает положительное время или `None`, если события нет.
+Callback `trajectory(s_array, w0)` возвращает конечный массив ширин той же формы, в метрах.
+`ScalarModel` и RK45 не зависят от этих callbacks. Обнаружение аналитических методов у пользовательской модели не выполняется.
+
+В сохранённой конфигурации программного сценария записываются имя модели, параметры и `source: python_api`.
+Это описание запуска: для повторения требуется тот же Python-код фабрики и явное создание конфигурации.
+YAML не загружает фабрики или callbacks, а `load_config` отклоняет такие записи; реестр YAML остаётся синтетическим.
+Конфигурация MRE реализована отдельно для этапа 1Б; см. раздел ниже.
+
+### Review Checks
+
+| TZ Tests | File |
+|---|---|
+| T01–T07, T09–T13; custom model and integrator step failure | `tests/test_solvers.py` |
+| YAML validation and compatibility with the original config | `tests/test_config.py` |
+| T08, T13–T15; export, CLI, result protection, and convergence series | `tests/test_experiments.py` |
+| CR01-T01–T03; модель без аналитики, частичные эталоны и их ошибки | `tests/test_optional_references.py` |
+
+CR01-T04 проверяется повтором существующих тестов синтетики; допуски T01–T15 сохранены.
+
+### Первичные материалы приёмки (CR-002)
+
+Workflow `.github/workflows/tests.yml` устанавливает закреплённые зависимости на Python 3.12,
+проверяет чистоту checkout и тестирует конкретный SHA ветки PR (не временный merge-коммит).
+Затем выполняет два базовых запуска и две серии сходимости, проверяет файлы скриптом
+`scripts/acceptance_1a.py` и публикует artifact `acceptance-1a-<SHA>` со сроком хранения 90 дней.
+
+В [GitHub Actions](https://github.com/nsdmlk/Gardenia/actions/workflows/tests.yml) выберите успешный запуск нужного SHA,
+затем **Artifacts → acceptance-1a-\<SHA\>**. Архив содержит 18 первичных файлов,
+`pytest.log` и `acceptance_report.md` со сводкой, SHA, окружением, командами и ссылкой на CI.
+Скачивание артефакта может требовать входа в GitHub. До истечения срока хранения сохраните архив для долгосрочной приёмки.
+
+Локальное воспроизведение: используйте отдельный чистый checkout зафиксированного коммита и новое окружение
+Python 3.12, установите зависимости по разделу «Installation». В Bash/Zsh выполните:
+
+```bash
+mkdir -p results/acceptance_1a
+set -o pipefail
+python -m pytest -q 2>&1 | tee results/acceptance_1a/pytest.log
+python -m gardenia.cli run --config configs/synthetic_pair.yaml --out results/acceptance_1a/linear
+python -m gardenia.cli run --config configs/synthetic_exponential.yaml --out results/acceptance_1a/exponential
+python -m gardenia.cli convergence --config configs/synthetic_pair.yaml --out results/acceptance_1a/convergence_linear
+python -m gardenia.cli convergence --config configs/synthetic_exponential.yaml --out results/acceptance_1a/convergence_exponential
+python scripts/acceptance_1a.py --out results/acceptance_1a
+```
+
+Новые каталоги обязательны. Валидатор требует `git_dirty: false`, совпадение SHA и версий,
+согласованность CSV/JSON, 26 строк каждой серии и выполнение допусков из CR-002.
+Результаты остаются вне Git; формальное закрытие 1А — решение ревьюера по материалам, а не автоматический статус тестов.
+
+## Этап 1Б — магнитный остров (MRE)
+
+Реализация следует [ТЗ v1.2, §§11–13](TZ_v1.2/Gardenia_C01_v1.2/Gardenia_Cycle_01_Independent_Developer_TZ_v1.2.md).
+Рабочая модель реализована независимо: production-код не импортирует контрольный `cycle1_mre.py`.
+Сравниваются A (фиксированный профиль ECCD) и B (профиль зависит от текущей полной ширины W).
+
+```mermaid
+flowchart LR
+    YAML["mre_pair.yaml"] --> Model["MRE: геометрия, профили, три вклада"]
+    Model --> Adapter["Численное продолжение F(Wstop)"]
+    Adapter --> RK["Общий RK45 из 1А"]
+    Model --> Quad["Квадратура 1/−F с разбиением"]
+    RK --> Compare["Времена, 10 пар, альтернативы, сходимость"]
+    Quad --> Compare
+    Data["Таблица 2: неизменные исходные данные"] --> Compare
+    Compare --> Export["CSV, JSON, YAML, PNG, отчёт"]
+```
+
+| Компонент | Назначение |
+|---|---|
+| `physics/mre.py` | Физическая RHS, диагностика, явно отдельное численное продолжение, квадратура |
+| `mre_config.py` | Строгая конфигурация мгновенного центрированного опыта 1Б |
+| `mre_experiment.py` | Основная серия, три альтернативы, сходимость, свободная ветвь и отчёт |
+| `data/table2.csv` | Копия исходной таблицы из комплекта v1.2; SHA-256 сохраняется в метаданных |
+| `tests/test_mre.py` | M01–M07, сравнение с контрольными результатами, экспорт и недопустимые входы |
+
+После установки по разделу Installation:
+
+```bash
+python -m gardenia.cli run --config configs/mre_pair.yaml --out results/mre_control
+python -m gardenia.cli mre-study --config configs/mre_pair.yaml --out results/acceptance_1b
+python -m pytest -q
+```
+
+`run` сохраняет пару с диагностическими столбцами: j₀, d, I_CD, η_CD, перекрытие,
+три вклада D (м⁻¹) и dW/ds. В метаданных — конвенции, версия модели/данных,
+SHA исходной таблицы, настройки, nfev и число пробных вызовов продолжения.
+Во всех результатах s безразмерно, W в метрах; τᵣ и времена в секундах — null.
+
+| Результат `mre-study` | Содержание |
+|---|---|
+| `control/` | Контроль W₀=0.1247 м, порог 0.001 м |
+| `pairs/` | Траектории, графики, конфигурации и диагностика всех 40 пар |
+| `table2_comparison.csv` | 10 основных пар при нулевом смещении и мгновенном включении |
+| `alternatives.csv` | База + три альтернативы ε/Lq/Lp/C_I, 40 пар вместе с базой |
+| `convergence.csv` | 17 конфигураций × 2 сценария: отдельные rtol, atol, max_step, Wstop и joint_fine |
+| `free_rhs.csv`, `free_trajectory.csv` | Свободная ветвь без ECCD; отдельная научная диагностика |
+| `ratios.png`, `summary.json`, `report.md` | Сравнение с публикацией, численные критерии, ограничения и происхождение |
+
+Для квадратуры проверяется F<0 на 2049 узлах каждого непрерывного интервала и в узлах интегрирования.
+Это численная диагностика возможных равновесий; при неубывающей ветви эталон явно недоступен.
+Интеграл разбивается при W=2d(W), разрыв η не сглаживается. Пробные W ниже порога получают F(Wstop)
+только в адаптере; физическая RHS не вызывается при W≤0. Состояние траектории не обрезается.
+
+Численная приёмка проверяет ошибку каждого времени RK45/quad ≤1e−5 для основной серии и base/joint_fine.
+M06 дополнительно сравнивает отношения с отдельным контрольным расчётом в допуске 2e−5.
+Чувствительность отношения к порогам 0.002–0.0001 м отмечается отдельным флагом при превышении 0.5%.
+Согласие с публикацией и попадание в 5% не используются для подгонки коэффициентов и не являются критерием программного успеха.
+При численном отказе или невыполнении численных критериев `mre-study` возвращает ненулевой код;
+пропуски сохраняются как null/пустые ячейки, не заменяются горизонтом или нулём.
+
+Ориентир квадратуры рабочей модели: s_A≈0.0111885566691, s_B≈0.00697954564173, R≈1.60304943093.
+Опубликованное отношение 11.432/7.067≈1.61765954436 — отдельная метрика сравнения.
+Параметры local/unit_m/C_I=1 остаются рабочими конвенциями. Согласие на исходной серии,
+использованной при выборе конвенций, не является независимой валидацией реальной плазмы.
+
+CI выполняет тесты 1А/1Б и публикует `acceptance-1b-<SHA>` с результатами и журналом pytest (90 дней).
+Конфигурация 1Б намеренно не включает секундную калибровку и задержку: полная серия 60 пар,
+точная стыковка включения и M08–M12 относятся к следующему этапу 1В. RL не входит в цикл 1.
