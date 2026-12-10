@@ -8,7 +8,7 @@ from matplotlib.figure import Figure
 from gardenia.solvers import SolveResult
 
 
-def plot_trajectories(results: dict[str, SolveResult], path: Path) -> None:
+def plot_trajectories(results: dict[str, SolveResult], path: Path, title="Синтетический тест") -> None:
     figure = Figure(figsize=(8, 5), layout="constrained")
     FigureCanvasAgg(figure)
     axis = figure.subplots()
@@ -19,7 +19,7 @@ def plot_trajectories(results: dict[str, SolveResult], path: Path) -> None:
     threshold = results["A"].settings.w_stop_m
     axis.axhline(threshold, linestyle="--", color="grey", label="Порог остановки")
     axis.set(
-        title="Синтетический тест",
+        title=title,
         xlabel="Нормированное время s (безразм.)",
         ylabel="w (м)",
     )
