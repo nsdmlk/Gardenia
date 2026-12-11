@@ -45,3 +45,14 @@ jobs:
             results/acceptance_1a/pytest.log
           if-no-files-found: error
           retention-days: 90
+      - name: Stage 1C offsets, delays and calibrated diagnostics
+        run: python -m gardenia.cli mre-extended --config configs/mre_pair.yaml --out results/acceptance_1c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acceptance-1c-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            results/acceptance_1c/
+            results/acceptance_1a/pytest.log
+          if-no-files-found: error
+          retention-days: 90

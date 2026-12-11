@@ -34,13 +34,13 @@ Our proposed method combines a **physical reference action** with **adaptive tem
 | Stage | Scope | Status |
 |---|---|---|
 | **1A · Numerical core** | Scalar ODE integration, events, optional references and reproducible exports | Accepted by the physicist |
-| **1B · Magnetic island** | Independent working MRE, 10 primary A/B pairs, alternative conventions and convergence | Implemented; physical review pending |
-| **1C / 1В · Extended diagnostics** | 60 pairs, offsets, delayed ECCD and time-scale interpretation | Planned |
+| **1B · Magnetic island** | Independent working MRE, 10 primary A/B pairs, alternative conventions and convergence | Reviewed by the physicist; continuation approved |
+| **1C / 1В · Extended diagnostics** | 60 pairs, offsets, delayed ECCD and time-scale interpretation | Implemented; results awaiting physics review |
 | **Learning-based control** | Physical baselines, RL experiments and uncertainty-aware control | Future research |
 
 The Stage 1B reference configuration reproduces the **published A/B time ratios** with **0.925% RMS error** across ten pairs. Numerical agreement is checked separately against quadrature. These are comparisons within a working reduced model and do not establish validation against real plasma measurements.
 
-[View implementation and CI →](https://github.com/nsdmlk/Gardenia/pull/3) · [Review the physical specification →](docs/TZ_v1.2/Gardenia_C01_v1.2/Gardenia_Cycle_01_Independent_Developer_TZ_v1.2.md)
+[Review Stage 1B findings →](docs/GDN-C01-1B-REPORT.md) · [Review the physical specification →](docs/TZ_v1.2/Gardenia_C01_v1.2/Gardenia_Cycle_01_Independent_Developer_TZ_v1.2.md)
 
 ## Quick start
 
@@ -57,6 +57,9 @@ python -m gardenia.cli run --config configs/mre_pair.yaml --out results/mre_cont
 
 # Run the complete Stage 1B study.
 python -m gardenia.cli mre-study --config configs/mre_pair.yaml --out results/mre_study
+
+# Run Stage 1C: 60 pairs with offsets and delayed ECCD.
+python -m gardenia.cli mre-extended --config configs/mre_pair.yaml --out results/mre_extended
 ```
 
 On Windows, activate with `.venv\Scripts\activate`. Each run needs a new output directory. Results include trajectories, parameters, diagnostics, metrics and plots; the full study adds comparisons, convergence tables and a report.
@@ -72,6 +75,8 @@ Run all checks with `python -m pytest -q`.
 | [Physics review brief](docs/GDN-C01-PHYS-REQ-001.md) | Open physical questions and responsibilities |
 | [Source data and provenance](docs/TZ_v1.2/Gardenia_C01_v1.2/data/README.md) | Published Table 2, units and interpretation |
 | [Stage 1A results](docs/GDN-C01-SYNTH-001_RESULTS.md) | Initial synthetic experiments and links to acceptance instructions |
+| [Stage 1B physics review](docs/GDN-C01-1B-REPORT.md) | Accepted working conventions, physical limitations and permission to continue |
+| [Stage 1C results](docs/GDN-C01-1C-RESULTS.md) | Extended diagnostics, calibrated times and the delayed-ECCD discrepancy |
 | [CI & experiment artifacts](https://github.com/nsdmlk/Gardenia/actions/workflows/tests.yml) | Test runs and downloadable acceptance bundles for each revision |
 
 <details>

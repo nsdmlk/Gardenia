@@ -1,4 +1,4 @@
-"""Command-line entry point for Cycle 1A experiments."""
+"""Command-line entry point for Cycle 1 numerical experiments."""
 
 import argparse
 from pathlib import Path
@@ -9,8 +9,8 @@ from gardenia.experiment import run_convergence, run_experiment
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="Gardenia: синтетические эксперименты этапа 1А")
-    parser.add_argument("command", choices=("run", "convergence", "mre-study"))
+    parser = argparse.ArgumentParser(description="Gardenia: численные эксперименты цикла 1")
+    parser.add_argument("command", choices=("run", "convergence", "mre-study", "mre-extended"))
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True, help="Новый каталог результатов")
     args = parser.parse_args(argv)
@@ -18,15 +18,18 @@ def main(argv=None) -> int:
         config = load_config(args.config)
         if config.kind == "mre":
             from gardenia.mre_experiment import save_pair, study
-            if args.command == "mre-study":
+            if args.command == "mre-extended":
+                from gardenia.mre_extended import study as extended_study
+                success = extended_study(config, args.out)
+            elif args.command == "mre-study":
                 success = study(config, args.out)
             elif args.command == "run":
                 metrics = save_pair(config, args.out)
                 success = all(r['status'] != 'solver_failed' for r in metrics['scenarios'].values())
             else:
                 raise ValueError('Use mre-study for Stage 1B convergence and the primary series')
-        elif args.command == "mre-study":
-            raise ValueError('mre-study requires kind: mre')
+        elif args.command in ("mre-study", "mre-extended"):
+            raise ValueError(f'{args.command} requires kind: mre')
         elif args.command == "convergence":
             success = run_convergence(config, args.out)
         else:

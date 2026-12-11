@@ -19,7 +19,7 @@ from gardenia.solvers import solve
 from gardenia.mre_config import DATA_VERSION, MODEL_VERSION
 
 
-def table_data():
+def table_data(*, full=False):
     raw = files('gardenia').joinpath('data/table2.csv').read_bytes()
     rows = [{k: float(v) for k, v in row.items()} for row in csv.DictReader(raw.decode().splitlines())]
     keys = {(r['w0_m'], r['offset_m'], r['delay_seconds']) for r in rows}
@@ -29,7 +29,8 @@ def table_data():
         raise ValueError('Invalid Table 2: expected 60 unique finite cases')
     if any(r['tA_pub_seconds'] <= 0 or r['tB_pub_seconds'] <= 0 for r in rows):
         raise ValueError('Published times must be positive')
-    return [r for r in rows if r['offset_m'] == r['delay_seconds'] == 0], hashlib.sha256(raw).hexdigest()
+    selected = rows if full else [r for r in rows if r['offset_m'] == r['delay_seconds'] == 0]
+    return selected, hashlib.sha256(raw).hexdigest()
 
 
 def write_csv(path, rows):
