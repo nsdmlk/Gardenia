@@ -10,11 +10,17 @@ from gardenia.experiment import run_convergence, run_experiment
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Gardenia: численные эксперименты цикла 1")
-    parser.add_argument("command", choices=("run", "convergence", "mre-study", "mre-extended"))
+    parser.add_argument("command", choices=("run", "convergence", "mre-study", "mre-extended", "env-run"))
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True, help="Новый каталог результатов")
     args = parser.parse_args(argv)
     try:
+        if args.command == "env-run":
+            from gardenia.environment.config import load_environment_config
+            from gardenia.environment.experiment import run_environment
+            success = run_environment(load_environment_config(args.config), args.out)
+            print(f"Результаты: {args.out}")
+            return 0 if success else 1
         config = load_config(args.config)
         if config.kind == "mre":
             from gardenia.mre_experiment import save_pair, study

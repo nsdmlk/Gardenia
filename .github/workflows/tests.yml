@@ -1,4 +1,4 @@
-name: Cycle 1 numerical core and MRE
+name: Numerical core, MRE and Stage 2A environment
 
 on: [push, pull_request]
 
@@ -54,5 +54,14 @@ jobs:
           path: |
             results/acceptance_1c/
             results/acceptance_1a/pytest.log
+          if-no-files-found: error
+          retention-days: 90
+      - name: Stage 2A clean acceptance and legacy regression
+        run: python scripts/acceptance_2a.py --out results/acceptance_2a
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: acceptance-2a-${{ github.event.pull_request.head.sha || github.sha }}
+          path: results/acceptance_2a/
           if-no-files-found: error
           retention-days: 90

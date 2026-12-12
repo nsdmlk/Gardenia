@@ -1,0 +1,10 @@
+{
+  "source_sha": "e6ca61805fa89b98ec0bdf68644374bc42e8c9f2",
+  "files": {
+    "src/gardenia/physics/mre.py": "ee9a4218decf43d3e4fb95da066f1266236b663683bbade2bc086b8ba8c09ce9",
+    "src/gardenia/data/table2.csv": "8b52161bd54d9609cf81850ff951fae21897e7c4c89ba350ad6cc737060d5117",
+    "configs/mre_pair.yaml": "4301c27d5ab60982c2414aaf7468595992906286d048c46c5c8e58da81488514",
+    "requirements-lock.txt": "fcbe1630ee6ca95c96a4a34c75191dfa2ed3b7ca88ab89a997ce5bc663fb98b4",
+    "docs/TZ_v1.2/Gardenia_C01_v1.2/reference_results/table2_comparison.csv": "24713770c40b8480cba05f11c10335d3dfb60d87aa1f354639d01dfa86ce5c44"
+  }
+}

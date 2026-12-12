@@ -1,6 +1,7 @@
 """Scalar RK45 integration with a terminal downward threshold event."""
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, replace, field
+from collections.abc import Callable
 from numbers import Integral
 from typing import Literal
 
@@ -43,6 +44,7 @@ class SolveResult:
     nfev: int
     message: str
     settings: SolverSettings
+    dense: Callable | None = field(default=None, repr=False, compare=False)
 
 
 def solve(model: ScalarModel, settings: SolverSettings) -> SolveResult:
@@ -108,4 +110,4 @@ def solve(model: ScalarModel, settings: SolverSettings) -> SolveResult:
         widths = solution.sol(times)[0]
     if stop_s is not None:
         widths[-1] = solution.y_events[0][0, 0]
-    return SolveResult(times, widths, status, stop_s, evaluations, solution.message, settings)
+    return SolveResult(times, widths, status, stop_s, evaluations, solution.message, settings, solution.sol)

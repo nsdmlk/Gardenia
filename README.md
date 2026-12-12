@@ -36,6 +36,7 @@ Our proposed method combines a **physical reference action** with **adaptive tem
 | **1A · Numerical core** | Scalar ODE integration, events, optional references and reproducible exports | Accepted by the physicist |
 | **1B · Magnetic island** | Independent working MRE, 10 primary A/B pairs, alternative conventions and convergence | Reviewed by the physicist; continuation approved |
 | **1C / 1В · Extended diagnostics** | 60 pairs, offsets, delayed ECCD and time-scale interpretation | Implemented; results awaiting physics review |
+| **2A · Stepped environment** | Replaceable physics, reset/step, exact observations and legacy regression | Implemented; review pending |
 | **Learning-based control** | Physical baselines, RL experiments and uncertainty-aware control | Future research |
 
 The Stage 1B reference configuration reproduces the **published A/B time ratios** with **0.925% RMS error** across ten pairs. Numerical agreement is checked separately against quadrature. These are comparisons within a working reduced model and do not establish validation against real plasma measurements.
@@ -65,6 +66,14 @@ python -m gardenia.cli mre-extended --config configs/mre_pair.yaml --out results
 On Windows, activate with `.venv\Scripts\activate`. Each run needs a new output directory. Results include trajectories, parameters, diagnostics, metrics and plots; the full study adds comparisons, convergence tables and a report.
 
 Run all checks with `python -m pytest -q`.
+
+```bash
+# Stage 2A: stepped environment and clean-checkout acceptance.
+python -m gardenia.cli env-run --config configs/c02_2a_legacy.yaml --out results/2a_legacy
+python scripts/acceptance_2a.py --out results/acceptance_2a
+```
+
+The Stage 2A example uses tighter solver tolerances to verify widths near the stopping threshold. See the [numerical findings](docs/GDN-C02-2A-RESULTS.md).
 
 ## Documentation
 
