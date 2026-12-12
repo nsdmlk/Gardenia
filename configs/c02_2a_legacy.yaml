@@ -1,0 +1,14 @@
+experiment_id: GDN-C02-2A-LEGACY
+model:
+  id: mre_v1_2_legacy
+  scenario: A
+  parameters: {epsilon_mode: local, lengths_mode: unit_m, current_factor: 1.0}
+time_scale:
+  tau_s: 1021.7582426484305
+  kind: calibrated
+  source: 'Cycle 1C: 11.432 / s_A_quad(control), W_stop=0.001 m'
+episode: {w0_m: 0.1247, w_stop_m: 0.001, horizon_s: 30.0, control_dt_s: 0.5}
+solver: {rtol: 1.0e-12, atol_m: 1.0e-14, max_step_norm: 1.0e-5, output_points: 21}
+schedule:
+  - {t_s: 0.0, enabled: false, offset_m: 0.0}
+  - {t_s: 2.0, enabled: true, offset_m: 0.0}
