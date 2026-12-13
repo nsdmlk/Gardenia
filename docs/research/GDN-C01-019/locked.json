@@ -1,0 +1,15 @@
+{
+  "qa": 4.64876033,
+  "nu": 2,
+  "shape": 1,
+  "tau": 0.05,
+  "r0": 0.5910615038395308,
+  "C": 0.1692994019932117,
+  "norm": 0.32911537276,
+  "z": 0.16888357313051205,
+  "f": 0.3175799626703414,
+  "B": 1.0,
+  "source": "58477",
+  "test": "56027 pre-control: first positive resolved W >= 20mm until local control. Missing inputs held at training plateau. Compare RMSE vs persistence. No tuning.",
+  "hash": "655213ccf7ddb6176e6ffc32f77e0f2e38caf54e8c9e66acad4fe4c9e41c819e"
+}
