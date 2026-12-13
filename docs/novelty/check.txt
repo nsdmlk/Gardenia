@@ -1,0 +1,17 @@
+journal 120/120
+channels [0, 1, 2, 3, 4, 5] bound_ms 51.75 first_gap_c_ms 947.5 chain [('0.1654', '0.1749', -2663, 1051), ('0.2047', '0.2047', 844, 2081), ('0.1853', '0.1853', 970, 2202)]
+channels [0, 1] bound_ms 0.0 first_gap_c_ms 1051.0 chain []
+channels [2, 3] bound_ms 0.0 first_gap_c_ms 842.0 chain []
+channels [4, 5] bound_ms 0.0 first_gap_c_ms 0.0 chain []
+channels [0, 2, 4] bound_ms 0.0 first_gap_c_ms 162.0 chain []
+channels [1, 3, 5] bound_ms 0.0 first_gap_c_ms 1051.0 chain []
+c_ms 0 disjoint [3, 3, 3, 3, 2, 2, 2, 2, 2] 22
+c_ms 2000 disjoint [2, 3, 2, 2, 3, 2, 2, 2, 2, 2] 22
+all clocks 221 minimum disjoint bound 3 example c_ms 1050
+channels [0, 1, 2, 3, 4, 5] disjoint at 0 and 2 s [22, 22]
+channels [0, 1] disjoint at 0 and 2 s [5, 9]
+channels [2, 3] disjoint at 0 and 2 s [9, 8]
+channels [4, 5] disjoint at 0 and 2 s [0, 3]
+fixed clock ms, pairwise lower bound ms, indices 0 (525.5, 5, 6)
+fixed clock ms, pairwise lower bound ms, indices 2000 (101.0, 7, 7)
+positive control passed
