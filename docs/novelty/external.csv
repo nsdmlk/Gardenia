@@ -1,0 +1,4 @@
+t1_tauA,t2_tauA,weak_delta,moderate_delta,strong_delta,error_bound_tauA,lambda_min
+16000,18000,900,-100,-300,150.0,3/20
+16000,24000,1400,300,-1300,650.0,13/80
+18000,24000,500,400,-1000,250.0,1/6
