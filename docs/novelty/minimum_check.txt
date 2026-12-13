@@ -1,0 +1,12 @@
+count0 22 15146.0 1052.0 ties 0
+count2000 22 2734.0 524.0 ties 0
+fewest 3 427.0 208.0 ties 0
+fewest_weak 3 424.0 207.0 ties 4
+integer_strict 6 287.0 52.0 ties 0
+max0 43 15124.0 525.5 ties 22
+max2000 47 2414.0 101.0 ties 26
+minimax 6 285.0 51.75 ties 4
+minsum 4 285.0 103.5 ties 4
+sum0 22 15124.0 1051.0 ties 22
+sum2000 24 2371.0 302.0 ties 24
+PASS
