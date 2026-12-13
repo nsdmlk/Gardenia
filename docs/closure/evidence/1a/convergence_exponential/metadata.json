@@ -1,0 +1,17 @@
+{
+  "created_at_utc": "2026-12-13T09:43:28.182917+00:00",
+  "python": "3.12.13",
+  "versions": {
+    "gardenia": "0.1.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.7",
+    "PyYAML": "6.0.3"
+  },
+  "method": "RK45",
+  "git_commit": "44cf9e7322fabaee5c5a24e0e8957a8922922b8d",
+  "git_dirty": false,
+  "run_status": "complete",
+  "attempts": 26,
+  "failures": 0
+}

@@ -1,0 +1,95 @@
+{
+  "primary": {
+    "expected": 10,
+    "completed": 10,
+    "rms_pct": 0.9251967841041948,
+    "max_abs_pct": 1.6535361202417498,
+    "within_5": 10
+  },
+  "numerical_acceptance": true,
+  "convergence_attempts": 34,
+  "convergence_failures": 0,
+  "threshold_ratio_change": 1.358390724868059e-05,
+  "threshold_diagnostic_flag": false,
+  "control": {
+    "experiment_id": "GDN-EXP-001",
+    "kind": "mre",
+    "scenarios": {
+      "A": {
+        "status": "event_reached",
+        "stop_s": 0.01118858027684991,
+        "nfev": 1118,
+        "message": "A termination event occurred.",
+        "settings": {
+          "w0_m": 0.1247,
+          "w_stop_m": 0.001,
+          "s_end": 0.2,
+          "rtol": 1e-08,
+          "atol_m": 1e-10,
+          "max_step_norm": 0.0001,
+          "output_points": 201
+        },
+        "quadrature_time_s": 0.011188556669107836,
+        "quadrature_relative_error": 2.1099899452092785e-06,
+        "quadrature_unavailable_reason": null,
+        "continuation_calls": 19,
+        "w_at_on_m": 0.1247,
+        "s_on": 0.0,
+        "tau_r_seconds": null,
+        "tau_source": "none",
+        "t_event_seconds": null,
+        "t_post_seconds": null
+      },
+      "B": {
+        "status": "event_reached",
+        "stop_s": 0.006979545934868252,
+        "nfev": 956,
+        "message": "A termination event occurred.",
+        "settings": {
+          "w0_m": 0.1247,
+          "w_stop_m": 0.001,
+          "s_end": 0.2,
+          "rtol": 1e-08,
+          "atol_m": 1e-10,
+          "max_step_norm": 0.0001,
+          "output_points": 201
+        },
+        "quadrature_time_s": 0.006979545641728605,
+        "quadrature_relative_error": 4.1999817845805865e-08,
+        "quadrature_unavailable_reason": null,
+        "continuation_calls": 18,
+        "w_at_on_m": 0.1247,
+        "s_on": 0.0,
+        "tau_r_seconds": null,
+        "tau_source": "none",
+        "t_event_seconds": null,
+        "t_post_seconds": null
+      }
+    },
+    "ratio_A_over_B": 1.6030527460180846,
+    "ratio_reference": null,
+    "relative_error": null,
+    "ratio_unavailable_reason": null
+  },
+  "free_branch": {
+    "status": "horizon_reached",
+    "stop_s": null,
+    "nfev": 1208,
+    "message": "The solver successfully reached the end of the integration interval.",
+    "settings": {
+      "w0_m": 0.1247,
+      "w_stop_m": 0.001,
+      "s_end": 0.02,
+      "rtol": 1e-08,
+      "atol_m": 1e-10,
+      "max_step_norm": 0.0001,
+      "output_points": 201
+    },
+    "continuation_calls": 0
+  },
+  "limitations": [
+    "Working conventions; in-sample agreement only",
+    "No independent time scale; no seconds predicted",
+    "No RL or plasma validation"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "experiment_id": "GDN-C01-SYNTH-001",
+  "kind": "synthetic",
+  "scenarios": {
+    "A": {
+      "status": "event_reached",
+      "stop_s": 8.000000000000002,
+      "nfev": 488,
+      "message": "A termination event occurred.",
+      "settings": {
+        "w0_m": 0.09,
+        "w_stop_m": 0.01,
+        "s_end": 20.0,
+        "rtol": 1e-08,
+        "atol_m": 1e-10,
+        "max_step_norm": 0.1,
+        "output_points": 201
+      }
+    },
+    "B": {
+      "status": "event_reached",
+      "stop_s": 3.999999999999999,
+      "nfev": 248,
+      "message": "A termination event occurred.",
+      "settings": {
+        "w0_m": 0.09,
+        "w_stop_m": 0.01,
+        "s_end": 20.0,
+        "rtol": 1e-08,
+        "atol_m": 1e-10,
+        "max_step_norm": 0.1,
+        "output_points": 201
+      }
+    }
+  },
+  "ratio_A_over_B": 2.000000000000001,
+  "ratio_reference": 2.0,
+  "relative_error": 4.440892098500626e-16,
+  "ratio_unavailable_reason": null
+}

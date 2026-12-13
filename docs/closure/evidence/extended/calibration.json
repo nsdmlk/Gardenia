@@ -1,0 +1,13 @@
+{
+  "tau_source": "calibrated_table2_A_w0_0.1247_offset0_delay0",
+  "tau_r_seconds": 1021.7582426484306,
+  "scenario": "A",
+  "w0_m": 0.1247,
+  "offset_m": 0.0,
+  "delay_seconds": 0.0,
+  "w_stop_m": 0.001,
+  "quadrature_stop_s": 0.011188556669107836,
+  "published_seconds": 11.432,
+  "implied_eta_ohm_m": 6.067803638201322e-10,
+  "independent_time_scale": false
+}

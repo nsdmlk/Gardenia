@@ -1,0 +1,47 @@
+{
+  "created_at_utc": "2026-12-13T09:43:20.745021+00:00",
+  "python": "3.12.13",
+  "versions": {
+    "gardenia": "0.1.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.7",
+    "PyYAML": "6.0.3"
+  },
+  "method": "RK45",
+  "git_commit": "44cf9e7322fabaee5c5a24e0e8957a8922922b8d",
+  "git_dirty": false,
+  "run_status": "complete",
+  "scenarios": {
+    "A": {
+      "status": "event_reached",
+      "stop_s": 8.000000000000002,
+      "nfev": 488,
+      "message": "A termination event occurred.",
+      "settings": {
+        "w0_m": 0.09,
+        "w_stop_m": 0.01,
+        "s_end": 20.0,
+        "rtol": 1e-08,
+        "atol_m": 1e-10,
+        "max_step_norm": 0.1,
+        "output_points": 201
+      }
+    },
+    "B": {
+      "status": "event_reached",
+      "stop_s": 3.999999999999999,
+      "nfev": 248,
+      "message": "A termination event occurred.",
+      "settings": {
+        "w0_m": 0.09,
+        "w_stop_m": 0.01,
+        "s_end": 20.0,
+        "rtol": 1e-08,
+        "atol_m": 1e-10,
+        "max_step_norm": 0.1,
+        "output_points": 201
+      }
+    }
+  }
+}
