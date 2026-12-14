@@ -1,0 +1,8 @@
+family,N,fixed_violation,free_violation,fixed_gt51_74,free_gt51_74
+clean,2000,0,0,0,0
+clock,2000,1938,0,1762,0
+gain,2000,0,0,0,0
+memory,2000,1981,1862,1905,1578
+channel_bias,2000,1472,814,694,170
+noise,2000,0,0,0,0
+hidden_memory,2000,0,0,0,0
