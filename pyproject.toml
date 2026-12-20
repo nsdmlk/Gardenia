@@ -24,7 +24,7 @@ gardenia = "gardenia.cli:main"
 where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "theorem"]
 addopts = "-ra"
 
 [tool.setuptools.package-data]
