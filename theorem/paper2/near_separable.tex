@@ -1,0 +1,67 @@
+\section{Nearly separable scales}
+Let $R\ge1$ and suppose that positive $u_i,v_j$ satisfy
+\[
+ B_{ij}=u_i v_j\le s_{ij}\le R B_{ij}.
+\]
+Write $E_B,P_B$ for the budgets with scales $B$ and the same input
+and precedence constraints. The inclusions of intervals give
+$E\le E_B$ and $P_B\le RP$. Thus $E\le 2RP$ in general.
+The smallest admissible $R$ is the minimum ratio of the largest
+to the smallest entry after positive row and column scaling
+of $S$ \cite{scaling}. Neither the choice of scaling nor the
+comparison of budgets requires a new optimization method.
+
+\begin{theorem}\label{thm:near-two}
+For $\min(k,d)=2$ we have $E\le RP$. For each fixed $R\ge1$,
+the supremum of $E/P$ over instances with $P>0$ in this class
+is $R$, already for two chains of two rows in two columns.
+\end{theorem}
+\begin{proof}
+The upper bound follows from $E_B=P_B$. For the reverse bound take
+$a\to b$ and $c\to d$ as the two chains and let $0<t\le 1$. Set
+\[
+ X=\begin{pmatrix}0&1\\0&1\\1&0\\1&0\end{pmatrix},
+ \qquad
+ S=\begin{pmatrix}R&1\\1&R\\t&Rt\\Rt&t\end{pmatrix}.
+\]
+Use $u=(1,1,t,t)$ and $v=(1,1)$. In fact the cross ratio
+$s_{a1}s_{b2}/(s_{a2}s_{b1})=R^2$ is invariant under row and
+column scaling. No smaller factor can cover these scales.
+
+For $(a,c)$ and $(b,d)$ the cheaper orientation costs $1/(R+t)$
+since $R+t\ge 1+Rt$. For $(a,d)$ and $(b,c)$ it costs
+$1/[R(1+t)]$. The within-chain costs vanish, so $P=1/(R+t)$.
+Below $1/(1+t)$ the numerical arcs $b\to c$ and $d\to a$
+complete a directed cycle. At equality every row can be set to
+$(1/(1+t),t/(1+t))$. Thus
+\[
+ E=\frac{1}{1+t},\qquad
+ \frac{E}{P}=\frac{R+t}{1+t}\longrightarrow R
+ \quad\text{as }t\downarrow0 .
+\]
+The limit is taken with positive scales. For $R>1$ this family
+approaches the bound without attaining it.
+\end{proof}
+
+\begin{corollary}\label{cor:near-free}
+With no prescribed arcs, $E\le (R+1)P$. The factor is sharp
+when at least three rows and three columns are allowed.
+\end{corollary}
+\begin{proof}
+Divide coordinates and scales in column $j$ by $v_j$.
+In a putative numerical cycle at $(R+1)P$, choose a vertex $a$
+with smallest $u_a$. Start at $b=a$. If $D(a,b)\le P$ and
+$b\to c$ is a cycle arc, its witnessing column satisfies
+\begin{align*}
+ x_c-x_a
+ &>P\big[(R+1)(s_b+s_c)-(s_a+s_b)\big]\\
+ &\ge P(s_a+s_c),
+\end{align*}
+because $R(s_b+s_c)\ge 2R u_a\ge2s_a$ in that column.
+Thus $D(c,a)>P$, which implies $D(a,c)\le P$. Iteration would
+give $D(a,a)>P$. The three-row construction in the general bound
+with $K=R$ and $u_i=v_j=1$ attains equality.
+\end{proof}
+This argument uses a numerical arc at every step. For arbitrary
+compatible precedence constraints we leave the best universal factor
+between $R+1$ and $2R$ open for $R>1$.

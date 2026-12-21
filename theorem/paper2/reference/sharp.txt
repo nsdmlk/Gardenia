@@ -1,0 +1,9 @@
+K,P,E 1 1 2
+K,P,E 2 1 3
+K,P,E 3 1 4
+K,P,E 10 1 11
+K,P,E 100 1 101
+K,P,E 1000000 1 1000001
+chains, cases, E>P, max E/P: 3 1000 152 77/20
+chains, cases, E>P, max E/P: 4 1000 177 14/5
+chains, cases, E>P, max E/P: 5 1000 212 7/3

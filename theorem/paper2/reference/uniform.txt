@@ -1,0 +1,5 @@
+d,alphabet,n,total,pair gap,sharp factor 2: 2 4 4 1820 0 0
+d,alphabet,n,total,pair gap,sharp factor 2: 3 3 3 2925 2 2
+d,alphabet,n,total,pair gap,sharp factor 2: 3 3 4 17550 30 30
+d,alphabet,n,total,pair gap,sharp factor 2: 4 2 4 1820 0 0
+cyclic witnesses for sizes 2..20 checked

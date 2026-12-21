@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Sharp Bounds for Pairwise and Global Order Consistency under Heterogeneous Perturbations}
+\author{Working manuscript for author review}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare the smallest uniform budget for correcting a matrix to a common row order with the largest budget required by any pair of rows. Entries have independent interval tolerances. The input may include precedence constraints respected by the original coordinates. For within-column scale ratio at most $K$, we derive the sharp factor $K+1$ and a factor $(K+1)/2$ for two chains or two columns. Separable scales admit a bound independent of $K$. For scales within a factor $R$ of a positive rank-one matrix, we obtain the sharp factor $R$ for two chains or two columns and $R+1$ for unrestricted permutations.
+\end{abstract}
+\section{Problem and context}
+% Cite the companion paper and explain its Appendix C here before submission.
+For fixed order this is weighted isotonic regression \cite{stout}. Feasibility is related to linear extensions of interval orders \cite{rising}. Statistical recovery of a permuted matrix \cite{pilliat} has a different objective. We study a deterministic ratio for a single input. The motivating special case is the merger of two series with ordered
+interval endpoints in a companion study of magnetic-island stabilization
+times (Appendix C). Here we allow the endpoints to change order within
+a series and compare individual pair costs with the global optimum.
+
+Let $x\in\mathbb R^{N\times d}$ and $s_{ij}>0$. A prescribed acyclic precedence graph has $x_u\le x_v$ coordinatewise on each arc $u\to v$. A budget $e$ permits independent choices from $[x_{ij}-es_{ij},x_{ij}+es_{ij}]$. Let $E$ be the least budget permitting a common linear extension in which all corrected columns are nondecreasing. Define
+\[
+ D(u,v)=\max_j\frac{(x_{uj}-x_{vj})_+}{s_{uj}+s_{vj}},\quad
+ P=\max_{u,v}\min\{D(u,v),D(v,u)\},\quad
+ K=\max_j\frac{\max_i s_{ij}}{\min_i s_{ij}}.
+\]
+Here $P$ tests individual row pairs. When $P=0$ the bounds are stated without division. All offsets are fixed before evaluating these quantities.
+
+\begin{lemma}
+Add numerical arcs $u\to v$ whenever $D(v,u)>e$. Feasibility is equivalent to acyclicity of the augmented graph.
+\end{lemma}
+\begin{proof}
+Every such arc is necessary. In a topological order choose the running maximum of the lower endpoints separately in each column. Exceeding a current upper endpoint would create a backward arc. Thus
+$E=\min_{\pi}\max_{p<q}D(\pi_p,\pi_q)$ over linear extensions. In particular $P\le E$. Strict inequality in the arc rule permits touching intervals.
+\end{proof}
+Equivalently, assign numerical arcs weight $D(v,u)$ and precedence arcs infinite weight. The optimal budget is the maximum over directed cycles of the minimum
+arc weight, with zero default. Restricting this maximum to two-cycles
+gives $P$, since mandatory comparisons have zero forward cost.
+See \cite[Appendix~C.2]{eppstein} for the explicit graph problem.
+
+An alternative exact solver repeatedly takes an available row $i$
+minimizing $\max_{j\in U}D(i,j)$ over the remaining set $U$.
+Its step cost is no larger than that of the first row in an optimal
+continuation. Moving $i$ to the front preserves precedence and adds
+only pairs covered by this cost. This is an instance of the greedy
+minimax principle for antimatroids \cite[Theorem~5.1]{boyd}.
+
+When scales are constant within each column and rows can be freely
+permuted, the factor two also follows from sorting with imprecise
+comparisons \cite[Theorem~3.1]{ajtai}. Orient each pair in an order
+costing at most $P$, counting the earlier row as the winner. Sort by
+decreasing win count. In column $j$ the same tournament compares
+negated coordinates with threshold $2Ps_{1j}+\varepsilon$ for every
+$\varepsilon>0$. Letting $\varepsilon$ decrease to zero bounds each
+downward difference by $4Ps_{1j}$. The proof below
+also handles heterogeneous scales and prescribed precedence.
+
+\section{General bound}
+\begin{theorem}
+$E\le (K+1)P$. For $k\ge3$ nonempty disjoint input chains and $d\ge3$, the factor is sharp over the class with scale ratio bounded by $K$.
+\end{theorem}
+\begin{proof}
+Divide each column of both matrices by its minimum scale so that $1\le s_{ij}\le K$. Write $uRv$ if $D(u,v)\le P$. This relation is reflexive and complete.
+Suppose a cycle remains at $e=(K+1)P$. Split it at its numerical arcs into $m$ precedence paths, including singleton paths. Let $a_i,b_i$ be their initial and terminal vertices. Thus $x_{a_i}\le x_{b_i}$ and $b_i\to a_{i+1}$ is numerical, with cyclic indices.
+
+For any $i,l$, the relations $a_{i+1}Ra_l$ and $b_l R b_i$ cannot both hold. Indeed, in a column witnessing the numerical arc, suppressing its index, they imply
+\begin{align*}
+ x_{a_{i+1}}-x_{b_i}
+ &\le x_{a_{i+1}}-x_{a_l}+x_{b_l}-x_{b_i}\\
+ &\le P(s_{a_{i+1}}+s_{b_i}+s_{a_l}+s_{b_l})\\
+ &\le (K+1)P(s_{a_{i+1}}+s_{b_i}),
+\end{align*}
+contradicting that arc. Each of the two relations holds on at least $m(m+1)/2$ of the $m^2$ index pairs by completeness and reflexivity. Their supports must intersect, a contradiction.
+
+For sharpness set $H=K+1$ and use
+\[
+ X=\begin{pmatrix}0&2H&H\\H&0&2H\\2H&H&0\end{pmatrix},
+ \qquad S=\begin{pmatrix}1&1&K\\K&1&1\\1&K&1\end{pmatrix}.
+\]
+Each pair has costs $1,H$. Below $H$ the arcs $1\to3\to2\to1$ are compulsory. At $H$ every entry can equal $H$. Duplicate rows within chains, duplicate the first chain as needed and append constant columns. For strictly increasing input chains, arbitrarily small increasing perturbations give the same supremum by continuity of the finite minimum of maxima.
+\end{proof}
+
+\section{Short certificates and two blocks}
+Assume now $k$ disjoint chains and include every forward arc within each chain. In a shortest cycle each chain occurs in at most one block of at most two vertices, since a forward arc shortcuts any longer separation. Treat within-chain arcs as precedence arcs. Each numerical arc between blocks has a witnessing column. Two consecutive arcs witnessed by the same column admit a shortcut by transitivity. For disjoint arcs $a\to b$ and $c\to d$ witnessed by the same column, comparing the upper endpoints of $a,c$ forces $a\to d$ or $c\to b$. Hence there are at most $\min(k,d)$ blocks and $2\min(k,d)$ rows.
+
+\begin{theorem}
+If $\min(k,d)=2$, then $E\le (K+1)P/2$. This is sharp when the class allows two chains of length two.
+\end{theorem}
+\begin{proof}
+After the same column normalization, a shortest cycle at this budget would consist of two blocks $a\le b$ and $c\le d$ with numerical arcs $b\to c$ and $d\to a$. In the column witnessing the former,
+\[
+ x_c-x_a\ge x_c-x_b> P(K+1)(s_b+s_c)/2\ge P(s_a+s_c).
+\]
+The last inequality follows from $2s_a\le 2K\le(K+1)s_b+(K-1)s_c$.
+The other arc gives the reverse violation in some column, contradicting the definition of $P$. For sharpness put $H=K+1$ and use chains $(a,b),(c,d)$ and
+\[
+ X=\begin{pmatrix}0&H\\0&H\\H&0\\H&0\end{pmatrix},
+ \qquad S=\begin{pmatrix}K&1\\1&K\\1&K\\K&1\end{pmatrix}.
+\]
+Here $P=1$. Below $H/2$ the numerical arcs $b\to c$ and $d\to a$
+complete a cycle. At $H/2$ set all entries to $H/2$, so $E=H/2$. At $K=3,e=1$ all three-row subsets are feasible although the four rows are incompatible.
+\end{proof}
+
+\section{Separable scales}
+\begin{theorem}
+If $s_{ij}=u_i v_j$ with positive factors, $E\le 2P$. For two chains or two columns, $E=P$.
+\end{theorem}
+\begin{proof}
+Divide each column by $v_j$. In each cycle block choose a representative with minimum $u_i$. Moving each numerical arc to the representatives increases or preserves its witnessing rise and decreases or preserves the denominator. This gives a numerical cycle on representatives. Two blocks already contradict the pair bound at $P$. For the general case start at a representative $a$ of minimum scale. If $D(a,b)\le P$ and $b\to c$ is numerical at $2P$, then in its witnessing column
+\[
+ x_c-x_a>2P(u_b+u_c)-P(u_a+u_b)\ge P(u_a+u_c).
+\]
+Thus $D(c,a)>P$ and $D(a,c)\le P$. Starting from $b=a$ this precludes a return to $a$. The first example with $K=1$ gives sharpness in the general class.
+\end{proof}
+\input{near_separable}
+\section{Computational checks}
+We used exhaustive enumeration and exact subset optimization on
+separate collections of small inputs. The enumeration program checks
+2,500 randomly generated tables, each with arbitrary and separable
+scales. In a separate experiment, the subset recursion gave $E>P$
+on 541 of 3,000 generated instances with three to five two-row chains.
+These frequencies depend on the generators. For the family in
+Theorem~\ref{thm:near-two} we checked all six linear extensions at
+each of 1,560 rational parameter pairs. The proofs apply independently
+of these finite checks.
+% Add companion manuscript citation after its bibliographic details are final.
+\bibliographystyle{plain}
+\bibliography{sources}
+\end{document}
