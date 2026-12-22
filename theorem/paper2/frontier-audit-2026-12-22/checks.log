@@ -1,0 +1,14 @@
+tail 1 distance (-44, 4) slack x28 (-3008, 64)
+tail 3 distance (74, 2) slack x28 (0, 0)
+tail 5 distance (137, 1) slack x28 (0, 0)
+tail 7 distance (74, 2) slack x28 (0, 0)
+m=4: lower certificate OK, tight tails [3, 5, 7]
+m=4: OK. 47 leaves, depth 15, covers 2^20 orientations, exact arithmetic.
+m=5: OK. 179 leaves, depth 19, covers 2^35 orientations, exact arithmetic.
+m=6: OK. 368 leaves, depth 28, covers 2^54 orientations, exact arithmetic.
+m=7: OK. 3213 leaves, depth 44, covers 2^77 orientations, exact arithmetic.
+m=8: OK. 33348 leaves, depth 68, covers 2^104 orientations, exact arithmetic.
+10 50 distinct clauses agree
+11 56 distinct clauses agree
+gap 10 477 leaves OK
+gap 11 3814 leaves OK
