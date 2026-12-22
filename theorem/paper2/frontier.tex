@@ -1,0 +1,242 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\cheap}{\preceq}
+\newcommand{\R}{\mathbb R}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{plain}
+\begin{document}
+{\small\textbf{Gardenia \quad / \quad Paper 2 \quad / \quad Internal proof review}
+\hfill 22 December 2026}\par
+\hrule
+\vspace{10pt}
+{\LARGE\bfseries The limits of pairwise order checks\par}
+{\large Three blocks, interval orders and a five-row counterexample\par}
+\vspace{5pt}
+\textbf{Finding.} One compulsory comparison suffices to exceed $R+1$ for every
+$R>1$. This requires at least five rows and four columns. We give a sharp
+bound for interval orders. The best factor for general precedence remains open
+in this analysis. These arguments are submitted for independent checking.
+
+\section{Set-up and cycle reduction}
+Let $X\in\R^{n\times d}$ be a table after fixed clock shifts. A partial order
+on rows is prescribed, with $x_a\le x_b$ coordinatewise whenever $a$ precedes
+$b$. At budget $e$, each entry may be replaced independently by any point of
+$[x_{ij}-es_{ij},x_{ij}+es_{ij}]$, with $u_iv_j\le s_{ij}\le Ru_iv_j$ for
+positive $u_i,v_j$ and $R\ge1$. Divide both matrices columnwise by $v_j$.
+We now have $u_i\le s_{ij}\le Ru_i$.
+\[
+ D(a,b)=\max_j\frac{(x_{aj}-x_{bj})_+}{s_{aj}+s_{bj}},\quad
+ P=\max_{a,b}\min\{D(a,b),D(b,a)\},\quad
+ E=\min_{\pi}\max_{p<q} D(\pi_p,\pi_q).
+\]
+Here $\pi$ ranges over linear extensions. $E$ is the least budget giving
+one common nondecreasing row order. If $P=0$, all row vectors are comparable
+and ties can be refined according to precedence, giving $E=0$. Otherwise
+divide $X$ by $P$ to set $P=1$. Write $a\cheap b$ when $D(a,b)\le1$.
+This relation is complete and need not be transitive.
+
+At threshold $T\ge1$ add a numerical arc $b\to c$ if $D(c,b)>T$.
+Each such arc is compulsory. Conversely, in a topological order the
+running maximum of lower endpoints in each column is feasible, since
+exceeding any upper endpoint would create a backward arc. Touching
+intervals do not force arcs.
+
+Use the transitive closure of the prescribed order. A shortest cycle
+has no two-cycle or shortcut. Classify a doubly labelled arc as prescribed.
+Two successive prescribed arcs would shortcut, so cutting at numerical arcs
+leaves blocks of one or two vertices. Block starts are an antichain.
+A column cannot witness two numerical arcs in this cycle. For consecutive
+arcs this follows by transitivity. For disjoint arcs $a\to b,c\to f$,
+comparing the upper endpoints of $a,c$ forces $a\to f$ or $c\to b$.
+Thus there are at most $\min(w,d)$ blocks, where $w$ is the width of the
+prescribed order.
+
+One block would violate compatibility. With two blocks, choose a
+minimum-$u$ representative in each. Moving a numerical arc to the two
+representatives increases its rise weakly and multiplies its denominator
+by at most $R$. At $T\ge R$ both orientations would cost more than one.
+
+\newpage
+\section{Three blocks}
+\begin{theorem}
+If the prescribed width or column count is at most three, $E\le(R+1)P$.
+The factor is sharp for width three and three columns.
+\end{theorem}
+\begin{proof}
+Set $T=R+1$. In a shortest three-block cycle choose a vertex $p$
+minimizing $u_p$. Denote the numerical arc between the two blocks
+not containing $p$ by $b\to c$. Let the block starting at $c$ end at
+$f$, with numerical arc $f\to g$ into the block of $p$.
+We have $x_c\le x_f$ and $x_g\le x_p$.
+
+We claim that $x_c-x_p\le Ts_c$ in \emph{every} column, suppressing
+the column index. If $c\cheap p$, use $s_p\le Ru_p\le Rs_c$.
+Otherwise $p\cheap c$, so in the column witnessing $f\to g$,
+\[
+ R(u_p+u_c)\ge s_p+s_c\ge x_p-x_c>T(u_f+u_g).
+\]
+This gives $u_c>u_g$ since $u_f\ge u_p$. If $c\cheap g$, then
+$x_c-x_p\le x_c-x_g\le s_c+s_g\le Ts_c$ in every column.
+
+In the remaining case $g\cheap c$. In the same witnessing column
+$s_g+s_c\ge x_g-x_c>T(s_f+s_g)$, implying $u_c>u_f+u_g$.
+The numerical arc gives $f\cheap g$. In every column we now have
+$x_c-x_p\le x_f-x_g\le R(u_f+u_g)<Rs_c$.
+
+Reverse all arcs and negate $X$. The same argument gives
+$x_p-x_b\le Ts_b$ in every column. Adding contradicts $b\to c$.
+For sharpness put $h=R+1$ and use three unrestricted rows
+\[
+ X=\begin{pmatrix}0&2h&h\\ h&0&2h\\ 2h&h&0\end{pmatrix},
+ \qquad S=\begin{pmatrix}1&1&R\\R&1&1\\1&R&1\end{pmatrix}.
+\]
+Each pair has costs $1,h$ and the cheaper directions form a cycle.
+At $h$ all entries can equal $h$. Duplicating each row within its
+chain gives three two-row chains.
+\end{proof}
+
+\section{An inversion on a numerical path}
+\begin{lemma}\label{inv}
+Consider a path of numerical arcs at $R+1\le T\le2R$. Rescale $X,S,u$
+by the same positive factor so the minimum $u$ on the path is one.
+If a later row can be put before an earlier row at cost at most one,
+both of their $u$ values exceed $z_0=(T-1)/(2R-T+1)$.
+\end{lemma}
+\begin{proof}
+Choose the smallest $u=z$ among all endpoints of such inversions.
+Reverse the path and negate $X$ if necessary so that this endpoint
+$a$ is earlier in its inversion. Let $b$ be the first subsequent row
+with $b\cheap a$, and $q$ its immediate predecessor. Then $a\cheap q$,
+$u_b\ge z$ and $u_q\ge1$. In the column witnessing $q\to b$,
+\[
+ T(s_b+s_q)<x_b-x_q\le s_b+s_q+2s_a.
+\]
+Hence $(T-1)(z+1)<2Rz$, as required.
+\end{proof}
+In particular an entirely numerical cycle is impossible at $T=R+1$.
+Cut any one arc to form a path. Its minimum-$u$ vertex cannot participate
+in an inversion. If internal, the closing arc contradicts the two cheap
+comparisons through this vertex by the same displayed inequality.
+If an endpoint, the closing arc forces an inversion with that endpoint.
+
+\newpage
+\section{A sharp factor for interval orders}
+\begin{theorem}\label{interval}
+If the prescribed order is an interval order, then
+\[
+ E\le L(R)P,\qquad L(R)=\frac{3-R+\sqrt{33R^2+2R+1}}4 .
+\]
+Equality is possible with one prescribed comparison on five rows.
+\end{theorem}
+\begin{proof}
+Use the classical characterization of finite interval orders by the absence
+of an induced $2+2$ (Fishburn, 1970). This concerns the prescribed
+comparisons, independently of the cells' uncertainty intervals.
+Set $T=L(R)$. This is the positive root of
+$2T^2+(R-3)T+1-R-4R^2=0$ and lies in $[R+1,2R]$.
+Two prescribed arcs in a shortest cycle would give an induced $2+2$,
+since an additional comparison would shortcut the cycle or yield consecutive
+prescribed arcs. The numerical case is excluded above. We are left with
+a prescribed arc $f\to g$ and a numerical path
+\[
+ g\longrightarrow k\longrightarrow\cdots\longrightarrow j\longrightarrow f .
+\]
+We may assume at least four numerical arcs. Normalize as in
+Lemma~\ref{inv}. Since $f\cheap g$ is an inversion and $z_0\ge1$, a
+minimum-$u$ vertex $p$ is internal. It participates in no inversion, so
+$k\cheap p$, $p\cheap j$, $g\cheap p$, and $p\cheap f$.
+
+Put $A=u_f$, $B=u_g$, $K_0=u_k$ and $J=u_j$.
+In the column witnessing $g\to k$,
+$x_k-x_g\le x_k-x_f\le s_k+2s_p+s_f$.
+Using also the analogous inequality at $j\to f$ gives
+\begin{equation}\label{sides}
+ TB+(T-1)K_0<RA+2R,\qquad TA+(T-1)J<RB+2R .
+\end{equation}
+If $k\cheap f$, the $2R$ on the right of the first inequality can be
+dropped. Multiply this stronger inequality by $T$, the second one by
+$R$, and add. This would give
+\[
+ (T^2-R^2)B+(T-1)(TK_0+RJ)<2R^2.
+\]
+Its left side is at least $(T+R)(2T-R-1)\ge(2R+1)(R+1)>2R^2$.
+Thus $f\cheap k$ and, by reversal, $j\cheap g$. Both are inversions.
+Lemma~\ref{inv} gives $A,B,K_0,J>z_0$. Adding \eqref{sides} yields
+\[
+ 2(2T-R-1)z_0<4R,
+ \quad\text{hence}\quad 2T^2+(R-3)T+1-R-4R^2<0,
+\]
+a contradiction. The construction on the next page proves sharpness.
+\end{proof}
+
+\textbf{Scope.} This proof applies whenever the shortest obstruction has at
+most one prescribed arc after taking the transitive closure. Two independent
+prescribed comparisons can occur in a general graph, where this reduction
+is no longer available.
+
+\smallskip
+{\small P.~C. Fishburn, Intransitive indifference with unequal indifference
+intervals, \emph{Journal of Mathematical Psychology} 7 (1970), 144--149.
+\href{https://doi.org/10.1016/0022-2496(70)90062-3}{doi:10.1016/0022-2496(70)90062-3}.}
+
+\newpage
+\section{Five rows suffice}
+Use rows $a,b,c,f,g$ with the sole prescribed arc $f\to g$.
+Let $(R+1)/(2R)\le t\le1$. Write $h=R+1$, $G=R+t$, $F=2R+1+t$,
+$V=R+1+2Rt$, $J=1+Rt$, $M=R+Rt$. Set
+\[
+ X=\begin{pmatrix}
+ 0&G&V&V\\ F&0&J&M\\ h&F&0&0\\ h&G&V&0\\ h&G&V&0
+ \end{pmatrix},\qquad
+ S=\begin{pmatrix}
+ 1&R&R&1\\ t&t&Rt&Rt\\ R&1&1&R\\ R&R&1&R\\ R&R&R&1
+ \end{pmatrix}.
+\]
+Take $u=(1,t,1,1,1)$ and $v_j=1$. The cross ratio of rows $a,c$
+in columns 1 and 2 forces the smallest separation factor to be $R$.
+Direct substitution gives the cheap directions
+$ab,ca,fa,ga,bc,bf,gb,cf,cg,fg$, with $D(a,b)=1$ and $D(b,a)>1$.
+Columns 1 through 4 force the cycle $a\to b\to c\to f\to g\to a$
+below the smaller of the two costs below. The orders $(a,b,c,f,g)$ and
+$(b,c,f,g,a)$ have costs $V/2$ and $F/(1+t)$, respectively. Thus
+\[
+ P=1,\qquad E=\min\left\{\frac{2R+1+t}{1+t},\frac{R+1+2Rt}{2}\right\}.
+\]
+For $R>1$ both terms exceed $R+1$ in the open parameter interval.
+The decreasing and increasing terms meet at
+$t_*=(1-3R+\sqrt{33R^2+2R+1})/(4R)$, giving $E=L(R)$.
+At $R=1$ take $t=1$. With at most four rows a shortest cycle has at
+most three blocks or is entirely numerical. Four columns are necessary
+by the three-block bound.
+
+\textbf{Hand check.} For $R=2$ and $t=5/6$, multiply $X,S$ by six.
+\[
+ X=\begin{pmatrix}
+ 0&17&38&38\\35&0&16&22\\18&35&0&0\\18&17&38&0\\18&17&38&0
+ \end{pmatrix},\qquad
+ S=\begin{pmatrix}
+ 6&12&12&6\\5&5&10&10\\12&6&6&12\\12&12&6&12\\12&12&12&6
+ \end{pmatrix}.
+\]
+The four reverse costs are $35/11,35/11,19/6,19/6$. Consequently
+$E/P=19/6>3$. The strict violation persists under a sufficiently small
+increase in every coordinate of $g$ with the same prescribed arc.
+
+\section{What remains open}
+For unrestricted compatible precedence and $R=2$ our six-block integer
+witness and the separate upper-bound argument in \emph{DAG\_BOUND.md} give
+\[
+ 3.365988\ldots=\frac{3859267}{1146548}
+ \ \le C^*(2)\le\ \frac{7+\sqrt{65}}4=3.765564\ldots .
+\]
+The larger witness is checked by rational arithmetic in
+\emph{python -m theorem.cycle\_search}. A search over 512 linear programs
+for three two-row chains gave no positive slack at $T=3$.
+The proofs do not rely on numerical infeasibility or on priority claims.
+\end{document}
