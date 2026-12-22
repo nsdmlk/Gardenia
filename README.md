@@ -6,8 +6,19 @@
   <a href="#research">Research</a> ·
   <a href="#one-example">One example</a> ·
   <a href="#what-we-found">What we found</a> ·
-  <a href="#reproduce-the-results">Reproduce the results</a> ·
-  <a href="#people">People</a>
+  <a href="#reproduce-the-results">Reproduce the results</a>
+</p>
+
+<p align="center">
+  <a href="https://bmstu.ru/"><img src="docs/assets/bmstu-card.svg" alt="Bauman Moscow State Technical University" width="360" /></a>
+  &nbsp;
+  <a href="https://english.bit.edu.cn/"><img src="docs/assets/bit-card.svg" alt="Beijing Institute of Technology" width="360" /></a>
+</p>
+
+<p align="center">
+  <strong>Maxim Kovalev</strong> (BMSTU, Moscow, Russia)
+  &nbsp;·&nbsp;
+  <strong>Ilya Emelyanov</strong> (BIT, Beijing, China)
 </p>
 
 **Gardenia is a research programme in plasma physics, mathematics and machine learning.** We study how much information we need to predict and control changes in a fusion plasma.
@@ -118,19 +129,6 @@ See the [developer guide](docs/DEVELOPMENT.md) for the model interfaces, output 
 
 </details>
 
-## People
-
-<table align="center">
-  <tr>
-    <td align="center"><strong>Maxim Kovalev</strong><br />
-      <a href="https://bmstu.ru/"><img src="docs/assets/bmstu-card.svg" alt="Bauman Moscow State Technical University" width="350" /></a><br />
-      Moscow, Russia
-    </td>
-    <td align="center"><strong>Ilya Emelyanov</strong><br />
-      <a href="https://english.bit.edu.cn/"><img src="docs/assets/bit-card.svg" alt="Beijing Institute of Technology" width="350" /></a><br />
-      Beijing, China
-    </td>
-  </tr>
-</table>
+---
 
 [MIT licence](LICENSE) · [Artwork and university logo sources](docs/assets/SOURCES.md)
