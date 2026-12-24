@@ -1,0 +1,9 @@
+m=5 insert after 0 flip=False: start 1.2745726870 -> 1.311286876124
+m=5 insert after 0 flip=True: start 1.0000000121 -> 1.215250443079
+m=5 insert after 1 flip=False: start 1.2745726870 -> 1.311286876098
+m=5 insert after 1 flip=True: start 1.0000000121 -> 1.311286877138
+m=5 insert after 2 flip=False: start 1.2152504434 -> 1.227511531106
+m=5 insert after 2 flip=True: start 1.0886299810 -> 1.227511531707
+m=5 insert after 3 flip=False: start 1.2152504434 -> 1.227511531106
+m=5 insert after 3 flip=True: start 1.0886299810 -> 1.215250443671
+BEST 5 1.3112868771378017

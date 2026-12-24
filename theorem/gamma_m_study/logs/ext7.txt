@@ -1,0 +1,13 @@
+m=7 insert after 0 flip=False: start 1.3748895428 -> 1.384839847103
+m=7 insert after 0 flip=True: start 1.2028546871 -> 1.384839845459
+m=7 insert after 1 flip=False: start 1.3769871057 -> 1.399150505335
+m=7 insert after 1 flip=True: start 1.1176921970 -> 1.410629675388
+m=7 insert after 2 flip=False: start 1.4106296727 -> 1.410629672697
+m=7 insert after 2 flip=True: start 1.1684472966 -> 1.313228694719
+m=7 insert after 3 flip=False: start 1.4104801514 -> 1.410480151419
+m=7 insert after 3 flip=True: start 1.1650186281 -> 1.411027387345
+m=7 insert after 4 flip=False: start 1.4110273877 -> 1.411027387716
+m=7 insert after 4 flip=True: start 1.1705267190 -> 1.424964078157
+m=7 insert after 5 flip=False: start 1.4323935371 -> 1.432393537136
+m=7 insert after 5 flip=True: start 1.1060583885 -> 1.424964078121
+BEST 7 1.4323935371357948

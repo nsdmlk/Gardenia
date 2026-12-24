@@ -1,0 +1,17 @@
+m=9 insert after 0 flip=False: start 1.4361763326 -> 1.436176332645
+m=9 insert after 0 flip=True: start 1.1802487215 -> 1.410035640474
+m=9 insert after 1 flip=False: start 1.4364949749 -> 1.436556486749
+m=9 insert after 1 flip=True: start 1.1853912133 -> 1.348680260326
+m=9 insert after 2 flip=False: start 1.4380516605 -> 1.438279396456
+m=9 insert after 2 flip=True: start 1.1146705216 -> 1.334048317269
+m=9 insert after 3 flip=False: start 1.4380516605 -> 1.438279396456
+m=9 insert after 3 flip=True: start 1.1170095713 -> 1.438276195896
+m=9 insert after 4 flip=False: start 1.3829251875 -> 1.401828432644
+m=9 insert after 4 flip=True: start 1.2236838345 -> 1.411657006374
+m=9 insert after 5 flip=False: start 1.4011243053 -> 1.402585650115
+m=9 insert after 5 flip=True: start 1.1176921970 -> 1.404477520449
+m=9 insert after 6 flip=False: start 1.4361763326 -> 1.436176332645
+m=9 insert after 6 flip=True: start 1.2305454302 -> 1.436176332540
+m=9 insert after 7 flip=False: start 1.4361763326 -> 1.436176332645
+m=9 insert after 7 flip=True: start 1.2318298263 -> 1.408849931768
+BEST 9 1.438279396455847

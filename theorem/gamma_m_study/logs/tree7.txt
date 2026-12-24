@@ -1,0 +1,3 @@
+search done {'nodes': 19847, 'leaves': 9924, 'retried': 1} 579.5s
+written tree7.json
+exact leaves (rational, algebraic): (9922, 2)
