@@ -1,0 +1,24 @@
+manual exact agreement 4
+m 4 positive 1 abs disc {2: 2, 7: 1}
+manual exact agreement 5
+m 5 positive 1 abs disc {2: 4, 5: 2, 517243: 1}
+manual exact agreement 6
+m 6 positive 1 abs disc {2: 7, 5: 2, 179: 1, 6029209: 1}
+[5] 19
+[1, 1, 1, 2] 17
+m 7 positive 1 abs disc {2: 10, 397: 1, 1931: 1, 14717: 1, 36877: 1}
+[5] 3
+[1, 1, 1, 2] 137
+m 8 positive 1 abs disc -
+[5] 11
+[1, 1, 1, 2] 109
+same tournament as best file 8
+m 9 positive 2 abs disc -
+[5] 13
+[1, 1, 1, 2] 43
+same tournament as best file 9
+m 10 positive 2 abs disc -
+same tournament as best file 10
+m 11 positive 2 abs disc -
+same tournament as best file 11
+k=7 min <=2 paid (Fraction(54500022448693958, 37978403735323833), 2, [4, 5, 10, 2, 3]) min <=3 paid (Fraction(3002184836820780, 2129773332528301), 3, [6, 10, 0, 5])

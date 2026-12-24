@@ -1,0 +1,8 @@
+m=4 fixed optimum ~1.215250437021530; degree of polynomial 2; tight tails [1, 3, 7]; dual paths 5
+m=5 fixed optimum ~1.311286871226579; degree of polynomial 4; tight tails [1, 3, 5, 7, 9]; dual paths 10
+m=6 fixed optimum ~1.410629670593863; degree of polynomial 5; tight tails [1, 3, 5, 7, 9, 11]; dual paths 12
+m=7 fixed optimum ~1.432393534013424; degree of polynomial 5; tight tails [1, 3, 5, 7, 9, 11, 13]; dual paths 14
+m=8 fixed optimum ~1.436176330173120; degree of polynomial 5; tight tails [1, 3, 5, 7, 9, 11, 15]; dual paths 14
+m=9 fixed optimum ~1.438279396192724; degree of polynomial 5; tight tails [1, 3, 5, 7, 11, 13, 15, 17]; dual paths 12
+m=10 fixed optimum ~1.439583048603346; degree of polynomial 4; tight tails [1, 3, 7, 9, 11, 13, 15, 17, 19]; dual paths 10
+m=11 fixed optimum ~1.439602063030335; degree of polynomial 8; tight tails [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21]; dual paths 22

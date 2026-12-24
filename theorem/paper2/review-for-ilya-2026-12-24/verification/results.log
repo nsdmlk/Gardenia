@@ -1,0 +1,22 @@
+m 4 nullity 1
+LOWER 4 OK; tight tails [1, 3, 7]
+m 5 nullity 1
+LOWER 5 OK; tight tails [1, 3, 5, 7, 9]
+m 6 nullity 1
+LOWER 6 OK; tight tails [1, 3, 5, 7, 9, 11]
+m 7 nullity 1
+LOWER 7 OK; tight tails [1, 3, 5, 7, 9, 11, 13]
+m 8 nullity 1
+LOWER 8 OK; tight tails [1, 3, 5, 7, 9, 11, 15]
+m 9 nullity 1
+LOWER 9 OK; tight tails [1, 3, 5, 7, 11, 13, 15, 17]
+m 10 nullity 1
+LOWER 10 OK; tight tails [1, 3, 7, 9, 11, 13, 15, 17, 19]
+m 11 nullity 1
+LOWER 11 OK; tight tails [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21]
+RATIONAL 10 306430189/212860378 1.4395830350352943 [1]
+RATIONAL 11 2088042895/1450430611 1.4396020596672308 [5]
+UPPER 4 Counter({'rational': 87, 'algebraic': 5}) covers 2^ 20
+UPPER 5 Counter({'rational': 402, 'algebraic': 2}) covers 2^ 35
+UPPER 6 Counter({'rational': 1634, 'algebraic': 2}) covers 2^ 54
+UPPER 7 Counter({'rational': 9922, 'algebraic': 2}) covers 2^ 77
