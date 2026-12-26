@@ -1,8 +1,8 @@
 """Upper certificates for k-pair rings with paths of ANY length (lazy path generation).
 
 The repo's verifier (theorem/gamma_exact.py) accepts leaf paths with at most two
-paid arcs. For k = 7 that relaxation is too weak (an orientation with true value
-1.4305 survives it). Here a leaf may use any simple back path built from fixed
+paid arcs. For k = 7 that relaxation is too weak (a three-paid-arc path can
+violate a threshold passed by all shorter tests). Here a leaf may use any simple back path built from fixed
 arcs, and the exact check reuses the repo's `dependence` and `Root` code.
 
 Search : python3 gamma_tree.py search k "c0,...,cd" lo thr out.json [seconds]
@@ -20,7 +20,7 @@ from fractions import Fraction as Q
 from itertools import combinations
 from pathlib import Path
 
-REPO = Path(__import__("os").environ.get("GARDENIA_REPO", "../Gardenia"))
+REPO = Path(__import__("os").environ.get("GARDENIA_REPO", Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(REPO))
 import theorem.gamma_exact as G  # noqa: E402
 
@@ -61,12 +61,6 @@ def path_row(item, n, hard, known):
 def verify(k, coeffs, lo, tree):
     G.ROOTS[k] = (coeffs, Q(lo))
     root = G.Root(k)
-    for _ in range(1500):   # sharper isolation than the repo's 60 halvings
-        mid = (root.lo + root.hi) / 2
-        if G.evaluate(root.p, mid) < 0:
-            root.lo = mid
-        else:
-            root.hi = mid
     q = Q(lo)
     n, ring, free, hard = setup(k)
     nodes = iter(tree)
@@ -97,12 +91,6 @@ def verify(k, coeffs, lo, tree):
 def make_exact(k, coeffs, lo):
     G.ROOTS[k] = (coeffs, Q(lo))
     root = G.Root(k)
-    for _ in range(1500):
-        mid = (root.lo + root.hi) / 2
-        if G.evaluate(root.p, mid) < 0:
-            root.lo = mid
-        else:
-            root.hi = mid
     q = Q(lo)
     n, ring, free, hard = setup(k)
 

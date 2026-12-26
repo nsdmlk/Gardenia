@@ -17,9 +17,9 @@ Repo: github.com/nsdmlk/Gardenia (cloned 23 Dec 2026, depth 1). Folders studied:
 - [x] **Closed-form upper bound Γ_m for all m** (R→∞ limit of FINITE_BOUND recursion), proof in
       GAMMA_M_GENERAL.md §4, exact check m = 4…40 (`limit_upper.py check`).
 - [x] Exact algebraic forms of the repo's m = 7, 8 examples (quintic and cubic) and exact certification.
-- [x] **New lower bounds** γ_8 ≥ 1.436176330, γ_9 ≥ 1.438279396 (exact algebraic), γ_10 ≥ 1.439583035
-      (exact rational), γ_11 ≥ 1.4396021 (numerical).
-- [x] Repo's short-path tree method fails for k = 7 (counter-orientation with true value 1.4305 passes the relaxation).
+- [x] **New lower bounds** γ_8 ≥ 1.436176330, γ_9 ≥ 1.438279396, γ_10 ≥ 1.439583048, γ_11 ≥ 1.439602063.
+      The 24 December review gives exact optima for these four fixed orientations. Global optimality stays open.
+- [x] Repo's short-path tree method fails for k = 7 (a three-paid-arc path violates a threshold passed by all shorter paths at the recorded weights).
 - [x] General-path certificate tree `gamma_tree.py`: re-certifies k = 4, 5, 6 independently.
 - [x] **γ_7 upper certificate**: 9 924 leaves (9 922 rational, 2 algebraic), exact check passed → γ_7 = root of q_7 certified.
 - [ ] k = 8 upper certificate (104 free pairs; needs faster implementation).

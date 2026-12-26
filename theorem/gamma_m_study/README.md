@@ -10,10 +10,10 @@ Study of `theorem/` and `ideas/` of Gardenia: is there a general formula for γ_
 |---|---|---|
 | general closed form in radicals | does not exist (γ_6 and now γ_7 have Galois group S₅) | proved |
 | general exact formula | finite determinant/root formula of `GAMMA_M.md` (an algorithm) | repo |
-| **Γ_m upper bound, every m** | largest root of x^{(m−4)/2}(2x²−3x−1)=2(x−2) (m even), x^{(m−3)/2}(2x²−3x−1)=(x−2)(x+1) (m odd) | new, proved |
+| **Γ_m upper bound, m ≥ 4** | largest root of x^{(m−4)/2}(2x²−3x−1)=2(x−2) (m even), x^{(m−3)/2}(2x²−3x−1)=(x−2)(x+1) (m odd) | new, proved |
 | **γ_4** | (1+√7)/3 = 1.2152504370 | new, certified |
 | **γ_7** | root of 26x⁵−53x⁴+47x³+100x²−104x−128 = 1.4323935340 | new, certified |
-| **γ_8, γ_9, γ_10** | ≥ 1.4361763302, ≥ 1.4382793962, ≥ 1.4395830350 | new lower bounds, certified |
+| **γ_8 through γ_11** | ≥ 1.436176, ≥ 1.438279, ≥ 1.439583, ≥ 1.439602 respectively | Certified lower bounds. Exact fixed-orientation values and isolating intervals in §2 |
 
 ## Layout
 
@@ -36,10 +36,10 @@ Study of `theorem/` and `ideas/` of Gardenia: is there a general formula for γ_
 
 ## Reproduce
 
-Python 3.12+, `numpy scipy sympy mpmath`. Put this folder next to the Gardenia checkout or set `GARDENIA_REPO`.
+Python 3.12+, `numpy scipy sympy mpmath`. Run from `theorem/gamma_m_study`. Keep the [verification package](../paper2/review-for-ilya-2026-12-24/verification/) in place.
 
 ~~~sh
-export GARDENIA_REPO=/path/to/Gardenia
+export GARDENIA_REPO="$(cd ../.. && pwd)"
 python3 run_checks.py                      # all certificates, no LP trusted (~3–5 min)
 python3 limit_upper.py check               # closed form of Γ_m
 python3 gamma_lp.py                        # LP values of repo witnesses

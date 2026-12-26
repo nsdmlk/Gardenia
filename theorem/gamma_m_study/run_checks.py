@@ -12,9 +12,9 @@ import sys
 from fractions import Fraction as Q
 from pathlib import Path
 
-HERE = Path(__file__).parent
+HERE = Path(__file__).resolve().parent
 env = dict(os.environ)
-env.setdefault("GARDENIA_REPO", str((HERE / ".." / "Gardenia").resolve()))
+env.setdefault("GARDENIA_REPO", str(HERE.parents[1]))
 PY = sys.executable
 
 
@@ -61,6 +61,12 @@ if __name__ == "__main__":
     run("verify_lower.py", "witness8_repo.json", "-12,-8,10,1", "1.432495")
     run("verify_lower.py", "witness8.json", "-48,-172,-204,30,133,10", "1.436176")
     run("verify_lower.py", "witness9.json", "-32,-96,-124,16,90,-1", "1.438279")
+    run("verify_lower.py", "witness10.json", "32,60,-8,-37,2", "1.439583")
+    review = HERE.parent / "paper2" / "review-for-ilya-2026-12-24" / "verification"
+    run("verify_lower.py", str(review / "witness11.json"),
+        "288,456,184,539,458,-95,-198,-225,18", "1.439602")
+    run(str(review / "standalone.py"))
+    run(str(review / "stress.py"))
     print("$ rational bound m=10")
     rational_bound("rational_m10.json")
     run("limit_upper.py", "check")

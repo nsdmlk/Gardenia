@@ -5,12 +5,15 @@ beta_0 = tau, beta_{s+1} = min(tau, max(tau - (3-beta_s)/tau, tau^2-1-tau(2-beta
 Also cross-checks against U_m(R)/R from theorem/finite_bound.py for large R.
 """
 import sys
+from pathlib import Path
 from fractions import Fraction as Q
-sys.path.insert(0, __import__("os").environ.get("GARDENIA_REPO", "../Gardenia"))
+sys.path.insert(0, __import__("os").environ.get("GARDENIA_REPO", Path(__file__).resolve().parents[2]))
 from theorem.finite_bound import enclose
 
 
 def ok(tau, m):
+    if m < 4:
+        raise ValueError("The finite-size envelope requires m >= 4")
     if 2 * tau * tau - 3 * tau - 1 >= 0:      # tau >= (3+sqrt17)/4: always certified
         return True
     beta = tau
@@ -41,6 +44,8 @@ if __name__ == "__main__":
 
 def closed_form(m):
     """Polynomial whose largest real root is Gamma_m (see GAMMA_M_GENERAL.md, sec. 4)."""
+    if m < 4:
+        raise ValueError("The finite-size envelope requires m >= 4")
     import sympy as sp
     x = sp.Symbol("x")
     c = 2 * x**2 - 3 * x - 1

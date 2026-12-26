@@ -50,31 +50,49 @@ class Root:
     """An isolated positive root. Arithmetic uses integer polynomial vectors."""
 
     def __init__(self, m):
-        self.p, lo = ROOTS[m]
+        coeff, lo = ROOTS[m]
+        require(len(coeff) >= 2 and coeff[-1] and lo > 0, "invalid polynomial or endpoint")
+        # Normalize the leading coefficient for pseudo-division. The local
+        # direction of crossing is a separate property of this root.
+        self.p = tuple(coeff) if coeff[-1] > 0 else tuple(-v for v in coeff)
         self.degree = len(self.p)-1
         self.zero = (0,)*self.degree
         self.one = (1,)+self.zero[1:]
-        self.x = (0, 1)+self.zero[2:] if m != 4 else None
-        # The signs in each polynomial change once. There is one positive root.
-        hi = lo + Q(1, 10**6)
-        require(evaluate(self.p, lo) <= 0 < evaluate(self.p, hi), "bad interval")
-        for _ in range(60):
-            mid = (lo+hi)/2
-            if evaluate(self.p, mid) < 0:
-                lo = mid
-            else:
-                hi = mid
-        self.lo, self.hi = lo, hi
+        self.x = (0, 1)+self.zero[2:] if self.degree > 1 else None
+        self.lo, self.hi = lo, lo + Q(1, 10**6)
+        derivative = tuple(i*c for i, c in enumerate(self.p) if i)
+        a, b = self.bounds(derivative)
+        require(a > 0 or b < 0, "derivative does not certify uniqueness")
+        self.direction = 1 if a > 0 else -1
+        require(self.direction*evaluate(self.p, self.lo) <= 0 <
+                self.direction*evaluate(self.p, self.hi), "bad interval")
+        self.refine(60)
 
-    def sign(self, v):
-        if not any(v):
-            return 0
+    def refine(self, steps):
+        for _ in range(steps):
+            mid = (self.lo+self.hi)/2
+            if self.direction*evaluate(self.p, mid) < 0:
+                self.lo = mid
+            else:
+                self.hi = mid
+
+    def bounds(self, v):
+        """Interval Horner evaluation on a positive rational interval."""
         a = b = 0
         for c in reversed(v):
             a = a*(self.lo if a >= 0 else self.hi)+c
             b = b*(self.hi if b >= 0 else self.lo)+c
-        require(a > 0 or b < 0, "unresolved sign")
-        return 1 if a > 0 else -1
+        return a, b
+
+    def sign(self, v):
+        if not any(v):
+            return 0
+        for steps in (0, 100, 300, 1100):
+            self.refine(steps)
+            a, b = self.bounds(v)
+            if a > 0 or b < 0:
+                return 1 if a > 0 else -1
+        raise ValueError("unresolved sign")
 
     def product(self, a, b):
         # Fixed positive multiplier p[-1]**(degree-1) for EVERY product.
@@ -199,7 +217,7 @@ def upper(m, tree=None):
         if dependence(rational):
             count[0] += 1
         else:
-            require(m != 4, "unproved rational leaf")
+            require(root.degree > 1, "unproved rational leaf")
             exact = [[root.linear(x, y) for x, y in zip(a, b)] for a, b in rows]
             require(dependence(exact, root), ("unproved algebraic leaf", node))
             count[1] += 1
