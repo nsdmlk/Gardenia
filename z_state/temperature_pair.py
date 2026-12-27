@@ -40,13 +40,18 @@ def modes(x):
     return np.cos(np.outer(x, MODES) * np.pi / 2)
 
 
-def absorption(profile, settings, points):
-    # Parallel independent beamlets with equal cold optical depth.
+def beam_quadrature(settings, points):
     x, weights = np.polynomial.legendre.leggauss(points)
     beam = np.exp(-(x * WIDTH / (2 * BEAM * settings.beam_factor))**2)
     weights *= beam
     weights /= weights.sum()
-    basis = modes(x) * profile
+    return weights, modes(x)
+
+
+def absorption(profile, settings, points):
+    # Parallel independent beamlets with equal cold optical depth.
+    weights, basis = beam_quadrature(settings, points)
+    basis *= profile
     cold = -np.expm1(-settings.depth)
 
     def fraction(t):
@@ -114,6 +119,34 @@ def matched_absorption(settings):
     print(f"Same initial absorption: B scale={factor:.10f}, A - scaled B [um]={gaps[0]}")
 
 
+def matched_beam_temperature(settings):
+    """Find profiles invisible to two linear measurements at the initial time."""
+    weights, basis = beam_quadrature(settings, 128)
+    mean = weights @ basis
+    slope = -mean * MODES**2 / settings.relaxation
+    for label, second in (("peak", np.ones_like(mean)), ("slope", slope)):
+        direction = np.cross(mean, second)
+        perturbation = 0.002 * direction / np.max(np.abs(direction))
+        centre = np.array([0.05, 0., 0.])
+        left, right = centre + perturbation, centre - perturbation
+        for row in (mean, second):
+            np.testing.assert_allclose(left @ row, right @ row, atol=1e-14, rtol=0)
+        for profile in (left, right):
+            shape = modes(np.linspace(0, 1, 1001)) @ profile
+            assert np.all(np.diff(shape) <= 0) and abs(shape[-1]) < 1e-14
+
+        def gap(config, refined):
+            a, _ = trajectory(left, config, 1, TIMES, refined=refined)
+            b, _ = trajectory(right, config, 1, TIMES, refined=refined)
+            return (b - a) * 1e9  # off trajectories coincide, result in nm
+
+        nominal = gap(settings, False)
+        np.testing.assert_allclose(nominal, gap(settings, True), atol=1e-5, rtol=0)
+        np.testing.assert_allclose(gap(Settings(sensitivity=0), False), 0, atol=1e-9)
+        assert abs(nominal[1]) > 1e-5
+        print(f"Matched beam mean {left @ mean:.10f} and {label}: A - B [nm]={nominal}")
+
+
 def checks():
     left, right = PROFILES["A"], PROFILES["B"]
     mean_weights = 2 * np.sin(MODES * np.pi / 2) / (np.pi * MODES)
@@ -141,6 +174,7 @@ def checks():
     off_b, _ = trajectory(right, default, 0, TIMES)
     np.testing.assert_array_equal(off_a, off_b)
     matched_absorption(default)
+    matched_beam_temperature(default)
 
     cases = {
         "no T dependence": Settings(sensitivity=0),
