@@ -1,0 +1,26 @@
+a tau, synchronous 0.9934504047693291 1.004817335462367 [0.52142271]
+0.02 32 [np.float64(0.350262), np.float64(0.530068), np.float64(0.66353), np.float64(0.828768), np.float64(0.910841)]
+0.01 64 [np.float64(0.355183), np.float64(0.534829), np.float64(0.668332), np.float64(0.83276), np.float64(0.915923)]
+0.005 128 [np.float64(0.357644), np.float64(0.535666), np.float64(0.669607), np.float64(0.835326), np.float64(0.918406)]
+0.002 256 [np.float64(0.357459), np.float64(0.536746), np.float64(0.670284), np.float64(0.836227), np.float64(0.919649)]
+0.001 512 [np.float64(0.35796), np.float64(0.53694), np.float64(0.670586), np.float64(0.836825), np.float64(0.920249)]
+before edge 0 expected min 0.1718 excess 0.0471 Ecrit 0.16693
+before baseline 0 expected min 0.1541 excess 0.0294 Ecrit 0.16693
+before edge 0.5 expected min 0.1718 excess 0.0342 Ecrit 0.11602
+before baseline 0.5 expected min 0.1541 excess 0.0166 Ecrit 0.11602
+before edge 1 expected min 0.1718 excess 0.0216 Ecrit 0.07032
+before baseline 1 expected min 0.1541 excess 0.004 Ecrit 0.07032
+before edge 1.5 expected min 0.1718 excess 0.0081 Ecrit 0.02515
+before baseline 1.5 expected min 0.1541 excess -0.0096 Ecrit 0.02515
+before edge 2 expected min 0.1718 excess -0.0055 Ecrit -0.01636
+before baseline 2 expected min 0.1541 excess -0.0232 Ecrit -0.01636
+fig93_0 edge 0 expected min 0.1726 excess 0.0343 Ecrit 0.11634
+fig93_0 baseline 0 expected min 0.1548 excess 0.0166 Ecrit 0.11634
+fig93_0 edge 0.5 expected min 0.1726 excess 0.0219 Ecrit 0.07123
+fig93_0 baseline 0.5 expected min 0.1548 excess 0.0041 Ecrit 0.07123
+fig93_0 edge 1 expected min 0.1726 excess 0.0074 Ecrit 0.02307
+fig93_0 baseline 1 expected min 0.1548 excess -0.0103 Ecrit 0.02307
+fig93_0 edge 1.5 expected min 0.1726 excess -0.0032 Ecrit -0.00954
+fig93_0 baseline 1.5 expected min 0.1548 excess -0.0209 Ecrit -0.00954
+fig93_0 edge 2 expected min 0.1726 excess -0.0204 Ecrit -0.0582
+fig93_0 baseline 2 expected min 0.1548 excess -0.0381 Ecrit -0.0582
