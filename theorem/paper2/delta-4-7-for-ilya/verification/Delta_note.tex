@@ -1,0 +1,125 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=25mm]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\title{The second term in the common-order correction problem}
+\author{Gardenia \quad Paper 2 \quad Research supplement for review}
+\date{}
+\begin{document}
+\maketitle
+\noindent This note uses the ring reduction of Gardenia Paper 2, Overleaf v1. All claims concern independent closed intervals, fixed offsets and a compatible mandatory order. The fixed integer $m$ bounds the smaller of the order width and column count. The scale ratio is $R\ge1$. The optimum $C_m(R)$ is the supremum of the global correction divided by the worst pairwise correction, with positive denominator.
+
+\begin{theorem}[Computer-assisted]\label{th:new}
+For $4\le m\le7$, as $R\to\infty$,
+\[
+ C_m(R)=R\gamma_m+\delta_m+O_m(R^{-1}),\qquad
+ \Q(\delta_m)=\Q(\gamma_m).
+\]
+In particular $\delta_4=(161+11\sqrt7)/252$. For $5\le m\le7$ write $x=\gamma_m$. Then
+\begin{align*}
+\delta_5&=(19x^3+13x^2-2x-4)/p_5'(x),\\
+\delta_6&=2(19x^4+21x^3+3x^2-7x-6)/p_6'(x),\\
+\delta_7&=-\frac{7x^6-118x^5+186x^4-148x^3-252x^2+176x+128}{x p_7'(x)} .
+\end{align*}
+\end{theorem}
+
+Here $p_m$ has a unique zero $\gamma_m$ in $(a_m/10^6,(a_m+1)/10^6)$.
+\begin{align*}
+p_4(x)&=3x^2-2x-2,&a_4&=1215250,\\
+p_5(x)&=8x^4+9x^3-x^2-20x-16,&a_5&=1311286,\\
+p_6(x)&=18x^5+26x^4+9x^3-45x^2-76x-32,&a_6&=1410629,\\
+p_7(x)&=26x^5-53x^4+47x^3+100x^2-104x-128,&a_7&=1432393.
+\end{align*}
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$m$&$\gamma_m$&$\delta_m$&field degree\\\midrule
+4&1.215250437022&0.754378033419&2\\
+5&1.311286871227&0.610397774896&4\\
+6&1.410629670594&0.498033143026&5\\
+7&1.432393534013&0.775677895489&5\\\bottomrule
+\end{tabular}
+\end{center}
+The second coefficients need not increase with $m$. More importantly, a leading optimizer can have a strictly suboptimal second coefficient. The four-block orientation encoded in the earlier \texttt{cert4.json} has the same leading value but second coefficient $(49+\sqrt7)/126$. The distinction persists even after reoptimizing its weights.
+
+\newpage
+\section{An independent argument for algebraicity}
+Put $s=1/R$ and $H_m(s)=s C_m(1/s)$. In a ring with $k\le m$ blocks, each marked transition $b\to c$ indexes all simple return paths $p:c\leadsto b$. Internal mandatory steps are free. The row $B_p$ indicates the two endpoints. The row $A_p$ counts paid incidences at internal vertices and $J_p$ counts paid incidences at the two endpoints. For $u>0$ the normalized path quotient is
+\[
+ q_p(s,u)=(A_p+sJ_p)u/(B_pu).
+\]
+The ring reduction gives $H_m(s)=\max\{s,\max_S\sup_{u>0}\min_p q_p(s,u)\}$, with finitely many discrete rings $S$. Singleton blocks can be duplicated into equal-weight free pairs. Projecting a return and removing loops cannot increase its cost, including endpoint costs for $0\le s\le1$. Thus pairs suffice for upper bounds. As $0\le J_p\le B_p$, the function $H_m$ is continuous and $0\le H_m(s)-H_m(0)\le s$. Put $g=H_m(0)$.
+
+\begin{theorem}
+For each fixed $m\ge2$, $z(s)=(H_m(s)-g)/s$ has a limit $\delta_m$ as $s\downarrow0$ and $[\Q(g,\delta_m):\Q]\le m$.
+\end{theorem}
+\begin{proof}
+For a fixed threshold $x$ each strict feasibility test uses the rows of $A+sJ-xB$ and the identity. Failure means that zero belongs to their convex hull, by strict separation. A minimal positive dependence has rank one below its support size (otherwise perturb the coefficients to shrink the support). Complete its independent part with identity rows to full rank. The signed deletion minors recover the dependence up to scale. Conversely any nonzero dependence of one sign excludes strict feasibility. Thus signs of finitely many maximal minors suffice. Each minor has degree at most $m$ in $x$ since $\operatorname{rank}B\le k$. Include $s-x$ as well.
+
+For each fixed $s>0$, the threshold is a zero of a polynomial in this finite list that is nonzero as a polynomial in $x$ at that $s$. Otherwise all relevant signs would be locally constant through the threshold. On any sequence $s\downarrow0$ with $z(s)\to c$, pass to a subsequence using one polynomial $D$. Divide out its largest common power of $s$. Now $D(0,x)$ is nonzero and $D(0,g)=0$. Let $r$ be that root's multiplicity and $d=[\Q(g):\Q]$. Then $rd\le m$.
+
+Write $D(s,g+sz)=\sum_j s^j Q_j(z)$. Each $Q_j$ has degree at most $j$ over $\Q(g)$. The coefficient of $z^r$ in $Q_r$ is nonzero, so the first nonzero $Q_j$ has $j\le r$. Dividing by $s^j$ along the subsequence shows $Q_j(c)=0$. There are only finitely many possible cluster values. But $z$ is bounded and continuous on $(0,1]$. Two distinct cluster values would force every intermediate value to occur arbitrarily close to zero. Thus there is only one, and the tower law gives the bound.
+\end{proof}
+
+\newpage
+\section{First-order certificates}
+Fix $m$ and $g=\gamma_m$. Write $M=A-gB$. At a partial orientation we also admit weight rows $e_i$ and $e_i-e_0$ with $B=J=0$. When testing strict improvement, finite strict inequalities permit perturbing to a unique minimum weight. A rotation and, if necessary, reversal of all arcs with the block ends exchanged put it at vertex zero. Reversal preserves both endpoint and internal payments.
+
+\begin{lemma}[Lower certificate]
+Suppose a complete ring has $u>0$ and a vector $v$ for which every path satisfies
+\[
+ (M_pu,\ M_pv+(J_p-d B_p)u)\ \ge_{\rm lex}\ (0,0).
+\]
+Then $H_m(s)\ge g+sd-O(s^2)$.
+\end{lemma}
+\begin{proof}
+Use weights $u+sv$. The residual at threshold $g+sd$ is
+$M_pu+s(M_pv+(J_p-dB_p)u)+s^2(J_p-dB_p)v$.
+All denominators stay positive and bounded away from zero for small $s$. There are finitely many paths. The lexicographic test gives the claimed lower estimate.
+\end{proof}
+
+\begin{lemma}[Upper certificate]\label{lem:up}
+Use only rows supported by arcs already fixed at a node and retain only participating columns. Assume $\lambda>0$, $\lambda^TM=0$. Write $b=\lambda^TB$, $j=\lambda^TJ$. Assume $b\ne0$, and $j-db$ vanishes on $\ker M$. Suppose either $b$ is strictly positive in every retained column or $\dim\ker M=1$ and $b$ does not vanish on that kernel. Then every completion, subject to the stated weight restrictions, has normalized value at most $g+sd+O(s^2)$ for $s\downarrow0$, provided $d\ge0$.
+\end{lemma}
+\begin{proof}
+It suffices to treat values $x\ge g$. Normalize the sum of participating weights to one. In these columns $B,J$ have no omitted support. The inequalities imply $Mu\ge -sJu$, componentwise. Thus every negative part is $O(s)$. Since $\lambda$ is strictly positive and $\lambda^TMu=0$, every positive part is also $O(s)$. Consequently $bu$ stays bounded below by a positive constant. Indeed otherwise a convergent subsequence would give a nonnegative vector of sum one in $\ker M$ annihilated by $b$, impossible under either hypothesis.
+
+The row $j-db$ belongs to the row space of $M$. Hence $(j-db)u=O(s)$. Multiplying the inequalities by $\lambda$ gives
+\[
+ (x-g)bu\le sju=s d\,bu+O(s^2).
+\]
+Division proves the assertion without differentiating any optimizing weights or assuming attainment.
+\end{proof}
+
+\newpage
+\section{Exhaustion and exact checks}
+In the paired ring on $2m$ vertices, the free mandatory arcs are $2i\to2i+1$ and the marked arcs go from each odd vertex to its cyclic successor. The remaining $m(2m-3)$ unordered pairs are split by the archived binary trees. Only already fixed arcs may occur in a leaf proof. Both branches are checked, with no repeated split. Every leaf is visited.
+
+A nonzero nonnegative dependence at the rational threshold $a_m/10^6$ rules out strict improvement there at $s=0$. Such a node stays below $g$ for all sufficiently small $s$ since every normalized cost increases by at most $s$. For the other nodes use Lemma~\ref{lem:up}, subdividing the four-block nodes first.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$m$&original leaves&rational exclusions&remaining&subcases&upper tests\\\midrule
+4&92&87&5&192&4\\
+5&404&402&2&2&2\\
+6&1636&1634&2&2&2\\
+7&9924&9922&2&2&2\\\bottomrule
+\end{tabular}
+\end{center}
+For four blocks, the five remaining nodes give $4\cdot 2^4+2^7=192$ complete orientations. Another 188 rational exclusions leave two upper tests at each of the two slopes on page one. For sizes five through seven each of the two partial nodes admits the same upper slope for every completion. Smaller sizes have strictly smaller leading coefficients, starting with $\gamma_2=\gamma_3=1$, so do not affect these asymptotics. The finite union preserves the remainder order.
+
+\paragraph{Lower witnesses.}
+For four blocks use the bit string \texttt{11100110001100111111} in lexicographic order of non-ring pairs, a one denoting the forward orientation from the smaller index. Take
+\[
+ u=(1,1,2,3g-2,3g-2,2,1,6/5).
+\]
+For the others use the weights and orientations in \texttt{cert5.json} through \texttt{cert7.json}. The checker reconstructs $v,d$ over the isolated root field from tight first-order equations and gauge constraints. It verifies all path inequalities using lexicographic distances with internal vertex costs $(u_i,v_i)$ and endpoint costs $(0,u_i)$. The final distance labels obey every arc inequality and the source label is zero. Telescoping proves the lower certificate for every return. For the old four-block witness the checker also tests the matching upper dependence using the five paths in \texttt{cert4.json} without any minimum-weight restriction.
+
+\paragraph{Separate determinant check.}
+For the two winning square systems per size, put $D(s,x)=\det(A+sJ-xB)$ after restricting columns. The root at $(0,g)$ is simple in $x$. By the adjugate identity the quotient $-D_s/D_x$ is $ju/bu$ for a nonzero right kernel vector $u$. The program reconstructs both polynomials at $s=0$ by integer interpolation, differentiating one row at a time. Reduction modulo $p_m$ gives the values in Theorem~\ref{th:new}. Eliminating $g$ gives irreducible polynomials of degrees $2,4,5,5$ for the four second coefficients, respectively. Thus the two fields are equal in each case. The exact logs and finite certificates are part of this proof.
+\end{document}
