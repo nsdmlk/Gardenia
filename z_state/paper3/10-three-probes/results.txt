@@ -1,0 +1,17 @@
+motion, drift um 0.126678031 0.123376001
+actuation um 37.365519073
+cold1, hot2 pp, residual temperature 0.015537188 0.013751121 8.876e-06
+r,d,b,a,e,top,err,Cobs,Hobs,emax 0.5 0.0 0.0 0.1 0.049 30.0 0.002484992 0.229237717 0.234517886 0.049660021
+r,d,b,a,e,top,err,Cobs,Hobs,emax 0.5 0.2 0.2 0.01 0.04 30.0 0.021400973 0.212153698 0.251601905 0.044931026
+r,d,b,a,e,top,err,Cobs,Hobs,emax 0.2 0.2 0.2 0.01 0.08 30.0 0.009119512 0.229043229 0.234712374 0.081133829
+r,d,b,a,e,top,err,Cobs,Hobs,emax 0.2 0.4 0.4 0.01 0.07 30.0 0.029037359 0.223961076 0.239794527 0.07316669
+r,d,b,a,e,top,err,Cobs,Hobs,emax 0.2 0.5 0.5 0.02 0.065 30.0 0.04710474 0.229528457 0.234227146 0.065939738
+r,d,b,a,e,top,err,Cobs,Hobs,emax 0.2 0.0 0.0 0.1 0.08 30.0 0.00155312 0.221476837 0.242278766 0.084160386
+r,d,b,a,e,top,err,Cobs,Hobs,emax 0.2 0.2 0.2 0.01 0.12 19.5 0.009119512 0.329043229 0.338566456 0.121904645
+r,d,b,a,e,top,err,Cobs,Hobs,emax 0.5 0.1 0.1 0.004 0.045 30.0 0.007040154 0.217792879 0.245962724 0.048521231
+r,d,b,a,e,top,err,Cobs,Hobs,emax 0.2 0.25 0.25 0.01 0.075 30.0 0.012941025 0.220364742 0.243390861 0.079605224
+counterexamples r,hot upper, cold lower 0.5 -4.15893173 3.723230768
+indistinguishability noise (sufficient) 0.067562245
+counterexamples r,hot upper, cold lower 0.2 -1.002556614 1.713526601
+indistinguishability noise (sufficient) 0.105598902
+OK
