@@ -1,0 +1,20 @@
+kernel coefficients lower/upper (common factor removed) 72.322871780554 5.970803920764
+background min, max, min d>=27, min d>=28 -0.000367015107 0.000265178738 -0.000064954985 -0.000058464759
+cold curvature intercept, averaged cap 0.000266205523 0.000254889523
+cold upper, all shapes 0.023861777682
+safe rho, tangent contacts 0.035620000000 0.171474931089 0.695580204519
+hot lower | d <= 28.25 0.434623532320
+hot lower | d <= 29.78 0.430534830545
+hot lower | outside 29.81 0.430836602319
+hot lower | outside 29.94 0.430698841496
+hot lower | outside 29.98 0.430335798313
+hot lower | outside 29.989 0.430273921968
+hot lower | outside 29.993 0.430231738261
+hot lower | corner 16.5099 0.430213870875
+hot lower | corner 16.51191 0.430251593074
+hot lower | corner 16.51791 0.430355819449
+worst certified hot lower after noise 0.230213870875
+adverse rho, tangent contacts, centre smoothing 0.036000000000 0.172404334010 0.694484595668 0.000010000000
+adverse upper before, after noise 0.430203798753 0.230203798753
+rho interval 0.035620000000 0.036000000000
+PASS
