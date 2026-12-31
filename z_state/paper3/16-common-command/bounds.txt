@@ -1,0 +1,9 @@
+linear mean (pp) [0.000160334 +/- 2.55e-10]
+linear mean (pp) [5.380939e-6 +/- 4.37e-13]
+direct-error budget (pp) [8.83716773e-6 +/- 6.48e-15]
+half max observed contrast upper bound (pp) [8.29124e-5 +/- 5.18e-11]
+width separation bounds (pm) [0.0880162 +/- 6.40e-8] [0.1122580 +/- 7.84e-8]
+time gap bounds (ps) [3.05154 +/- 5.08e-6] [5.06412 +/- 5.23e-6]
+all shapes: upper bounds (nm, ns) [0.12803138079066421306926789126422178 +/- 7.41e-36] [5.775681818224302039740605653083844 +/- 2.20e-34]
+one percent power effect lower bound (nm) [17.733855128470588228244044132200091 +/- 3.41e-34]
+PASS

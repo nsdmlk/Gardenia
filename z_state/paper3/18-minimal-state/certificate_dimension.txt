@@ -1,0 +1,20 @@
+mean-only excess cap (percent) [0.9050628496695029580537078515941793 +/- 4.21e-35]
+mean sensor error as fraction of cap [0.0090000000000000000000000000000000000 +/- 5.30e-39] excess cap (percent) [0.9928114977689964791454229101732563 +/- 8.55e-35]
+single cosine coefficients [0.01898523086738172288933306695476953 +/- 6.83e-36] [0.02267852121952898210726901883270078 +/- 5.62e-36]
+.40 flat cap lower/upper (percent) [1.55369287 +/- 5.08e-9] [2.018441906 +/- 8.72e-10]
+.50 flat cap lower/upper (percent) [1.438547473 +/- 8.39e-10] [1.787163393 +/- 6.79e-10]
+.60 flat cap lower/upper (percent) [1.314817738 +/- 6.66e-10] [1.601456060 +/- 7.31e-10]
+.65 flat cap lower/upper (percent) [1.254022768 +/- 6.73e-10] [1.519468506 +/- 6.80e-10]
+.70 flat cap lower/upper (percent) [1.19496102 +/- 1.13e-9] [1.44296868 +/- 4.21e-9]
+.75 flat cap lower/upper (percent) [1.137996045 +/- 5.55e-10] [1.37114656 +/- 1.18e-9]
+.80 flat cap lower/upper (percent) [1.083310995 +/- 7.48e-10] [1.303427902 +/- 9.31e-10]
+.85 flat cap lower/upper (percent) [1.030976483 +/- 8.59e-10] [1.239391764 +/- 6.50e-10]
+.90 flat cap lower/upper (percent) [0.98099368 +/- 3.12e-9] [1.178717710 +/- 9.20e-10]
+.95 flat cap lower/upper (percent) [0.93332163 +/- 2.02e-9] [1.121151998 +/- 7.42e-10]
+1.0 flat cap lower/upper (percent) [0.88789460 +/- 1.03e-9] [1.066485864 +/- 7.17e-10]
+1.05 flat cap lower/upper (percent) [0.844632967 +/- 8.82e-10] [1.014541540 +/- 8.59e-10]
+1.1 flat cap lower/upper (percent) [0.80345012 +/- 5.01e-9] [0.965163215 +/- 7.02e-10]
+1.15 flat cap lower/upper (percent) [0.76425675 +/- 4.05e-9] [0.918211153 +/- 6.45e-10]
+full class: d=1 through 0.88, d=0 from 1.07
+two cosines: d=1 through 0.63, d=0 from 0.83
+PASS
