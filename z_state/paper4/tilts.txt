@@ -1,0 +1,42 @@
+100 gradient 2 delays, max reversal (%) (0.015381388971738434, (0.0, 0.009), (0.58, 0.006075))
+100 gradient 7 delays, max reversal (%) (0.015381388971738434, (0.0, 0.009), (0.58, 0.006075))
+100 gradient 0.1 4 (-1.0, 1.0, True, True)
+100 gradient 0.05 32 (0.0, 1.0, False, True)
+100 gradient 0.03 47 (0.0, 0.6213203435596425, False, False)
+100 gradient 0.02 53 (0.0, 0.6213203435596425, False, False)
+100 gradient 0.01 77 None
+100 wide 2 delays, max reversal (%) (0.028361643892311963, (0.0, 0.009), (0.95, 0.005585))
+100 wide 7 delays, max reversal (%) (0.028361643892311963, (0.0, 0.009), (0.95, 0.005585))
+100 wide 0.1 87 (0.28745738381482144, 1.0, False, False)
+100 wide 0.05 183 (0.5610028541687376, 0.8021828143244971, False, False)
+100 wide 0.03 235 None
+100 wide 0.02 262 None
+100 wide 0.01 329 None
+200 gradient 2 delays, max reversal (%) (0.015376679868932297, (0.0, 0.009), (0.58, 0.006075))
+200 gradient 7 delays, max reversal (%) (0.015376679868932297, (0.0, 0.009), (0.58, 0.006075))
+200 gradient 0.1 4 (-1.0, 1.0, True, True)
+200 gradient 0.05 32 (0.0, 1.0, False, True)
+200 gradient 0.03 47 (0.0, 0.6213203435596425, False, False)
+200 gradient 0.02 53 (0.0, 0.6213203435596425, False, False)
+200 gradient 0.01 77 None
+200 wide 2 delays, max reversal (%) (0.02836266956483841, (0.0, 0.009), (0.95, 0.005585))
+200 wide 7 delays, max reversal (%) (0.02836266956483841, (0.0, 0.009), (0.95, 0.005585))
+200 wide 0.1 87 (0.28745738381482144, 1.0, False, False)
+200 wide 0.05 183 (0.5610028541687376, 0.8021828143244971, False, False)
+200 wide 0.03 235 None
+200 wide 0.02 262 None
+200 wide 0.01 329 None
+400 gradient 2 delays, max reversal (%) (0.015375502548505659, (0.0, 0.009), (0.58, 0.006075))
+400 gradient 7 delays, max reversal (%) (0.015375502548505659, (0.0, 0.009), (0.58, 0.006075))
+400 gradient 0.1 4 (-1.0, 1.0, True, True)
+400 gradient 0.05 32 (0.0, 1.0, False, True)
+400 gradient 0.03 47 (0.0, 0.6213203435596425, False, False)
+400 gradient 0.02 53 (0.0, 0.6213203435596425, False, False)
+400 gradient 0.01 77 None
+400 wide 2 delays, max reversal (%) (0.028362925878057964, (0.0, 0.009), (0.95, 0.005585))
+400 wide 7 delays, max reversal (%) (0.028362925878057964, (0.0, 0.009), (0.95, 0.005585))
+400 wide 0.1 87 (0.28745738381482144, 1.0, False, False)
+400 wide 0.05 183 (0.5610028541687376, 0.8021828143244971, False, False)
+400 wide 0.03 235 None
+400 wide 0.02 262 None
+400 wide 0.01 329 None
