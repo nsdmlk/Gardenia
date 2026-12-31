@@ -1,0 +1,16 @@
+32 step 0.0084247385 cold W(3ms)-W0 nm 13.460653 W(48s) mm 19.53990254819071 stop None J 0.00398107313396367
+32 step 0.0084247385 hot W(3ms)-W0 nm 12.064287 W(48s) mm None stop 44.942338581651214 J 0.00398107313396367
+32 pulse 0.095 cold W(3ms)-W0 nm -196.017628 W(48s) mm 32.136230455629935 stop None J 0.0
+32 pulse 0.095 hot W(3ms)-W0 nm -200.515228 W(48s) mm 31.1294561909061 stop None J 0.0
+32 pulse 0.1 cold W(3ms)-W0 nm -206.361763 W(48s) mm 27.44647901082149 stop None J 0.0
+32 pulse 0.1 hot W(3ms)-W0 nm -211.096474 W(48s) mm None stop 35.673589970110044 J 0.0
+32 pulse 0.102 cold W(3ms)-W0 nm -210.499832 W(48s) mm None stop 36.200386435116364 J 0.0
+32 pulse 0.102 hot W(3ms)-W0 nm -215.3294 W(48s) mm None stop 33.50416741474161 J 0.0
+96 step 0.0084247385 cold W(3ms)-W0 nm 13.460653 W(48s) mm 19.539265857280157 stop None J 0.003981073135290707
+96 step 0.0084247385 hot W(3ms)-W0 nm 12.064287 W(48s) mm None stop 44.94177411289268 J 0.003981073135290707
+96 pulse 0.095 cold W(3ms)-W0 nm -196.017629 W(48s) mm 32.13623033248963 stop None J 0.0
+96 pulse 0.095 hot W(3ms)-W0 nm -200.515229 W(48s) mm 31.129455982526643 stop None J 0.0
+96 pulse 0.1 cold W(3ms)-W0 nm -206.361763 W(48s) mm 27.44647771261239 stop None J 0.0
+96 pulse 0.1 hot W(3ms)-W0 nm -211.096475 W(48s) mm None stop 35.67358934343275 J 0.0
+96 pulse 0.102 cold W(3ms)-W0 nm -210.499833 W(48s) mm None stop 36.20038563839071 J 0.0
+96 pulse 0.102 hot W(3ms)-W0 nm -215.3294 W(48s) mm None stop 33.504167131528106 J 0.0

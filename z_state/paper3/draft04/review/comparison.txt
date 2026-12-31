@@ -1,0 +1,25 @@
+FILES.sha256 388 OK
+evidence/SHA256SUMS 282 OK
+S20/SHA256SUMS 19 OK
+S21/SHA256SUMS 22 OK
+S22/SHA256SUMS 32 OK
+Overleaf 10 OK
+run.py checks == S22: True
+sim.py checks == S22: True
+evidence/z_state/paper3/02-proof/profiles.csv 4 max abs differences curvature_bound_minus10us=3.886e-15, a1=0, a3=3.812e-21, a5=1.588e-21, a7=1.112e-21, a9=1.355e-20, a11=6.247e-21, a13=1.271e-20, peak=0, mean=1.249e-16, edge_derivative=0, first=0, A=1.243e-14, I=1.321e-14, A_dot=3.936e-12, Pi=1.843e-14
+evidence/z_state/paper3/02-proof/widths.csv 8 max abs differences delta_W_0p1ms_nm=8.873e-11, delta_W_1ms_nm=1.609e-11, delta_W_5ms_nm=3.388e-11
+evidence/z_state/paper3/05-threshold/paths.csv 11444 max abs differences time_s=1.212e-08, width_mm=2.299e-06, from_start_nm=2.299, from_root_nm=2.299, stop_s=1.212e-08
+early max |width delta| (nm) 0.0
+Fig. 2 max |width delta| (nm) 0.011288957670331001
+S21/checks.csv 66 max abs differences cold_nm=5.821e-11, hot_nm=5.821e-11, length_nm=1.164e-10, cold_pp=2.487e-14, hot_pp=3.553e-14
+checks/time.csv 28 max abs differences cold_s=2.593e-13, hot_s=4.974e-14, diff_ms=2.842e-10, percentage=1.428e-12
+S22/data.csv 28 max abs differences cold_nm=9.459e-11, hot_nm=1.528e-10, gap_nm=2.474e-10, cold_pp=2.487e-14, hot_pp=1.208e-13, tc_s=3.553e-15, th_s=7.105e-15, delay_ms=7.105e-12, cold_at3_pp=2.487e-14, hot_at3_pp=1.421e-14
+S22/extra.csv 36 max abs differences cold_nm=1e-11, hot_nm=1e-11, gap_nm=1.546e-11, off_nm=9.095e-12, scale=0, cold_end_nm=1.675e-11, hot_end_nm=1.58e-11, cold_pp=2.132e-14, hot_pp=1.776e-14
+16-spatial-chi/static 84 max |delta| 2.5183772880773e-15 max |delta|/max(1,|reference|) 2.5183772880773e-15
+16-spatial-chi/grids 196 max |delta| 3.008145042062007e-14 max |delta|/max(1,|reference|) 3.008145042062007e-14
+18-information/results 244 max |delta| 20879.0 max |delta|/max(1,|reference|) 1.4870531283743167e-07
+19-phase/robust 376 max |delta| 4.407906040171383e-09 max |delta|/max(1,|reference|) 1.168835553121636e-09
+19-phase/results 621 max |delta| 3.147614080489802e-08 max |delta|/max(1,|reference|) 1.1427995060488751e-09
+19-phase/location 192 max |delta| 1.080508571504879e-09 max |delta|/max(1,|reference|) 3.343673079494753e-10
+19-phase/checks 19 max |delta| 1.6803785030106155e-09 max |delta|/max(1,|reference|) 5.894252918622521e-10
+PASS
