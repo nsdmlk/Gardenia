@@ -1,0 +1,35 @@
+% Standalone paragraph for consideration after the S25 timing results.
+% No bibliography keys required. The citation below is given in full.
+\paragraph{What a change in the timing criterion can test.}
+Consider the finite pulse with two $100\,\mu\mathrm{s}$ ramps.
+After the numerical current-tail truncation at $t_e=53.1$ ms,
+both branches obey the same autonomous law $\dot W=f(W)$.
+Write $w_i=W_i(t_e)$ and assume $z<w_H<w_C<U$ with $f<0$
+on $[z,w_C]$ and no earlier crossing. Then
+\[
+ T_C(z)-T_H(z)=\int_{w_H}^{w_C}\frac{dw}{-f(w)}.
+\]
+Thus the computed time difference persists at any such common
+level, even when the final cutoff lies below diagnostic resolution.
+We used $z=12$ mm as an illustrative level motivated by twice the
+6 mm channel separation in the high-resolution ECE analysis of
+J.~Yang et al., \emph{Plasma Phys. Control. Fusion} \textbf{66},
+105017 (2024), Sec.~2.1 and Fig.~3, doi:10.1088/1361-6587/ad75b8.
+That study follows island growth and does not establish a calibrated
+crossing uncertainty during suppression.
+
+For $W_0=U+2$ mm the calculated differences at both 12 and 1 mm
+are $18.8\,\mu\mathrm{s}$ for the numerically initialized preparation B
+and $2.45$ ms for the prescribed S22 contrast.
+Under independent bounded level errors $|z_i-z|\le b$ and timing
+errors of at most $a$ per branch, strict ordering holds for every
+allowed error if and only if
+\[
+ 2a+\int_{z-b}^{z+b}\frac{dw}{-f(w)} < T_C(z)-T_H(z),
+\]
+provided the entire level interval satisfies the same post-pulse
+hypotheses. With ideal clocks the critical half-widths are about
+39 nm and $5.06\,\mu\mathrm{m}$, respectively. A common shift of both
+levels cancels. These are requirements of a particular event-time
+comparison. They give neither an experimental error estimate nor
+a limit for inference from complete waveforms.
