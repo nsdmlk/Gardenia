@@ -1,0 +1,29 @@
+Release, clean build sha256 a528188fa1e702dd0f22f08879266f82c0352f9ce284970de0b77b8107edd289 a528188fa1e702dd0f22f08879266f82c0352f9ce284970de0b77b8107edd289
+All 23 pages text and render match. Three figures match DRAFT06 render. Four theorem labels, one proposition, 24 references. No undefined references, missing characters or overfull boxes.
+Unique external links 26
+https://arxiv.org/abs/2410.13717
+https://doi.org/10.1007/BF01171759
+https://doi.org/10.1016/0022-0396(88)90110-6
+https://doi.org/10.1051/epjconf/201714903004
+https://doi.org/10.1063/1.1694232
+https://doi.org/10.1063/1.4891040
+https://doi.org/10.1063/1.4900871
+https://doi.org/10.1063/1.5118424
+https://doi.org/10.1063/5.0007861
+https://doi.org/10.1063/5.0013573
+https://doi.org/10.1063/5.0041858
+https://doi.org/10.1088/0029-5515/48/11/115005
+https://doi.org/10.1088/0029-5515/54/7/073020
+https://doi.org/10.1088/0741-3335/55/11/115012
+https://doi.org/10.1088/1361-6587/ace92e
+https://doi.org/10.1088/1361-6587/ad75b8
+https://doi.org/10.1088/1741-4326/ad1c94
+https://doi.org/10.1088/1741-4326/adb442
+https://doi.org/10.1090/mcom/3781
+https://doi.org/10.1103/PhysRevLett.121.225001
+https://doi.org/10.1103/PhysRevLett.98.035001
+https://doi.org/10.4064/sm-48-3-291-305
+https://doi.org/10.6100/IR627226
+https://doi.org/10.6100/IR711202
+https://publikationen.bibliothek.kit.edu/1000073652/4324619
+https://www-pub.iaea.org/mtcd/meetings/fec2008/ex_p9-12.pdf

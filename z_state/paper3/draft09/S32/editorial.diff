@@ -1,0 +1,46 @@
+--- DRAFT08/end.tex
++++ DRAFT09/end.tex
+@@ -35,7 +35,7 @@
+ 
+ \sub{Conclusion}
+ In the baseline model a common unforced record need not determine the response to ECCD.
+-This failure persists across smooth absorption laws under the fixed-layer assumptions.
++This failure persists for smooth absorption laws nonconstant on $[0,0.05]$ under the fixed-layer assumptions of Appendix~\ref{laws}.
+ The S20--S22 bounds exclude a full $2\,\mu\mathrm m$ robust interval under
+ their respective hypotheses. The constructive joint tests require a
+ hypothetical local absorption measurement. Ramps can reverse the
+--- DRAFT08/laws.tex
++++ DRAFT09/laws.tex
+@@ -167,7 +167,7 @@
+ On the original law, the S22 value $5.0444\%$ uses 96 volumes.
+ With 192 volumes at the same offset S23 gives $5.0446\%$.
+ This difference illustrates the numerical precision of this example.
+-The increasing controls in the table match the slope at zero. Positive constant absorption removes the thermal dependence for fixed geometry, filter states, width and input. Only the structural results above extend to a
++The increasing controls in the table match the slope at zero. In the baseline width law, positive constant absorption removes thermal dependence at fixed geometry, filter states, width and input. Only the structural results above extend to a
+ class of $F$. We do not carry the constants of Theorems 3 and 4 to
+ new laws.
+ 
+--- DRAFT08/main.tex
++++ DRAFT09/main.tex
+@@ -3,10 +3,10 @@
+ \usepackage{amsmath,amssymb,amsthm,graphicx,array,booktabs,xcolor,fancyhdr}
+ \definecolor{sea}{HTML}{006C69}
+ \definecolor{ink}{HTML}{183451}
+-\usepackage[colorlinks,allcolors=sea,pdftitle={Thermal memory in magnetic-island evolution: Predictability, suppression thresholds and diagnostic limitations under electron cyclotron current drive - DRAFT 08}]{hyperref}
++\usepackage[colorlinks,allcolors=sea,pdftitle={Thermal memory in magnetic-island evolution: Predictability, suppression thresholds and diagnostic limitations under electron cyclotron current drive - DRAFT 09}]{hyperref}
+ \pagestyle{fancy}\fancyhf{}
+ \lhead{\small\sffamily\color{sea}GARDENIA \quad / \quad Thermal memory}
+-\rhead{\small\sffamily\color{ink}DRAFT 08 \quad / \quad Internal review}
++\rhead{\small\sffamily\color{ink}DRAFT 09 \quad / \quad Internal review}
+ \lfoot{\footnotesize\sffamily Model study \quad / \quad Author approval pending}
+ \rfoot{\sffamily\thepage}
+ \setlength\parindent{0pt}\setlength\parskip{2.6pt plus 1pt}\raggedbottom\clubpenalty=8000\widowpenalty=8000
+@@ -29,7 +29,7 @@
+ {\sffamily\large\color{sea}Predictability, suppression thresholds and diagnostic limitations under electron cyclotron current drive\par}
+ \textit{Theoretical draft. Authors, order and affiliations await agreement.}
+ \sub{Abstract}
+-Does the recent width of a magnetic island determine its response to electron cyclotron current drive? In a reduced thermal model, profiles with the same $10\us$ unforced width history, peak and mean can produce different cubic terms in the width response. In this fixed slab no finite code continuous on the specified profile slices predicts the entire path. In a separate example the same pulse separates growth from passage to a cutoff over a guaranteed $0.8\nm$ interval. For the stated transport classes and one-percent power uncertainty, a robust interval of length $2\,\mu\mathrm m$ is excluded. Detection depends on cooling and phase information. Away from threshold, one finite pulse gives a numerical timing difference of $18.8\us$ for a pair initialized by pulse preparation. The gap is invariant to the common crossing level during autonomous decay. Direct thermal coupling can reveal the profile in an exact cooling record and break level invariance. We bound the resulting level dependence for a specified pulse. Small differences in both initial width and power between trials can reverse its sign. None of these examples establishes experimental detectability or a saving in incident energy.
++Does the recent width of a magnetic island determine its response to electron cyclotron current drive? In a reduced thermal model, profiles with the same $10\us$ unforced width history, peak and mean can produce different cubic terms in the width response. In this fixed slab no finite code continuous on the specified profile slices predicts the entire path. In a separate example the same pulse separates growth from passage to a cutoff over a guaranteed $0.8\nm$ interval. For the stated transport classes and one-percent power uncertainty, a robust interval of length $2\,\mu\mathrm m$ is excluded. Detection depends on cooling and phase information. Away from threshold, one finite pulse gives a numerical timing difference of $18.8\us$ for a pair initialized by pulse preparation. The gap is invariant to the common crossing level during autonomous decay. In the baseline model, independent perturbations of initial width and power between trials can reverse the sign of the timing gap on the tested grid. Direct thermal coupling can reveal the profile in an exact cooling record and break level invariance. We bound the resulting level dependence for a specified pulse. None of these examples establishes experimental detectability or a saving in incident energy.
+ 
+ \sect{Which information must a forecast retain?}
+ Rutherford's analysis motivates a reduced law for island evolution \cite{ruth}. In a model with temperature-dependent deposition, a thermal state can remain invisible during an unforced width record and affect the subsequent response. Exact prediction from that record requires every compatible state to produce the same future path under the specified input. A decision between two classes needs less information. We ask when prediction fails, when the path difference changes the outcome, and whether it can be detected.

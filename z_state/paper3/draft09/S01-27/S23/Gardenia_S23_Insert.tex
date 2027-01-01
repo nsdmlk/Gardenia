@@ -1,0 +1,181 @@
+% Internal working insert for DRAFT05. Requires amsmath and amssymb.
+% Can be included after Theorem 2. No changes to the parent draft.
+\subsection*{Which features of the absorption law matter?}
+Use the fixed slab, mixed Neumann--Dirichlet conditions, common unit
+step, zero filter states, positive rates and positive $K$ on a smooth
+width branch. Write $\kappa=4\chi/W_0^2>0$, $\gamma=q/W_0>0$ and
+$b(x)=b_0 e^{-\beta x^2}$ with $b_0,\beta>0$. Thus
+$\theta_t=\kappa\theta_{xx}+\gamma bF(\theta)$,
+$A=\int_0^1bF(\theta)\,dx$ and
+$J=H*(A/F(0))$. Assume $F(0)>0$, $0\le F\le1$ over the working range
+and a smooth extension to an open neighbourhood of $[0,a]$, $a=0.05$.
+Restrict time and profile perturbations to stay in that neighbourhood.
+No saturation kink is sampled in this local argument.
+
+\paragraph{Proposition (fixed switch-on peak and mean).}
+Suppose $F$ is nonconstant on $[0,a]$. On the DRAFT05 preparation
+class with switch-on peak $a$ and mean $2a/\pi$ there are two states
+with a common unforced $10\,\mu{\rm s}$ width record but distinct
+cubic width coefficients. Moreover no finite real code continuous on
+each finite cosine slice determines the entire exact width trajectory
+on any sufficiently short interval of positive length. Smoothness here
+means $C^\infty$ for the general rank assertion. For the first assertion
+$C^1$ suffices, and for the nonzero edge trace argument below $C^2$
+suffices.
+
+\paragraph{Local contrast.}
+Let $c_j=\cos(j\pi x/2)$ for positive odd $j$,
+$h=2c_1+3c_3-5c_5$ and $u_\epsilon=ac_1+\epsilon h$.
+The perturbation has zero integral and centre value, and
+$h'(1)=16\pi$. Small perturbations on any fixed slice respecting these
+constraints remain admissible. Indeed $|c_j|\le j c_1$, so the ratio of
+the absolute curvature perturbation to $c_1$ is bounded even after
+multiplication by the finitely many backward heat factors. This
+preserves concavity during the entire preparation and hence positivity
+and monotonicity. The width history is independent of the temperature
+when the input and filters vanish.
+
+The admissible tangent sums are dense in the mean-zero subspace of
+$L^2$. First correct the mean of a cosine approximation using $c_1$.
+For each fixed approximation, correct its centre value with the
+average of many unused high modes, subtracting a small multiple of
+$c_1$ from the average to make it mean-free and renormalizing its
+centre value to one. These corrections can have arbitrarily small
+$L^2$ norm. The derivative of initial absorption has weight
+$g=bF'(u_\epsilon)$. If $g$ is constant at $\epsilon=0$, that constant
+is $b(1)F'(0)$ and cannot vanish since $F$ varies on $[0,a]$.
+Then $F'(a c_1(x))$ is a nonzero constant divided by $b(x)$ and
+$F'$ is injective on $[0,a]$. Any sufficiently small nonzero
+$\epsilon$ therefore destroys constancy, since the edge value is
+unchanged. At a nonconstant weight choose a tangent direction with
+nonzero derivative. Opposite small displacements have $\Delta A(0)\ne0$.
+Continuity of $A$, $H(t)=\nu_s\nu_f t+O(t^2)$ and the width equation give
+\[
+ \Delta W(t)=-K(W_0;d)\nu_s\nu_f\,\Delta A(0)t^3/(6F(0))+o(t^3).
+\]
+For the particular unperturbed pair of Theorem 1 one must check the
+contrast itself. Nonconstancy alone does not fix its sign.
+
+\paragraph{Sample rank.}
+An exact path recovers $J=(f-\dot W)/K$ and, for positive times,
+$A=F(0)(\partial_t+\nu_s)(\partial_t+\nu_f)J/(\nu_s\nu_f)$.
+The linearized heat evolution $U$ has potential $V=\gamma bF'(\theta)$.
+The sample gradients are $U(t_i,0)^*g_i$, $g_i=bF'(\theta(t_i))$.
+All $g_i$ are nonzero for sufficiently small positive times by
+continuity and variation of $F$ strictly inside the initial range.
+The adjoint is the heat evolution with time-reversed potential.
+For either direction write $v'=-Dv+Vv$, with $D$ the positive mixed
+Laplacian including $\kappa$, and $r=\langle Dv,v\rangle/\|v\|^2$.
+Until a first zero, with $B=\|V\|_\infty$,
+\[
+ r'=\frac{-2\|(D-r)v\|^2+2\langle(D-r)v,Vv\rangle}{\|v\|^2}
+ \le B^2/2,\qquad (\log\|v\|)'\ge-r-B .
+\]
+Start at positive elapsed time and pass by continuity to the endpoint.
+This excludes a first zero and proves injectivity. Positive elapsed
+time gives zero edge trace by heat smoothing. With smooth data and
+coefficients, solutions are smooth up to the spatial boundary on
+compact positive-time subintervals by parabolic regularity.
+
+In a dependence relation cancel $U(t_1,0)^*$ at the earliest nonzero
+coefficient. Unless the relation is already impossible, $g_1$ is
+the terminal value of a reversed solution started at a later sample
+time, by factoring all later terms through the next time. If $F'(0)\ne0$
+this contradicts the zero edge trace. We now treat zero edge sensitivity.
+
+\paragraph{A finite first nonzero derivative.}
+Write $F'(z)=A_m z^m+A_{m+1}z^{m+1}+O(z^{m+2})$ with $m\ge1$,
+$A_m\ne0$. For a smooth reversed solution $v$ the identity
+$\partial_s^jv(1,s)=0$ requires $\kappa^j\partial_x^{2j}v$ plus terms
+with at most $2j-2$ spatial derivatives of $v$ to vanish there.
+This follows by iterating the equation, including derivatives of the
+potential. For $z=x-1$ at positive time,
+$\theta=d_t z+e_* z^2+O(z^3)$, where
+$d_t=\theta_x(1,t)$ and $e_*=-\gamma b(1)F(0)/(2\kappa)$.
+The slope tends to $u_\epsilon'(1)$ at switch-on: the heat term
+converges in $C^1$ for our finite sum and the bounded source contributes
+$O(\sqrt t)$ to the gradient by the mixed heat kernel estimate.
+For even $m$, the first term of $g_i$ has nonzero coefficient at
+order $m$ for a nonzero initial slope and all small times. For odd $m$
+the coefficient at order $m+1$ is
+\[
+ d_t^{m-1}\left[b(1)m A_m e_*+b'(1) A_m d_t
+                         +b(1) A_{m+1} d_t^2\right].
+\]
+This polynomial is not identically zero. Vary $\epsilon$ slightly
+to avoid its finitely many roots at the limiting slope. For all small
+positive times the indicated even derivative is nonzero, while every
+derivative through order $2j-2$ vanishes for $2j=m$ or $m+1$,
+respectively. This violates the necessary boundary identity.
+
+\paragraph{Flat edge, including a plateau.}
+If every derivative of $F'$ at zero vanishes, all spatial derivatives
+of $g_i$ vanish at the edge. Such a nonzero function cannot be the
+terminal state of the reversed solution above. For completeness take
+a smooth solution $v_s=\kappa v_{xx}+Vv$ ending at $s=S$.
+Flatness and the equation give vanishing of every mixed derivative at
+$(1,S)$. Reflect across the endpoints repeatedly, oddly at the
+Dirichlet end and evenly at the Neumann end, extending $V$ evenly.
+The extension is bounded near the terminal time, with continuous
+first spatial derivative and no interface sources. Put
+$\rho=e^{-\tau}$ and
+$w(y,\tau)=v(1+\sqrt{\rho}\,y,S-\rho)$. Then
+\[
+ w_\tau=-D_G w+\rho \widetilde V w,\qquad
+ D_G=-\kappa\partial_{yy}+\tfrac12 y\partial_y
+\]
+in Gaussian $L^2(e^{-y^2/(4\kappa)}dy)$, where $\widetilde V$ is the
+rescaled potential. The operator is nonnegative and symmetric by
+integration by parts. The same quotient calculation gives
+$r'\le B^2e^{-2\tau}/2$, so $r$ is bounded above and any nonzero
+solution has norm bounded below by $c e^{-C\tau}$ for large $\tau$.
+These differentiations follow also from the form
+$\kappa\int |w_y|^2e^{-y^2/(4\kappa)}dy$ since the reflected solution
+and its first derivatives match at the seams and have Gaussian-integrable
+rescaled derivatives on compact time intervals.
+Yet Taylor's estimate near the endpoint bounds $|w|$ by
+$C_N(\sqrt\rho |y|+\rho)^N$ for $|\sqrt\rho y|$ small.
+The complement has exponentially small Gaussian mass in $1/\rho$.
+Thus the norm is $O(e^{-N\tau/2})$ for every $N$, a contradiction.
+This argument uses smoothness up to the terminal corner, which lies
+strictly inside the original positive-time interval.
+
+\paragraph{Conclusion and scope.}
+The sample gradients have arbitrary rank. Restriction to mean-zero
+directions loses at most one dimension. Take $m+2$ samples for a code
+in $\mathbb R^m$, select $m+1$ independent restricted rows, and use
+density to choose as many tangent sums with nonsingular derivative.
+The inverse function theorem gives local injection on their slice.
+Borsuk--Ulam on a small boundary sphere rules out the code, even with
+a discontinuous decoder. This concerns exact transient prediction.
+For a law constant throughout the attained range the two filters and
+width close exactly. With two insulating boundaries, uniform coupling
+and affine absorption, the mean closes instead. No conclusion about
+suppression windows, noise tolerances or practical inversion follows
+from sample rank alone.
+\paragraph{A conditional diagnostic implication.}
+Consider a single reading with additive bias of magnitude at most
+$0.10$ percentage points and Gaussian noise of standard deviation
+$0.225$ percentage points. Let $c$ be the largest clean cold mean and
+$h$ the smallest clean hot mean over a finite nuisance set, with
+$\Delta=h-c>0.20$. The midpoint test attains worst error
+$\Phi((0.20-\Delta)/0.45)$. No randomized test improves this: its worst
+error dominates the equal-prior Bayes risk for the two admissible
+means $c+0.10$ and $h-0.10$, attained by the same test.
+Uniform performance must cover both nuisance values even if the
+physical law is fixed but unknown.
+
+For the S22 symmetric $100\,\mu{\rm s}$ rise and fall with
+$30\,\mu{\rm s}$ plateau, use the G8 reference width
+$W_0-U=5606.5006484\,{\rm nm}$ for all laws and power multipliers
+$0.99,1,1.01$. The reading is $100\int pA\,dt/\int p\,dt$ over the rise.
+Write $B=1-e^{-1}$ and $L=8/e$. For $B+L\theta$ and
+$B\exp(L\theta/B)$, capped at one, the respective computed gaps on
+192 volumes were $0.94050$ and $0.97591$ percentage points, above
+the required $0.940184$. Without the law label the gap was only
+$0.93474$, giving approximately $5.13\%$ worst error. The closest
+pair uses the cold exponential and hot linear cases. Independent
+finite-element discretization gave the same directions of comparison.
+These are numerical means for a local proxy with no certified
+continuum error or experimental noise calibration. The control
+programmes are prescribed, independent of the reading.

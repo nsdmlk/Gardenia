@@ -1,0 +1,48 @@
+S33 • 2027-01-01 UTC • Целевая карта, язык запросов английский
+
+Реконструкция поискового журнала по сохранённым запросам. Нумерация основного блока с 0.
+Веб-поиск, кроме 5, 12, 13 (поиск по научной литературе). Лимиты выдачи основной серии до 8 результатов и 6200 токенов на запрос. После основного блока уточнялись продолжение решений и подвижная область. Ранжирование меняется. Это достаточный список для повторного поиска кандидатов, не протокол систематического обзора со всеми отклонёнными результатами.
+Отбор по близости проверяемого вывода. Учитывались как совпадение механизма, так и отличия по набору известных состояний, типу входа, геометрии, конечному событию, точности вывода и классу помех. Препринты и изданные версии сгруппированы по DOI. Дополнительно использованы библиография DRAFT09 и сохранённые первичные материалы S32. Поиск не охватывает систематически диссертации, нерецензированные отчёты, закрытые базы, патенты и публикации на других языках. Отсутствие статьи в таблице ничего не доказывает о приоритете.
+Воспроизведение. Запустить каждую строку отдельно. Для фиксированного результата открыть DOI или указанную версию препринта из sources.csv и проверить место из locator. T — сверено содержательное место, в том числе по ранее сохранённому тексту или разбору авторской версии в S32 (NE). A — только аннотация или фрагмент. B — библиографическая запись, не основание переносить теорему. Для PO название нормализовано по цитирующим работам из-за ошибки в метаданных. Таблица хранится в matrix.tsv (разделитель |), таблицы LaTeX строит tables.py. Полные копии чужих статей не распространяются.
+Ссылки на данные, файл-манифест, условия CC BY 4.0 и процедура сопоставления с рисунком есть в S32/README_RU.md и S33/map.tex. Период определён из массива. Номинал из текста публикации.
+
+"RF current condensation" magnetic islands time dependent hysteresis pulsed temperature diffusion transient heating history stabilization
+"neoclassical tearing" "history" ECCD stabilization time response island transients heat diffusion temperature memory heating current evolution suppression
+"magnetic islands" "thermal memory" electron cyclotron current drive suppression history NTM heat deposition time-dependent current drive hysteresis
+"ECCD" NTM "time-dependent" current relaxation magnetic islands generalized Rutherford equation heat transport temporal evolution stabilization model
+"neoclassical tearing mode" real time state estimation observer ECE EC deposition profile identification island width diagnosis Kalman filter control
+RF current condensation time evolution bifurcation hysteresis theory magnetic islands electron cyclotron current drive pulsed RF
+heat equation nonlinear observation recovery initial state time series spectral moment one point recovery samples DeVore Zuazua
+continuous encoder finite dimensional exact reconstruction reduced PDE topological obstruction minimal latent dimension Borsuk Ulam nonlinear manifold widths
+delay embedding theorem Robinson finite-dimensional attractors infinite dimensional systems delay observations PDE forecasting exceptions
+optimal recovery discrete samples time history homogeneous heat equation initial data reconstruct finite observations lower bound
+unknown phase detection sinusoid Gaussian noise two quadratures minimax invariant detection noncentral chi-squared signal optimum test unknown phase Scharf
+state observability reduced order prediction finite history exact closure memory Mori Zwanzig hidden variables model reduction
+PDE heat equation observability one point Dirichlet series initial data DeVore Zuazua dynamical sampling
+RF ECCD tearing mode stabilization time lag modulation current evolution heating suppression island width modified Rutherford equation
+"RF current condensation" "time" hysteresis electron cyclotron RF power island pulse temperature dynamics adiabatic Reiman
+"Te" "ECCD" heating history magnetic islands differential equation stabilization state estimation suppressed duration heat transport hysteresis ASDEX WEST TEXTOR
+"Recovery of an initial temperature from discrete sampling" DeVore Zuazua DOI pdf
+"modeling of neoclassical tearing mode stabilization" "current drive" dynamical 2016 heat time response DOI Westerhof transport island
+"current condensation" "hysteresis" RF magnetic islands Rodriguez arxiv power branch temperature
+"time-dependent" "current condensation" ECCD thermal transport non-linear stabilization Liu island "width" 2024 hysteresis
+"detecting" "unknown phase" Gaussian optimal invariant detection two quadrature sinusoid likelihood Neyman Pearson noncentral distribution primary paper energy detector 1967
+"Optimal prediction" "memory" Chorin Kupferman finite variables exact unresolved Mori projection PNAS
+"Observability" "heat" finite-dimensional exact nonlinear time moment single sensor heat equation observable space-time initial state pointwise observation series heat
+"suppression time" "ECCD" critical island width stabilization NTM heating history timing control DIII-D minimum power JT-60U initial width phase
+"neoclassical tearing mode" thermal transport bifurcation island width history memory hysteresis Fitzpatrick temperature gradient threshold 2017
+"neoclassical tearing modes" "hysteresis" ECCD thermal transport island threshold heat conductivity profile hysteretic tokamak
+"heat equation" "DeVore" "initial temperature" optimal recovery arxiv pdf S0218202514500262 Theorem 2.1
+Dolecki Observability for the one-dimensional heat equation 1973 theorems minimal time observation interior point heat equation pdf
+"Scharf" "Matched subspace detectors" UMP invariant nuisance subspace chi square detection Gaussian noncentral likelihood ratio pdf
+"Blackwell" equivalent comparisons experiments statistical garbling 1953 Theorem 1 pdf
+"phase" "unknown" "quadrature" optimum invariant detection envelope Rayleigh Rice noncoherent binary random phase sinusoid gaussian likelihood H0 H1 energy signal search Neyman Pearson classical paper unknown amplitude phase Gaussian
+Westerhof Pratt closure relation ECCD currents two electron populations relaxation fluid equations source arxiv
+classen effect of heating tearing modes TEXTOR current ohmic 035001 helical perturbation PDF
+"Enhancement of ECCD" "hysteresis" thermal condensation "same island width" 2025 2026 tokamak transient temperature ECCD island NTM history RF memory
+"10.1007/BF01171759" lower bound continuous parametric manifold Bernstein Borsuk Ulam DeVore theorem 1989
+
+Дополнительные запросы
+Chi-Cheung Poon unique continuation for parabolic equations theorem frequency 1996 bounded potential order vanishing pdf DOI
+heat equation moving boundary parabolic equations non cylindrical domains existence weak solutions energy estimate Dirichlet change of variables primary paper DOI pdf
+"Poon" "Unique continuation for parabolic equations" 1996 DOI 521 539 10.1080 strong unique continuation at one time backwards bounded

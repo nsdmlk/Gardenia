@@ -1,0 +1,3 @@
+940ade516736041de728a71cc3ea35aa7a0c5ac6 b5d08b5eac1cc9c9cd57fa25f38cdfa203a98f8c Paper 3: add studies 13–19 on transport uncertainty and phase-resolved diagnostics
+b5d08b5eac1cc9c9cd57fa25f38cdfa203a98f8c f318179843c57cebc3a81e0c6cb9e06cc46e2da9 Paper 3: add studies 06–12, minimax bounds and reproducible diagnostics
+f318179843c57cebc3a81e0c6cb9e06cc46e2da9 76a46cc46387fd2b08aa953b0bdecbe5d3e00e53 Paper 3: publish five thermal memory studies and reproducible calculations

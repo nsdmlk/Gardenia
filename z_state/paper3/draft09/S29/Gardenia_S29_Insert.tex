@@ -1,0 +1,46 @@
+% Optional supplement to Section 12. Uses only amsmath.
+\paragraph{Residual heating and the choice of crossing level.}
+Let $G(z)=T_C(z)-T_H(z)$ and consider two levels $a<b$ crossed
+once in order of decreasing width. Suppose
+\[
+ V_i(t)=-\dot W_i(t)=
+ \frac{g(W_i(t))+K(W_i(t))J_i(t)+\zeta N_i(t)}
+ {1+\rho M_i(t)}>0,\qquad g=-f>0 .
+\]
+Here $M$ is the layer average of $(1+\theta)^{3/2}-1$,
+$N$ is a prescribed current moment, $\rho$ is dimensionless
+and $\zeta$ has units of velocity. This is a sensitivity model.
+The exact correction to the autonomous comparison is
+\[
+ G(a)-G(b)=\int_a^b
+ \left[\frac{1}{V_C(T_C(w))}-\frac{1}{V_H(T_H(w))}\right]\,dw .
+\]
+The two velocities must be evaluated at the same width, generally
+at different times. With $J=0$ and $N=M$ the integrand is
+\[
+ \frac{(\rho g-\zeta)(M_C-M_H)}
+      {(g+\zeta M_C)(g+\zeta M_H)}
+\]
+with the same crossing-time convention. Thus even a common level
+shift need not cancel.
+
+A useful bound avoids subtraction of absolute arrival times. If
+$|N|\le M$, $\rho,\zeta,J\ge0$, $g\ge g_0>0$ and $0<K\le K_0$,
+subtract the common free travel time on each branch. The absolute
+change of the gap is bounded by the sum over branches of
+\[
+ \int_{T_i(b)}^{T_i(a)}
+ \left[(\rho+\zeta/g_0)M_i+(K_0/g_0)J_i\right]\,dt .
+\]
+With source-free diffusion, zero edge excess and continuous
+temperature and heat flux at internal interfaces, the physical
+$L^2$ norm of the excess decays at least as fast as
+$\exp(-\pi^2\chi_{\min}t/W_{\max}^2)$ on a shrinking layer of
+full width bounded by $W_{\max}$. The moving endpoint contributes
+zero to the energy balance. On a width interval bounded away from
+zero this controls the moment via
+$(1+\theta)^{3/2}-1\le 3\theta/2+3\theta^2/8$ for $\theta\ge0$.
+Late crossing gaps can therefore be nearly level independent
+even when the direct coupling substantially changes the widths
+attained during irradiation. No experimental timing precision
+is implied.

@@ -1,0 +1,4 @@
+100 min gap pp 0.9382526434043434 equivalent dose time us 44.721359549995796
+300 min gap pp 0.7839971555962997 equivalent dose time us 117.66968108291042
+1000 min gap pp 0.4190463684217356 equivalent dose time us 392.23227027636807
+PASS

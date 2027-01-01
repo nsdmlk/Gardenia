@@ -1,0 +1,89 @@
+% Internal proposed insert only. Requires amsmath, amssymb.
+\subsection*{Preparation with nonnegative heating pulses}
+Use the fixed slab with the two current filters $j'=\nu_s(u-j)$,
+$J'=\nu_f(j-J)$, $u=pA/B$, $B=F(0)$, and $\dot W=f(W)-K(W)J$.
+Here $F(z)=1-\exp(-\exp(8z))$, $A=\int_0^1 bF(\theta)\,dx$,
+$b=W_*\exp[-(W_* x/(2d))^2]/(d\sqrt{\pi})$,
+$d=0.01904$ m and $\theta_t=\kappa\theta_{xx}+\gamma p bF(\theta)+Q$,
+with mixed Neumann--Dirichlet conditions, $\kappa=4\chi/W_*^2$,
+$\gamma=q/W_*$. Keep $q$, rates and width law as in DRAFT05.
+All preparations start from zero excess and zero filter states.
+Use four consecutive pulses of duration $D=250\,\mu{\rm s}$ and shape
+$\psi(s)=\sin^2(\pi s/D)$, then a common pause $\delta=10\,\mu{\rm s}$.
+Index the pulses backwards, from $i=0$ (last) to $3$ (first).
+Write $M(l)=e^{-l\delta}\int_0^D e^{-l(D-s)}\psi(s)\,ds$.
+
+\paragraph{A separate deposited heat source.}
+Let $p=0$ during preparation, $W_*=0.1247$ m and
+$\chi=W_*^2/(\pi^2\,0.001\,{\rm s})$. Put $c_n=\cos(n\pi x/2)$,
+$\lambda_n=\kappa(n\pi/2)^2$. For $n=1,3,5$ let
+$(a_1,a_3,a_5)=(10,5,1)/16$ in the indicated order, so
+$c_1^5=\sum a_nc_n$. The system
+\[
+ \sum_i w_i=0,\qquad
+ \left(a_nM(\lambda_n)\sum_i e^{-i\lambda_nD}w_i\right)_{n=1,3,5}
+     =(2,3,-5)^\top
+\]
+is invertible by the Vandermonde determinant. Use
+$Q_\pm=(40\pm36w_i/\|w\|_\infty)\psi c_1^5$ in inverse seconds.
+These sources have equal time integrals at each position.
+The switch-on contrast is a positive multiple of
+$2c_1+3c_3-5c_5$, with zero integral and zero centre value.
+All filter and width histories agree, taking the free width path through
+$W_*$. The total peak dose is $0.020$. Along the segment joining the
+profiles $|\theta_{xx}|\le0.020\cdot5(\pi/2)^2$, hence
+$|8(1-e^{8\theta})\theta_x|<x$ for $x>0$. The beam logarithmic
+derivative is less than $-21x$. Thus $bF'(\theta)$ decreases strictly,
+so the one-sign-change argument gives $A_+(0)>A_-(0)$.
+This uses the absence of any direct heating term in the width law.
+
+\paragraph{A single coupled beam.}
+With $Q=0$, matching the entire exact width record from the common
+start forces identical thermal profiles for fixed geometry. The width
+determines $J$, then $j$, then $u$ almost everywhere. Substitution
+of $p=Bu/A$ gives a unique thermal solution since
+$A\ge B\int b>0$. This argument does not apply to an unknown earlier
+preparation followed by a common short history.
+
+Indeed take $W_*=U$, $\chi=0.1\,{\rm m^2/s}$ and
+\[
+ P(z)=(z-e^{-\nu_sD})(z-e^{-\nu_fD})(z-\alpha)=\sum_{i=0}^3 P_i z^i,
+ \qquad u_\pm=\varepsilon(1\pm P_i/2)\psi.
+\]
+For $0.98\le\alpha\le1.02$ and $0<\varepsilon\le0.05$, the incident
+programmes $p_\pm=Bu_\pm/A_\pm$ can be computed offline and prescribed.
+They lie in $[0,4\varepsilon]$. Both exponential filter moments match
+because $M(\nu)P(e^{-\nu D})=0$ for both rates.
+On $|W-U|\le10\,\mu{\rm m}$ we have
+$|f'|<0.4$, $0<K<0.045$ and $|f'-fK'/K|<1$ in SI.
+The bound $\int J_\pm\le\int u_\pm<0.000503\varepsilon$ keeps
+both paths inside this strip for starts $U+X$, $0\le X\le3\,\mu{\rm m}$,
+by Gronwall. Driven displacement from the free trajectory is less than
+$1.2\,\mu{\rm m}$. Scalar order and continuity give a unique continuous
+choice $X(\alpha)$ making the minus trajectory end at $U$.
+In the coordinate $y=\int_U^W dw/K(w)$, the terminal contrast is
+$-\int\Delta J$ up to an error at most
+$(e^{4D+\delta}-1)\varepsilon(D/2)\sum|P_i|<0.0022\varepsilon D/2$
+in SI. Matching both filter states gives
+$\int\Delta J=\int\Delta u=\varepsilon(D/2)P(1)$.
+At the two ends of the $\alpha$ interval $P(1)$ changes sign with
+magnitude above $0.019$. Thus some $\alpha$ matches both final widths.
+Backward uniqueness of the unforced ODE gives equality throughout the pause.
+
+For $\varepsilon\le0.001$ the absorption contrast is strictly negative.
+With $\beta=\int b$ and $b_n=\int b\sqrt2 c_n$, its linear part is
+\[
+ \frac{\gamma B F'(0)}{\beta}\varepsilon
+ \sum_{n\ {\rm odd}} b_n^2 M(\lambda_n)P(e^{-\lambda_nD}).
+\]
+The first mode has $b_1>0.36$, $M(\lambda_1)>70\,\mu{\rm s}$,
+$P(e^{-\lambda_1D})<-0.085$. The remaining modes have
+$|P|<8\cdot10^{-6}$, $M\le D/2$, $\sum b_n^2\le0.49^2$.
+The linear part is below $-0.00077\varepsilon$.
+The contraction estimate gives $\|\theta\|_\infty<0.164\varepsilon$
+and $\|bF/A-b/\beta\|_\infty<0.94\varepsilon$. Integrating the latter
+against $\gamma Bu$ gives a profile error below $0.080\varepsilon^2$.
+Using $|F''|<1$ on this range bounds the absorption remainder by
+$0.25\varepsilon^2$. Thus a common later step produces a nonzero
+cubic width contrast. This construction gives no hardware tolerance
+or guarantee that prescribed power histories are realizable on a device.

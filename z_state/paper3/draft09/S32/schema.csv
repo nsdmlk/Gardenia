@@ -1,0 +1,13 @@
+fig,group,a,na,b,nb
+02,DATA1,Normalized Matched Amplitude [a.u.],40,x1: Radius [m],40
+02,DATA2,Radius [m] determined from MSE,1001,Time [ms],1001
+02,DATA3,Radius [m] determined from ECE,1001,Time [ms],1001
+03,DATA1,Requested [m],6401,Time [ms],6401
+03,DATA2,Achieved [m],6401,Time [ms],6401
+03,DATA3,Measured [m],89,Time [ms],6401
+04,DATA1,Time [ms],8541,n=2 amplitude,8541
+04,DATA2,ECHPWR [MW],131072,Time [ms],131072
+04,DATA3,ECCD location [m],239,Time [ms],239
+04,DATA4,NTM location [m],239,Time [ms],239
+04,DATA5,ECCD location from ECE [m],47,Time [ms],47
+04,DATA6,NTM location from ECE [m],6001,Time [ms],6001

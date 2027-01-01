@@ -1,0 +1,9 @@
+G. W. Spakman et al. Heat pulse propagation studies around magnetic islands induced by the dynamic ergodic divertor in TEXTOR. Nuclear Fusion 48 (2008) 115005. Experimental context only. The quoted 0.4 m^2/s is an inferred heat-pulse diffusivity, not a bound or a fit of the present model.
+https://doi.org/10.1088/0029-5515/48/11/115005
+https://juser.fz-juelich.de/record/1544
+Original Gardenia model and studies 01–05
+https://github.com/nsdmlk/Gardenia/tree/paper3-thermal-memory/z_state
+Internal notes 06–13. No public URL assumed. 10: projection, 11: drift, 12: geometry, 13: spectral enclosures. Their required formulas are implemented here. No raw data.
+14. Gardenia_Paper3_chi_RU.pdf, internal constant-chi model. Files in this package are sufficient without earlier notes.
+K. Ida et al., Phys. Rev. Lett. 120 (2018), 245001, DIII-D. https://doi.org/10.1103/PhysRevLett.120.245001
+Spatiotemporal structure of edge harmonic oscillation and its role in ELM-free QH-mode at KSTAR. Instrument comparison only. https://doi.org/10.1088/1741-4326/ae8679

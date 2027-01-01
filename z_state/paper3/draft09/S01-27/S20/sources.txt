@@ -1,0 +1,7 @@
+Spakman et al., Nuclear Fusion 48, 115005 (2008). https://doi.org/10.1088/0029-5515/48/11/115005
+https://juser.fz-juelich.de/record/1544
+Han et al., Rev. Sci. Instrum. 85, 073506 (2014). https://doi.org/10.1063/1.4891040
+Wagner et al., Extension of the multi-frequency ECRH system at ASDEX Upgrade, p. 1. https://publikationen.bibliothek.kit.edu/1000073652/4324619
+Brookman et al., Resolving ECRH deposition broadening due to edge turbulence in DIII-D. https://doi.org/10.1063/1.5140992
+Gardenia model, initial reference https://github.com/nsdmlk/Gardenia/commit/b17bef396cde220eeac9168342d44e9b95d9b9c8
+Internal dependencies: DRAFT02 appendix A, studies 05–08 and 18–19. The necessary sign tests are included in previous.py. No access to unpublished uploads is needed to run this package.

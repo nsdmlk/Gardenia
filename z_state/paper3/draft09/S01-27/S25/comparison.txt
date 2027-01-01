@@ -1,0 +1,32 @@
+S22 p 128 FV absolute cold us / paired us 45.010792 0.0470523
+S22 p 96 FD absolute cold us / paired us 96.772575 2.2883191
+S22 p 64 tight absolute cold us / paired us 8e-06 7e-07
+S22 ramp 128 FV absolute cold us / paired us 35.163256 0.0092407
+S22 ramp 96 FD absolute cold us / paired us 65.486349 0.0216169
+S22 ramp 64 tight absolute cold us / paired us 0.002042 0.0006909
+S22 box 128 FV absolute cold us / paired us 112.542089 0.0986585
+S22 box 96 FD absolute cold us / paired us 223.556904 0.2013991
+S22 box 64 tight absolute cold us / paired us 0.002999 0.0002786
+S22 rise 128 FV absolute cold us / paired us 1.895136 0.000305
+S22 rise 96 FD absolute cold us / paired us 3.179862 0.0002377
+S22 rise 64 tight absolute cold us / paired us 0.002723 0.0001752
+B p 128 FV absolute cold us / paired us 44.092555 0.0028143
+B p 96 FD absolute cold us / paired us 95.037697 0.0204263
+B p 64 tight absolute cold us / paired us 7e-06 0.0
+B ramp 128 FV absolute cold us / paired us 35.160351 0.0007912
+B ramp 96 FD absolute cold us / paired us 65.480578 0.0007042
+B ramp 64 tight absolute cold us / paired us 0.001381 0.0008745
+B box 128 FV absolute cold us / paired us 112.526937 0.0007938
+B box 96 FD absolute cold us / paired us 223.518021 0.0015758
+B box 64 tight absolute cold us / paired us 0.001358 4.3e-06
+B rise 128 FV absolute cold us / paired us 1.894992 2e-07
+B rise 96 FD absolute cold us / paired us 3.179829 7e-07
+B rise 64 tight absolute cold us / paired us 0.002742 2e-06
+S22 ramp slope us/um and equivalent nm 638.7460054602112 1054.529428773358
+S22 rise slope us/um and equivalent nm 16.293500739297805 1060.9770669211546
+B ramp slope us/um and equivalent nm 638.677925767106 7.601742535511833
+B rise slope us/um and equivalent nm 16.29346338542781 7.64693299028467
+FV 64 weak B rise microseconds 0.1830891260823364
+FV 128 weak B rise microseconds 0.18306679872015508
+FD 96 weak B rise microseconds 0.18308802229860532
+PASS

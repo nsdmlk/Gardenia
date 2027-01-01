@@ -1,0 +1,15 @@
+B nominal us 18.814376750775352 clock only ceiling per branch us 9.407188375387676
+min shared, x, y, xy us [18.814245262621654, 6.738990164123493, 4.809799880156618, -7.265586728255613]
+delta/2 bias boundary for uniform 95/95 design (us) 9.407188375387676
+S22 nominal us 2448.8523833636755 clock only ceiling per branch us 1224.4261916818377
+min shared, x, y, xy us [2446.805347639636, 839.6124309997255, 1048.9865655154417, -560.2531075443728]
+delta/2 bias boundary for uniform 95/95 design (us) 1224.4261916818377
+b/delta 0 sigma/delta 1.0 n 11 wrong sign probability of one pair 0.15865525393145707
+b/delta 0 sigma/delta 2.0 n 44 wrong sign probability of one pair 0.3085375387259869
+b/delta 0.1 sigma/delta 1.0 n 17 wrong sign probability of one pair 0.18406012534675953
+b/delta 0.1 sigma/delta 2.0 n 68 wrong sign probability of one pair 0.32635522028792
+b/delta 0.25 sigma/delta 1.0 n 44 wrong sign probability of one pair 0.2266273523768682
+b/delta 0.25 sigma/delta 2.0 n 174 wrong sign probability of one pair 0.35383023332727626
+b/delta 0.5 sigma/delta 1.0 n None wrong sign probability of one pair 0.3085375387259869
+b/delta 0.5 sigma/delta 2.0 n None wrong sign probability of one pair 0.4012936743170763
+PASS

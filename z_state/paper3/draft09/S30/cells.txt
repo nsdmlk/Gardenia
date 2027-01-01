@@ -1,0 +1,6 @@
+prefactor in 1e-15 m/s 149109623184000
+0 20000 minimum certified surplus (1e-15 m/s) and W bin (um) (415655893278, 15000, 15040)
+80 22000 minimum certified surplus (1e-15 m/s) and W bin (um) (912001938173, 15000, 15040)
+120 23000 minimum certified surplus (1e-15 m/s) and W bin (um) (859149816888, 15000, 15040)
+145 24000 minimum certified surplus (1e-15 m/s) and W bin (um) (258948099578, 15000, 15040)
+PASS

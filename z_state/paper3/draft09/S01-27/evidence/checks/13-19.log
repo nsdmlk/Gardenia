@@ -1,0 +1,13 @@
+PASS 13-boundary
+Finite-volume results agree within tolerance
+PASS 14-constant-chi
+PASS: interval and independent grid checks
+PASS 15-temporal-chi
+PASS
+PASS 16-spatial-chi
+PASS
+PASS 17-channels
+PASS
+PASS 18-information
+PASS
+PASS 19-phase

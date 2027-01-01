@@ -1,0 +1,4 @@
+Spakman et al., Heat pulse propagation studies around magnetic islands induced by the dynamic ergodic divertor in TEXTOR, Nuclear Fusion 48 115005 (2008). https://doi.org/10.1088/0029-5515/48/11/115005
+Ida et al., Reduction of ion thermal diffusivity inside a magnetic island in JT-60U tokamak plasma, PRL 109 065001 (2012). https://doi.org/10.1103/PhysRevLett.109.065001 https://pubmed.ncbi.nlm.nih.gov/23006274/
+Spatiotemporal structure of edge harmonic oscillation and its role in ELM-free QH-mode at KSTAR. Instrument scale only. https://doi.org/10.1088/1741-4326/ae8679
+Gardenia z_state https://github.com/nsdmlk/Gardenia/tree/paper3-thermal-memory/z_state and internal Gardenia 14,15. No experimental validation of the two-zone model.

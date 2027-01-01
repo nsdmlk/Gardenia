@@ -1,0 +1,56 @@
+% Optional discussion insert for Paper 3. No change to the reference model.
+\paragraph{Direct thermal coupling changes what a width record reveals.}
+The heating contribution to the modified Rutherford equation can
+involve a helical projection of the Ohmic current
+(Classen et al., Phys.\ Rev.\ Lett.\ 98, 035001, 2007, Eqs.~2--5).
+To separate this effect from a change in resistive time, consider the
+fixed thermal layer with the phenomenological law
+\[
+ (1+\rho M)\dot W=f(W)-K(W)J-\zeta M,\qquad
+ M=\int_0^1[(1+\theta)^{3/2}-1]\,dx .
+\]
+Here $\rho\geq0$ is dimensionless and $\zeta\geq0$ is a velocity.
+The exponent is motivated by classical conductivity at fixed effective
+charge and Coulomb logarithm. The radial average does not reconstruct
+the experimental helical projection.
+
+For equal switch-on widths and zero current states, subtracting the
+two equations yields
+\[
+ \Delta W(t)=-\frac{(\zeta+\rho\dot W_-(0+))\Delta M(0)}
+ {1+\rho M_+(0)}\,t+o(t).
+\]
+Thus a linear term can precede the cubic response of the current
+cascade. For the equal-peak, equal-mean pair of Theorem~1,
+$\Delta M(0)>0$: the profile perturbation changes sign once from
+positive to negative, has zero integral and is integrated against a
+strictly decreasing conductivity derivative along the interpolation.
+At a free equilibrium with $\zeta=0$, both widths can instead remain
+identical during cooling, with a cubic response after switch-on if
+$\Delta[A(0)/(1+\rho M(0))]\ne0$.
+
+There is a distinction between an exact record and finite sampling.
+During free cooling with both currents zero, equal width records imply
+$(\rho\dot W+\zeta)\Delta M=0$. If the prefactor is nonzero anywhere
+on an open pause, analyticity extends equality of the moments along
+the free heat evolution. Distinct profiles would have a first
+differing cosine mode. At late times its contribution dominates the
+moment difference, since the conductivity derivative at zero and
+the integral of every mixed cosine mode are nonzero. Hence the
+profiles must coincide. For $\zeta>0$ the prefactor cannot vanish
+identically: this would require both a nonzero constant velocity
+and constant $f(W)$ along an interval of widths.
+
+In contrast, suppose the prefactor at switch-on is nonzero at a
+positive first-mode profile. Under a common unit step, the variation
+of $\dot W(t)$ in a mixed mode of frequency $k$ is
+$e^{-\kappa k^2t}\int_0^1 g(x)\cos(kx)\,dx+O(t)$, uniformly in
+$k$, with $\kappa=4\chi/W_0^2$ and $g$ the initial derivative weight
+in the displayed difference formula. Since $g(1)\ne0$, scaling
+columns by $k/\sin k$ for distinct limiting ratios $k/R$ and
+sampling at $t_i=i/R^2$ gives a nonsingular exponential Vandermonde
+limit. The finite-slice argument of Theorem~2 then applies with
+any fixed finite list of continuous past width samples included
+in the code. This gives no stability estimate for noisy inversion.
+The original common-record preparation and numerical threshold
+bounds cannot be transferred without reanalysis.

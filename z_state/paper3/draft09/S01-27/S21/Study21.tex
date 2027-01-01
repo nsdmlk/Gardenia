@@ -1,0 +1,64 @@
+\sub{A transport barrier moving with the island}
+Retain the preceding open-loop uncertainty set and outcome definitions.
+Prescribe the same uniformly positive bounded piecewise smooth diffusivity
+$\chi(x,t)$ in every trial, where $x=2|r|/W(t)$. At each material jump
+impose continuity of temperature and conductive flux. The diffusion
+operator becomes $4W^{-2}\partial_x(\chi\partial_x)$, with the additional
+coordinate drift $(\dot W/W)x\partial_x$. The initial slope constraint
+applies at switch-on.
+
+The full robust interval is shorter than $1.511\,\mu\mathrm m$ for
+$16\le d/\mathrm{mm}\le30$ and $|\delta|\le5\mm$, and shorter than
+$1.137\,\mu\mathrm m$ at the centred $19.04\mm$ setting.
+The proof (Supplement S21, pp.~3--4) bounds weighted incident fluence by
+cold survival. Writing $u=0.01650698506$ and $Z=0.016539$ in metres,
+the two pure diffusion propagators differ in $L^2$ operator norm by at
+most $(Z/u-u/Z)/2$ before first contact on this strip. This follows
+by pairing forward and backward energies for the common conductivity form.
+The drift is bounded separately by total width variation. This argument
+does not cover an edge of fixed physical thickness or state-dependent transport.
+
+For $\alpha_i=4/W_i^2$, the paired form difference is
+$(\alpha_h-\alpha_c)\int\chi v_x w_x\,\dd x$ up to sign. Each integral
+$\iint\alpha_i\chi|v_x|^2$ is bounded by half the squared input norm.
+Cauchy--Schwarz gives $\frac12\sup(|\alpha_h-\alpha_c|/
+\sqrt{\alpha_h\alpha_c})$ as an operator bound. The form domains
+impose zero edge trace on both solutions. All jumps must be common in
+$x$. An initial flux mismatch after switching is allowed.
+
+For sufficient intervals use secant and tangent bounds on $F$ and
+bound drift separately. For fixed layered $\chi$ in diffusion time let
+$v=S(t)g$, $v_t=(\chi v_x)_x$, $v_x(0,t)=v(1,t)=0$. Assume both $g\in L^2$ and the continuous piecewise smooth weight $E$ are nonnegative and nonincreasing. For $t>0$,
+\[
+ \frac{\dd}{\dd t}\int_0^1 Ev\,\dd x
+ = E(1)(\chi v_x)(1^-,t)-\int_0^1\chi E'v_x\,\dd x\le0.
+\]
+The central flux vanishes. Continuity of $E$ and flux cancels the
+interface terms. The edge trace $v(1,t)=0$ does not eliminate flux.
+For smooth coefficients the maximum principle for $-v_x$ gives
+$v_x\le0$ (zero central derivative and nonnegative $v$ vanishing
+at the edge). Smooth monotone data approximation and the energy limit
+described below extend this sign to jumps. Both terms are nonpositive,
+including for $E(1)>0$. Strong continuity in $L^2$ extends the moment
+comparison to $t=0$. This sign suffices for time rescaling.
+
+The core mode $\cos(kx)$ continues into the edge as
+$\cos(3k/4)\cos(2kz)-2\sin(3k/4)\sin(2kz)$, $z=x-3/4$.
+The factor two enforces flux continuity. Supplement S21 bounds
+unresolved components by residual norms, without assuming the
+32 bracketed modes exhaust a spectral band.
+
+After the same homogeneous preparation, switch to core and edge
+diffusivities of $0.10$ and $0.025\,\mathrm{m^2/s}$, respectively,
+with the interface at $x=3/4$. This is a sensitivity scenario.
+For the $10\us$ probe and $10\us$ gap, the $85\us$ main pulse gives
+a sufficient interval $[4040.9,4079.4]\nm$ above $U$.
+A $120\us$ main pulse gives $[5590.4,5633.5]\nm$.
+These certified inner intervals have lengths $38.5$ and $43.1\nm$. Their optimality is open.
+In both cases threshold 29.69 on the first local absorbed percentage
+gives both errors below $5\%$ for absolute bias at most 0.10 and Gaussian
+standard deviation at most 0.225 percentage points. For the same preparations
+the three ideal independent temperature channels of Supplement S21
+have joint distance below 2.36 in the first $20\us$.
+Neither the transport parameters nor sensor performance are experimentally
+established for this protocol.

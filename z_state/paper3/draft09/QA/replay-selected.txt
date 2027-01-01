@@ -1,0 +1,19 @@
+Extended section
+PASS 01-05
+PASS 13-boundary
+PASS 14-constant-chi
+PASS 15-temporal-chi
+PASS 16-spatial-chi
+PASS 17-channels
+PASS 18-information
+PASS 19-phase
+PASS group 1
+REPLAY PASS
+Short section including S20, S26 and S33
+Quick checks PASS
+22 records, 5 tables, 38 ms arithmetic PASS. No online search or validation of scientific priority.
+late OK
+tables PASS
+PASS: 114 intervals, 86 without ECCD ECE locator, hysteresis and separate integrals
+PASS: matched, censored, mixed-shot refusal and unverified block
+REPLAY PASS

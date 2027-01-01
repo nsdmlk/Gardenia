@@ -1,0 +1,189 @@
+\sub{An edge layer of fixed physical thickness}
+Keep the preceding open-loop test. Here $r$ is displacement from the centre and we redefine $s$ relative to the edge. Prescribe the same diffusivity
+as a function of inward distance $s=W/2-|r|$ and time. Assume a positive
+lower bound, a finite upper bound and piecewise smooth coefficients with
+a fixed interface strictly inside both half-layers on the comparison strip, continuous temperature and continuous conductive flux.
+The normalized interface then moves differently in the two endpoint
+tests. The preceding common-form estimate no longer applies.
+
+The full robust interval is nevertheless shorter than
+$1.467\,\mu\mathrm m$ over the same beam class and shorter than
+$1.100\,\mu\mathrm m$ at the centred setting, even with finite ramps.
+Here is the key comparison (details and scalar certificates in S22).
+Up to first contact or $52\ms$, whichever comes first, let $a=W_h/2\ge b=W_c/2$ for the adverse hot and
+cold endpoint tests. On these prescribed paths compare a hot upper
+solution $h$ initialized with $1.8s$ (SI) and a cold lower solution $c$
+initialized at zero. Both are nondecreasing with inward distance. These are thermal comparisons along given width histories, not replacements for the feedback current in the width equation. Track
+\[
+ N=\frac{2}{u}\left[\int_0^b(h-c)_+\,\dd s+\int_b^a h\,\dd s\right].
+\]
+Diffusion contributes at most zero because the flux at $b$ from the
+first integral is bounded by the flux lost there by the second.
+For $E=\{s<b:h>c\}$, drift and moving endpoints contribute exactly
+$(2/u)(a'-b')\int_{[0,b]\setminus E}h_s\,\dd s$.
+Cold survival bounds the incident fluence weighted by the central beam
+intensity. Combining this budget with the Lipschitz source estimate
+bounds the catch-up of the two widths. Neither independent transport
+laws nor a controller that changes the applied command after observation
+are covered.
+
+Use the S20 preparations after $10\us$ of uniform cooling, then set
+core/edge diffusivities to $0.10/0.025\,\mathrm{m^2/s}$ with thickness
+$U/8$ fixed in metres. The reference uses $p_0=1.98$ for $10\us$,
+a $10\us$ gap and $120\us$ at $1.98$. Replace it by equal-area
+symmetric ramps of $100,300,1000\us$ per side with relative peaks
+$1,130/300,130/1000$. Only the first has a plateau ($30\us$).
+The voltage rise of a gyrotron body modulator is $100\us$ to $1\ms$
+with switch-off below $10\us$ \cite{wagner22}. Delivered power shapes
+are scenarios.
+
+\textbf{Roots.} Vary $W_0$ to solve $W(t_e+3\ms)=U$, with $t_e$ the
+end of the programme. Hot ($-1\%$) minus cold ($+1\%$) root spacings
+on 192 volumes are $58.09,49.34,13.96,-57.46\nm$ in that order.
+With $10\us$ falls at equal area the three ramp spacings are about
+$50,31,-34\nm$. None is a certified interval. In particular $58.09\nm$
+and the S21 guarantee $43.1\nm$ refer to different interface laws.
+
+\textbf{Detection.} For each symmetric ramp use its own midpoint
+between the two roots on 96 volumes. Test common power scales
+$0.99,1,1.01$ there. The statistic is $100\int pA\,\dd t/\int p\,\dd t$
+over the rise, in percentage points. Let $c$ be its largest clean cold
+value and $h$ its smallest hot value. For additive bias bounded by
+$0.10$ and Gaussian standard deviation $0.225$, equalizing worst tails
+gives the best single threshold $(c+h)/2$ and worst error
+$\Phi((0.20-(h-c))/0.45)$. Gaps are $0.93825,0.78400,0.41905$ versus
+$0.20+0.45\Phi^{-1}(0.95)\simeq0.94018$ required. At $100\us$ the
+minimum worst error is $5.0444\%$ on 96 volumes, sensitive to noise calibration
+(critical standard deviation $0.22441$). These numerical comparisons
+cover only the tested powers and statistic. The timing test below
+instead fixes $W_0=U+3\,\mu\mathrm m$ at nominal power.
+
+\newpage
+\sub{Balance at the moving centre}
+Let $y(s,t)=\theta(a(t)-s,t)$ on the hot path, with $a$ replaced
+by $b$ on the cold path. For source $Q= pqG(a-s)F(y)/(d\sqrt\pi)$,
+\[
+ y_t=(\chi y_s)_s-a'y_s+Q,\qquad y(0,t)=0,\quad y_s(a,t)=0 .
+\]
+Indeed $y_s=-\theta_r$. At fixed $y$, $Q_s\ge0$ since
+$\tanh z\le z$ for $z\ge0$ and $2\delta^2<d^2$.
+For smooth coefficients, $m=y_s$ satisfies
+$m_t=(\chi m)_{ss}-a'm_s+Q_y m+Q_s$.
+At the centre $m=0$ and at the edge $m\ge0$ by nonnegativity of $y$.
+The maximum principle preserves the sign, using an exponential
+time factor for the bounded zeroth-order term. Approximate the initial
+tent by smooth monotone data if necessary.
+
+For piecewise smooth conductivities, smooth each interface with the
+same ellipticity bounds. On the prescribed positive Lipschitz domains
+the difference energy estimate has forcing controlled by
+$\|(\chi_n-\chi)y_s\|_{L^2(\dd s\,\dd t)}^2$, which tends to zero
+by dominated convergence. In this estimate the moving-centre boundary
+term from differentiating the squared norm cancels the drift boundary
+term. The reaction is Lipschitz. Gronwall gives convergence in
+$C_tL^2$ after mapping each domain to a fixed interval, preserving
+spatial monotonicity. One may apply the following balance before taking
+this limit. The same smoothing argument on the fixed normalized
+interval in S21 has an additional bounded bulk drift term.
+
+In the common interval, multiply the difference equation by the
+derivative of a smooth convex approximation of the positive part,
+zero on negative arguments. Integration by parts leaves a nonpositive
+bulk term and at most $\chi h_s(b)$ at the right endpoint because
+$c_s(b)=0$. The unmatched interval contributes $-\chi h_s(b)$.
+For the transport terms before normalization use
+$(h-c)_+(b)=\int_E(h_s-c_s)\,\dd s$ to obtain
+\[
+ \int_E(-a'h_s+b'c_s)\,\dd s+b'(h-c)_+(b)+(a'-b')h(b)
+ =(a'-b')\int_{[0,b]\setminus E} h_s\,\dd s .
+\]
+The initial tent has normalized mass at most $0.9Z^2/(2u)$.
+All comparisons concern nonnegative solutions up to the first exit.
+For the mild formulation, one can fix the interface by mapping the
+two pieces linearly onto fixed subintervals. On the comparison strip
+the map and inverse are uniformly Lipschitz. The estimates apply
+to each admissible trajectory and do not require differentiating a
+discontinuous conductivity along a width perturbation.
+
+\newpage\sub{Quantitative bound for the fixed-thickness layer}
+Here are details for checking the new comparison. Lengths and times
+are in SI units. Write $B=uG(0)/(d\sqrt{\pi})$,
+$\beta=\exp[-u^2/(12d_{\min}^2)]$ and $P(t)=\int_0^t p_0 B\,\dd t$.
+On $[u,Z]$, $0.35<f'<0.41$ and the aligned current multiplier,
+including the displacement factor, lies between $k_-=0.0396$ and
+$k_+=0.0464$ (centred case $0.0447,0.0448$). For the surviving
+cold endpoint, Jensen's inequality on $[0,u/2]$ gives
+$A_c\ge B\beta F(0)$. Put $R=0.052(0.41)(Z-u)$.
+At $52\ms$ all but $10^{-12}$ of each input contribution has passed
+through the filters. Cold survival therefore implies
+\[
+ P(t)\le P_*=\frac{30\cdot10^{-6}+R}
+ {1.01k_-\beta(1-10^{-12})}.
+\]
+For the comparison solutions write $A_0=0.9Z$, $Y=1.01qP_*/u$,
+$\rho=(Z-u)/u$, $L=2.944$ and $v=0.99Lq/u$.
+The maximum principle bounds both by $A_0+Y$.
+The positive variation of $a-b$ before contact is at most
+$(30\cdot10^{-6}+2R)/2$. On the overlap, the hot beam weight
+is no larger at equal inward distance. The normalized source term is
+bounded above by $vP'N$ there, and the unmatched central part costs
+at most $\rho Y$ after integration. Gronwall's inequality yields
+\[
+ N\le C e^{vP},\qquad
+ C=\frac{A_0Z}{2u}+\frac{(A_0+Y)(30\cdot10^{-6}+2R)}{u}+\rho Y.
+\]
+Using $F(h)\le F(0)+Lh$ on the unmatched part gives
+$0.99 A_h-1.01 A_c\le B(D e^{vP}-S)$ with $D=0.99LC$ and
+$S=F(0)(0.02\beta-0.99\rho)$. Since $D>S>0$, the unit-mass positive
+filter, increasing free speed and decreasing current multiplier bound
+the full interval length by
+\[
+ \frac{k_+}{F(0)}\left[D\,\frac{\exp(vP_*)-1}{v}-SP_*\right]+0.1\nm .
+\]
+The final allowance suffices because at $U+0.1\nm$ the free speed
+exceeds the entire remaining drive after $52\ms$. The bound uses two
+endpoint trials of a robust requirement. It makes no assertion about
+optimality at exactly known power.
+
+\newpage
+\sub{Timing away from the separation interval}
+Here the initial width is independent of the root midpoints. At $W_0-U=3\,\mu\mathrm m$ the initial width lies more than
+$2\,\mu\mathrm m$ below both numerical roots for each of the four
+equal-area programmes. Both profiles reach the cutoff at nominal power.
+The same common power is used throughout each comparison.
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Programme & Cold (s)&Hot (s)&Difference (ms)&Relative (\%)\\
+\midrule
+Two rectangles &18.323&18.148&174.5&0.95\\
+$100\us$ ramps &18.326&18.160&166.0&0.91\\
+$300\us$ ramps &18.354&18.222&131.5&0.72\\
+$1000\us$ ramps &18.421&18.364&57.7&0.31\\
+\bottomrule
+\end{tabular}
+\end{center}
+Differences are calculated before rounding and divided by the cold
+time for the relative column. After switch-off, only the filters retain
+a drive. At $t_e+3\ms$, with $t_e$ the end of the programme, less than
+$3\times10^{-20}$ of the unit filter mass remains. For the timing
+estimate we then neglect this residual and integrate
+$\int_{1\mm}^{W(t_e+3\ms)}\dd w/|f(w)|$ in log distance to $U$.
+Near the unstable equilibrium the free-flight contribution depends
+approximately on $-\log[(U-W)/U]/f'(U)$ up to an additive constant.
+A small change in the post-pulse width can therefore shift a common
+outcome substantially in time. Heat need not persist for seconds.
+
+The grid tracks the fixed physical edge thickness. Comparing
+192 finite volumes at the original tolerances and at tighter tolerances
+with a $1\us$ maximum driven step changed each absolute time by less
+than $10^{-8}$ s. Tightening to 384 volumes with a $0.5\us$ cap and
+comparing with 192 nodal intervals using Radau and a $1\us$ cap changed
+each time by less than $12\us$ and the paired shift by less than
+$0.001\ms$. These are observed numerical differences, not physical
+error bars or a rigorous discretization bound. At initial offsets
+$1$ and $4\,\mu\mathrm m$ the rectangular case gives about $99$ and
+$283\ms$ on a 96-volume grid. A universal timing advantage cannot be
+inferred. The test remains local to a neighbourhood of $U$.
+

@@ -1,0 +1,19 @@
+Unmatched shapes, not used: ['03', 'DATA3', 'Measured [m]', 89, 'Time [ms]', 6401]
+1 n=2 amplitude 8541 in window 1500 median dt ms 1.0 zeros 1
+2 ECHPWR [MW] 131072 in window 30000 median dt ms 0.0498046875 zeros 0
+3 ECCD location [m] 239 in window 75 median dt ms 20.0 zeros 0
+4 NTM location [m] 239 in window 75 median dt ms 20.0 zeros 0
+5 ECCD location from ECE [m] 47 in window 29 median dt ms 52.0 zeros 0
+6 NTM location from ECE [m] 6001 in window 3000 median dt ms 0.5 zeros 0
+threshold MW 1 115 first, last ms 4257.0498046875 5739.0498046875 dt min median max [13. 13. 13.]
+threshold MW 1.5 115 first, last ms 4257.10009765625 5739.10009765625 dt min median max [13. 13. 13.]
+threshold MW 2 115 first, last ms 4257.10009765625 5739.14990234375 dt min median max [12.95019531 13.         13.04980469]
+period-derived Hz 76.92307692307692
+75 Hz minus observed period ms 0.3333333333333339
+114 periods, nominal elapsed minus logged elapsed ms 38.0
+best lag, samples 260
+ECE locator samples per selected cycle (histogram) [86 28]
+phase modulo 13 ms [2.69990234 2.69990234 2.69990234]
+integral MW ms min median max [22.39478241 22.61102727 23.04026976]
+N.B. no width, full temperature, independent resets or inter-clock calibration inferred
+PASS

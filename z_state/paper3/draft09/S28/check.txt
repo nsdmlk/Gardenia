@@ -1,0 +1,5 @@
+Linear S25 match at xi=.001 m/s, to <1e-9 nm
+FV 256 max diff vs SP96 at 1ms [nm] 7.1262884375755675e-06
+FV 128 max diff vs SP96 at 1ms [nm] 2.8506668058980722e-05
+SP 48 max diff vs SP96 at 1ms [nm] 2.5138433557003736e-09
+PASS
