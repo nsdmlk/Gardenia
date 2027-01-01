@@ -1,0 +1,55 @@
+Two-mode model {'c': 1.0120877520350697, 'd': 0.09655665079529106, 'h': 0.05834556466213382, 'x': 0.7145377271670202, 'delay_tau': 0.3361194808130313, 'a': 0.1569916309407502, 'span': 0.19114220615918343, 'risk': 0.00716894506682453}
+motion.csv 624 thresholds
+100 1.881 same code max % 0.03153776 at delay/tau 0.3
+100 1.9 same code max % 0.03157001 at delay/tau 0.3
+100 1.919 same code max % 0.03160108 at delay/tau 0.3
+200 1.881 same code max % 0.03153967 at delay/tau 0.3
+200 1.919 same code max % 0.03160303 at delay/tau 0.3
+400 1.881 same code max % 0.03154015 at delay/tau 0.3
+400 1.919 same code max % 0.03160351 at delay/tau 0.3
+challengers.csv 585 thresholds
+100 1.881 reverse max % 0.03477784 at delay/tau 0.0
+100 1.881 two max % 0.03638967 at delay/tau 0.0
+100 1.881 three max % 0.03479422 at delay/tau 0.3
+100 1.881 point max % 0.06276297 at delay/tau 0.0
+100 1.881 point0.32 max % 0.17375615 at delay/tau 0.0
+100 1.881 point0.5 max % 0.03338842 at delay/tau 0.25
+100 1.881 point0.58 max % 0.04129127 at delay/tau 0.0
+100 1.881 point0.8 max % 0.13514825 at delay/tau 0.0
+100 1.881 point0.95 max % 0.04957489 at delay/tau 0.25
+100 1.9 reverse max % 0.03547046 at delay/tau 0.0
+100 1.9 two max % 0.03708601 at delay/tau 0.0
+100 1.9 three max % 0.0348301 at delay/tau 0.3
+100 1.9 point max % 0.06352014 at delay/tau 0.0
+100 1.9 point0.32 max % 0.17401121 at delay/tau 0.0
+100 1.9 point0.5 max % 0.03343142 at delay/tau 0.25
+100 1.9 point0.58 max % 0.04167788 at delay/tau 0.0
+100 1.9 point0.8 max % 0.13593033 at delay/tau 0.0
+100 1.9 point0.95 max % 0.04962636 at delay/tau 0.25
+100 1.919 reverse max % 0.03616286 at delay/tau 0.0
+100 1.919 two max % 0.03778207 at delay/tau 0.0
+100 1.919 three max % 0.03486467 at delay/tau 0.3
+100 1.919 point max % 0.06427611 at delay/tau 0.0
+100 1.919 point0.32 max % 0.17425997 at delay/tau 0.0
+100 1.919 point0.5 max % 0.03347319 at delay/tau 0.25
+100 1.919 point0.58 max % 0.04206334 at delay/tau 0.0
+100 1.919 point0.8 max % 0.13670831 at delay/tau 0.0
+100 1.919 point0.95 max % 0.04967597 at delay/tau 0.25
+200 1.9 reverse max % 0.03545276 at delay/tau 0.0
+200 1.9 two max % 0.03706829 at delay/tau 0.0
+200 1.9 three max % 0.03483218 at delay/tau 0.3
+200 1.9 point0.5 max % 0.03343264 at delay/tau 0.25
+400 1.9 reverse max % 0.03544833 at delay/tau 0.0
+400 1.9 two max % 0.03706386 at delay/tau 0.0
+400 1.9 three max % 0.0348327 at delay/tau 0.3
+400 1.9 point0.5 max % 0.03343295 at delay/tau 0.25
+reversal.csv 195 thresholds
+100 1.919 gradient max % 0.01696767 at delay/tau 0.0
+100 1.919 wide max % 0.03616286 at delay/tau 0.0
+100 1.919 point0.32 max % 0.17425997 at delay/tau 0.0
+200 1.919 gradient max % 0.01696292 at delay/tau 0.0
+200 1.919 wide max % 0.036145 at delay/tau 0.0
+200 1.919 point0.32 max % 0.17426036 at delay/tau 0.0
+400 1.919 gradient max % 0.01696174 at delay/tau 0.0
+400 1.919 wide max % 0.03614054 at delay/tau 0.0
+400 1.919 point0.32 max % 0.17426046 at delay/tau 0.0
